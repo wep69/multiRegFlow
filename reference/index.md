@@ -9,7 +9,7 @@ Package documentation and overview
 
 ## Core Workflow
 
-Main functions for fitting and diagnosing models
+Fitting, diagnostics, influence, collinearity and inference
 
 - [`mr_fit()`](https://wep69.github.io/multiRegFlow/reference/multiRegFlow.md)
   [`mr_diagnose()`](https://wep69.github.io/multiRegFlow/reference/multiRegFlow.md)
@@ -31,9 +31,40 @@ Main functions for fitting and diagnosing models
   [`mr_report()`](https://wep69.github.io/multiRegFlow/reference/multiRegFlow.md)
   : Guided Multiple Regression for Agricultural Sciences
 
-## Variable Selection
+## Tables
 
-Functions for selecting and regularizing variables
+Tidy/glance verbs and tinytable rendering
+
+- [`tidy()`](https://wep69.github.io/multiRegFlow/reference/mr_table.md)
+  [`glance()`](https://wep69.github.io/multiRegFlow/reference/mr_table.md)
+  [`as_tibble()`](https://wep69.github.io/multiRegFlow/reference/mr_table.md)
+  [`mr_format_p()`](https://wep69.github.io/multiRegFlow/reference/mr_table.md)
+  [`mr_table()`](https://wep69.github.io/multiRegFlow/reference/mr_table.md)
+  [`mr_table_coefs()`](https://wep69.github.io/multiRegFlow/reference/mr_table.md)
+  [`mr_table_models()`](https://wep69.github.io/multiRegFlow/reference/mr_table.md)
+  [`mr_table_diagnostics()`](https://wep69.github.io/multiRegFlow/reference/mr_table.md)
+  : Tidy/glance results and tinytable tables
+
+## Graphics
+
+Themes, palettes, scales and autoplot methods
+
+- [`autoplot()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`theme_mr()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`theme_mr_pub()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_palette()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`scale_colour_mr()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`scale_fill_mr()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_bootstrap_diagnostics()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_bootstrap_coverage()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_validate_nested()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_split_select()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_importance_boot()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  : Graphics and resampling diagnostics (Fase 3)
+
+## Variable Selection and Regularization
+
+Selection, regularization and honest post-selection inference
 
 - [`mr_fit()`](https://wep69.github.io/multiRegFlow/reference/multiRegFlow.md)
   [`mr_diagnose()`](https://wep69.github.io/multiRegFlow/reference/multiRegFlow.md)
@@ -54,10 +85,22 @@ Functions for selecting and regularizing variables
   [`mr_example_data()`](https://wep69.github.io/multiRegFlow/reference/multiRegFlow.md)
   [`mr_report()`](https://wep69.github.io/multiRegFlow/reference/multiRegFlow.md)
   : Guided Multiple Regression for Agricultural Sciences
+- [`autoplot()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`theme_mr()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`theme_mr_pub()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_palette()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`scale_colour_mr()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`scale_fill_mr()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_bootstrap_diagnostics()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_bootstrap_coverage()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_validate_nested()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_split_select()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_importance_boot()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  : Graphics and resampling diagnostics (Fase 3)
 
-## Resampling
+## Resampling and Validation
 
-Bootstrap and cross-validation functions
+Bootstrap and cross-validation, grouped and nested
 
 - [`mr_fit()`](https://wep69.github.io/multiRegFlow/reference/multiRegFlow.md)
   [`mr_diagnose()`](https://wep69.github.io/multiRegFlow/reference/multiRegFlow.md)
@@ -78,10 +121,22 @@ Bootstrap and cross-validation functions
   [`mr_example_data()`](https://wep69.github.io/multiRegFlow/reference/multiRegFlow.md)
   [`mr_report()`](https://wep69.github.io/multiRegFlow/reference/multiRegFlow.md)
   : Guided Multiple Regression for Agricultural Sciences
+- [`autoplot()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`theme_mr()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`theme_mr_pub()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_palette()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`scale_colour_mr()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`scale_fill_mr()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_bootstrap_diagnostics()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_bootstrap_coverage()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_validate_nested()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_split_select()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_importance_boot()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  : Graphics and resampling diagnostics (Fase 3)
 
 ## Importance and Effects
 
-Functions for measuring variable importance
+Relative importance and marginal effects
 
 - [`mr_fit()`](https://wep69.github.io/multiRegFlow/reference/multiRegFlow.md)
   [`mr_diagnose()`](https://wep69.github.io/multiRegFlow/reference/multiRegFlow.md)
@@ -102,6 +157,18 @@ Functions for measuring variable importance
   [`mr_example_data()`](https://wep69.github.io/multiRegFlow/reference/multiRegFlow.md)
   [`mr_report()`](https://wep69.github.io/multiRegFlow/reference/multiRegFlow.md)
   : Guided Multiple Regression for Agricultural Sciences
+- [`autoplot()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`theme_mr()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`theme_mr_pub()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_palette()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`scale_colour_mr()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`scale_fill_mr()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_bootstrap_diagnostics()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_bootstrap_coverage()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_validate_nested()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_split_select()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  [`mr_importance_boot()`](https://wep69.github.io/multiRegFlow/reference/mr_plot.md)
+  : Graphics and resampling diagnostics (Fase 3)
 
 ## Flexible Alternatives
 
@@ -127,9 +194,34 @@ Non-OLS regression engines
   [`mr_report()`](https://wep69.github.io/multiRegFlow/reference/multiRegFlow.md)
   : Guided Multiple Regression for Agricultural Sciences
 
+## Bayesian
+
+Declared-prior Bayesian regression, checks and comparison
+
+- [`mr_bayes()`](https://wep69.github.io/multiRegFlow/reference/mr_bayes.md)
+  [`mr_bayes_prior_predictive()`](https://wep69.github.io/multiRegFlow/reference/mr_bayes.md)
+  [`mr_bayes_ppc()`](https://wep69.github.io/multiRegFlow/reference/mr_bayes.md)
+  [`mr_bayes_sensitivity()`](https://wep69.github.io/multiRegFlow/reference/mr_bayes.md)
+  [`mr_bayes_sbc()`](https://wep69.github.io/multiRegFlow/reference/mr_bayes.md)
+  [`mr_bayes_loo()`](https://wep69.github.io/multiRegFlow/reference/mr_bayes.md)
+  [`mr_bayes_compare()`](https://wep69.github.io/multiRegFlow/reference/mr_bayes.md)
+  [`mr_bayes_brms()`](https://wep69.github.io/multiRegFlow/reference/mr_bayes.md)
+  : Bayesian linear regression with a declared prior
+
+## Conformal, Equivalence and Sensitivity
+
+Distribution-free prediction intervals, TOST and confounding sensitivity
+
+- [`mr_conformal()`](https://wep69.github.io/multiRegFlow/reference/mr_conformal.md)
+  [`mr_conformal_coverage()`](https://wep69.github.io/multiRegFlow/reference/mr_conformal.md)
+  [`mr_tost()`](https://wep69.github.io/multiRegFlow/reference/mr_conformal.md)
+  [`mr_sensitivity_confounding()`](https://wep69.github.io/multiRegFlow/reference/mr_conformal.md)
+  [`mr_stacking()`](https://wep69.github.io/multiRegFlow/reference/mr_conformal.md)
+  : Conformal intervals, equivalence, sensitivity and stacking
+
 ## Comparison and Reporting
 
-Functions for comparing models and generating reports
+Model comparison and auditable reports
 
 - [`mr_fit()`](https://wep69.github.io/multiRegFlow/reference/multiRegFlow.md)
   [`mr_diagnose()`](https://wep69.github.io/multiRegFlow/reference/multiRegFlow.md)

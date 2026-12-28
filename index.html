@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">multiRegFlow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,121 +50,680 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="multiregflow">multiRegFlow<a class="anchor" aria-label="anchor" href="#multiregflow"></a>
 </h1></div>
-<p><code>multiRegFlow</code> provides a guided, auditable workflow for multiple regression in agricultural, soil and plant sciences. The package keeps ordinary least squares as a transparent reference model and connects it to diagnostics, multicollinearity analysis, robust covariance inference, variable selection, regularization, bootstrap, relative importance, flexible alternatives and out-of-sample validation.</p>
-<div class="section level2">
-<h2 id="design-principle">Design principle<a class="anchor" aria-label="anchor" href="#design-principle"></a>
-</h2>
-<p>The package separates two goals that are often mixed in applied analysis:</p>
+<p><code>multiRegFlow</code> provides a guided, auditable workflow for multiple linear regression in agricultural, soil and plant sciences. Ordinary least squares is kept as a transparent reference model and connected to diagnostics, multicollinearity analysis, robust covariance inference, variable selection, regularization, bootstrap, relative importance, flexible alternatives, Bayesian regression with a declared prior, conformal prediction intervals and out-of-sample predictive validation.</p>
+<p>Two goals that are often mixed are kept separate throughout:</p>
 <ul>
 <li>
-<strong>explanation/inference</strong>: estimate conditional associations and uncertainty under a scientifically defined model;</li>
+<strong>explanation / inference</strong> — conditional associations and their uncertainty under a scientifically defined model;</li>
 <li>
-<strong>prediction</strong>: evaluate how accurately the response can be predicted for observations not used during model fitting.</li>
+<strong>prediction</strong> — accuracy for observations not used during fitting, computed from out-of-fold predictions, never from training fit.</li>
 </ul>
-<p>Automated selection is treated as exploratory by default. VIF thresholds do not trigger automatic variable deletion. Predictive performance is computed from out-of-fold predictions rather than training fit.</p>
+<p>Automated selection is exploratory by default. VIF thresholds never trigger automatic variable deletion. Every example below is self-contained (it loads the package, builds its own data and fit, prints an interpretive table and saves a 600 dpi figure), and all numbers shown were produced by running the code exactly as written (seed 42 wherever randomness is involved).</p>
+<div class="section level2">
+<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+</h2>
+<p>Install from GitHub with all dependencies (<code>dependencies = TRUE</code> also brings the <code>Suggests</code> backends used by some examples, e.g. <code>sandwich</code> for HC3):</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Option 1: remotes</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"wep69/multiRegFlow"</span>, dependencies <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Option 2: pak</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"pak"</span>, repos <span class="op">=</span> <span class="st">"https://r-lib.github.io/p/pak/dev/"</span><span class="op">)</span></span>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"wep69/multiRegFlow"</span>, dependencies <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p>Verify the installation:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://wep69.github.io/multiRegFlow/">multiRegFlow</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html" class="external-link">packageVersion</a></span><span class="op">(</span><span class="st">"multiRegFlow"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/multiRegFlow.html">mr_capabilities</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="core-workflow">Core workflow<a class="anchor" aria-label="anchor" href="#core-workflow"></a>
+<h2 id="example-1--fit-and-robust-hc3-inference">Example 1 — Fit and robust (HC3) inference<a class="anchor" aria-label="anchor" href="#example-1--fit-and-robust-hc3-inference"></a>
 </h2>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://wep69.github.io/multiRegFlow/">multiRegFlow</a></span><span class="op">)</span></span>
-<span></span>
 <span><span class="va">soil</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_example_data</a></span><span class="op">(</span><span class="st">"soil_fertility"</span><span class="op">)</span></span>
-<span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span></span>
 <span>  <span class="va">yield_t_ha</span> <span class="op">~</span> <span class="va">soil_pH</span> <span class="op">+</span> <span class="va">organic_matter_pct</span> <span class="op">+</span> <span class="va">clay_pct</span> <span class="op">+</span></span>
 <span>    <span class="va">available_P_mg_dm3</span> <span class="op">+</span> <span class="va">exchangeable_K_mg_dm3</span> <span class="op">+</span></span>
 <span>    <span class="va">soil_moisture_pct</span> <span class="op">+</span> <span class="va">season_rain_mm</span>,</span>
-<span>  <span class="va">soil</span>,</span>
-<span>  goal <span class="op">=</span> <span class="st">"explanation"</span></span>
+<span>  data <span class="op">=</span> <span class="va">soil</span>, goal <span class="op">=</span> <span class="st">"explanation"</span></span>
 <span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="reference/multiRegFlow.html">mr_diagnose</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/multiRegFlow.html">mr_influence</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/multiRegFlow.html">mr_collinearity</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/multiRegFlow.html">mr_inference</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"HC3"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/multiRegFlow.html">mr_importance</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"semi_partial_r2"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/multiRegFlow.html">mr_recommend</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="reference/mr_table.html">glance</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
+<span><span class="co"># HC3 heteroskedasticity-consistent inference (same point estimates,</span></span>
+<span><span class="co"># robust standard errors):</span></span>
+<span><span class="va">inf</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_inference</a></span><span class="op">(</span><span class="va">fit</span>, vcov <span class="op">=</span> <span class="st">"HC3"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/mr_table.html">tidy</a></span><span class="op">(</span><span class="va">inf</span><span class="op">)</span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/mr_plot.html">autoplot</a></span><span class="op">(</span><span class="va">inf</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.create</a></span><span class="op">(</span><span class="st">"figs"</span>, showWarnings <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggsave</a></span><span class="op">(</span><span class="st">"figs/example1_fit_inference.png"</span>, <span class="va">p</span>, width <span class="op">=</span> <span class="fl">8.5</span>, height <span class="op">=</span> <span class="fl">4.8</span>, dpi <span class="op">=</span> <span class="fl">600</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="15%">
+<col width="21%">
+<col width="21%">
+<col width="21%">
+<col width="21%">
+</colgroup>
+<thead><tr>
+<th>Term</th>
+<th align="right">Estimate</th>
+<th align="right">HC3 SE</th>
+<th align="right">95% CI</th>
+<th align="right">p</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>(Intercept)</td>
+<td align="right">1.595</td>
+<td align="right">0.600</td>
+<td align="right">[0.410, 2.781]</td>
+<td align="right">0.0086</td>
+</tr>
+<tr>
+<td>soil_pH</td>
+<td align="right">-0.039</td>
+<td align="right">0.082</td>
+<td align="right">[-0.201, 0.123]</td>
+<td align="right">0.632</td>
+</tr>
+<tr>
+<td>organic_matter_pct</td>
+<td align="right">0.161</td>
+<td align="right">0.057</td>
+<td align="right">[0.049, 0.274]</td>
+<td align="right">0.0052</td>
+</tr>
+<tr>
+<td>clay_pct</td>
+<td align="right">-0.0026</td>
+<td align="right">0.0048</td>
+<td align="right">[-0.0120, 0.0068]</td>
+<td align="right">0.585</td>
+</tr>
+<tr>
+<td>available_P_mg_dm3</td>
+<td align="right">0.0273</td>
+<td align="right">0.0043</td>
+<td align="right">[0.0188, 0.0357]</td>
+<td align="right">1.8e-09</td>
+</tr>
+<tr>
+<td>exchangeable_K_mg_dm3</td>
+<td align="right">0.00714</td>
+<td align="right">0.00131</td>
+<td align="right">[0.00455, 0.00973]</td>
+<td align="right">1.8e-07</td>
+</tr>
+<tr>
+<td>soil_moisture_pct</td>
+<td align="right">0.0248</td>
+<td align="right">0.0101</td>
+<td align="right">[0.0049, 0.0447]</td>
+<td align="right">0.0148</td>
+</tr>
+<tr>
+<td>season_rain_mm</td>
+<td align="right">0.00326</td>
+<td align="right">0.00046</td>
+<td align="right">[0.00235, 0.00417]</td>
+<td align="right">3.8e-11</td>
+</tr>
+</tbody>
+</table>
+<div class="float">
+<img src="figs/example1_fit_inference.png" alt="Example 1: HC3 coefficient intervals"><div class="figcaption">Example 1: HC3 coefficient intervals</div>
+</div>
+<p><strong>Reading.</strong> n = 180, R² = 0.418, adjusted R² = 0.394, residual SD σ = 0.578 t/ha. Holding the other terms fixed, +100 mm of seasonal rain is associated with +0.33 t/ha, +10 mg/dm³ available P with +0.27 t/ha and +50 mg/dm³ exchangeable K with +0.36 t/ha; soil pH and clay are compatible with no conditional association in this specification. HC3 changes only the standard errors, not the point estimates.</p>
+<p><strong>Limitations.</strong> These are conditional associations in an observational specification, not causal effects. Coefficients are on each predictor’s own scale, so magnitudes are not comparable across rows (and the intercept dominates the figure’s axis for the same reason).</p>
 </div>
 <div class="section level2">
-<h2 id="selection-and-shrinkage">Selection and shrinkage<a class="anchor" aria-label="anchor" href="#selection-and-shrinkage"></a>
-</h2>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/multiRegFlow.html">mr_select</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"aic"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/multiRegFlow.html">mr_select</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"bic"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">coll</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_example_data</a></span><span class="op">(</span><span class="st">"agronomy_collinear"</span><span class="op">)</span></span>
-<span><span class="va">fit_coll</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span><span class="va">yield_t_ha</span> <span class="op">~</span> <span class="va">.</span>, <span class="va">coll</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="reference/multiRegFlow.html">mr_regularize</a></span><span class="op">(</span><span class="va">fit_coll</span>, <span class="st">"ridge"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/multiRegFlow.html">mr_regularize</a></span><span class="op">(</span><span class="va">fit_coll</span>, <span class="st">"lasso"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/multiRegFlow.html">mr_regularize</a></span><span class="op">(</span><span class="va">fit_coll</span>, <span class="st">"elastic_net"</span>, alpha <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="bootstrap-and-robust-covariance">Bootstrap and robust covariance<a class="anchor" aria-label="anchor" href="#bootstrap-and-robust-covariance"></a>
-</h2>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/multiRegFlow.html">mr_bootstrap</a></span><span class="op">(</span><span class="va">fit</span>, R <span class="op">=</span> <span class="fl">2000</span>, type <span class="op">=</span> <span class="st">"pairs"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">het</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_example_data</a></span><span class="op">(</span><span class="st">"agronomy_heteroskedastic"</span><span class="op">)</span></span>
-<span><span class="va">fit_het</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span></span>
-<span>  <span class="va">grain_yield_t_ha</span> <span class="op">~</span> <span class="va">N_rate_kg_ha</span> <span class="op">+</span> <span class="va">P_rate_kg_ha</span> <span class="op">+</span> <span class="va">soil_water_m3_m3</span>,</span>
-<span>  <span class="va">het</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="reference/multiRegFlow.html">mr_inference</a></span><span class="op">(</span><span class="va">fit_het</span>, <span class="st">"HC3"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/multiRegFlow.html">mr_bootstrap</a></span><span class="op">(</span><span class="va">fit_het</span>, R <span class="op">=</span> <span class="fl">2000</span>, type <span class="op">=</span> <span class="st">"wild"</span><span class="op">)</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="flexible-alternatives">Flexible alternatives<a class="anchor" aria-label="anchor" href="#flexible-alternatives"></a>
+<h2 id="example-2--residual-diagnostics-and-influence">Example 2 — Residual diagnostics and influence<a class="anchor" aria-label="anchor" href="#example-2--residual-diagnostics-and-influence"></a>
 </h2>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span><span class="va">...</span>, engine <span class="op">=</span> <span class="st">"robust"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span><span class="va">...</span>, engine <span class="op">=</span> <span class="st">"quantile"</span>, tau <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span><span class="va">...</span>, engine <span class="op">=</span> <span class="st">"gam"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span><span class="va">...</span>, engine <span class="op">=</span> <span class="st">"kernel"</span><span class="op">)</span></span></code></pre></div>
-<p>Specialized estimation is delegated to established packages such as <code>robustbase</code>, <code>quantreg</code>, <code>mgcv</code>, <code>np</code>, <code>glmnet</code>, <code>stabs</code>, <code>sandwich</code>, <code>relaimpo</code>, <code>kernelshap</code> and <code>marginaleffects</code>.</p>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://wep69.github.io/multiRegFlow/">multiRegFlow</a></span><span class="op">)</span></span>
+<span><span class="va">soil</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_example_data</a></span><span class="op">(</span><span class="st">"soil_fertility"</span><span class="op">)</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span></span>
+<span>  <span class="va">yield_t_ha</span> <span class="op">~</span> <span class="va">soil_pH</span> <span class="op">+</span> <span class="va">organic_matter_pct</span> <span class="op">+</span> <span class="va">clay_pct</span> <span class="op">+</span></span>
+<span>    <span class="va">available_P_mg_dm3</span> <span class="op">+</span> <span class="va">exchangeable_K_mg_dm3</span> <span class="op">+</span></span>
+<span>    <span class="va">soil_moisture_pct</span> <span class="op">+</span> <span class="va">season_rain_mm</span>,</span>
+<span>  data <span class="op">=</span> <span class="va">soil</span>, goal <span class="op">=</span> <span class="st">"explanation"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">diag</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_diagnose</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/mr_table.html">tidy</a></span><span class="op">(</span><span class="va">diag</span><span class="op">)</span>          <span class="co"># Shapiro-Wilk, Breusch-Pagan, RESET</span></span>
+<span><span class="fu"><a href="reference/mr_table.html">glance</a></span><span class="op">(</span><span class="va">diag</span><span class="op">)</span>        <span class="co"># fit summary + influence counts</span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/mr_plot.html">autoplot</a></span><span class="op">(</span><span class="va">diag</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.create</a></span><span class="op">(</span><span class="st">"figs"</span>, showWarnings <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggsave</a></span><span class="op">(</span><span class="st">"figs/example2_diagnostics.png"</span>, <span class="va">p</span>, width <span class="op">=</span> <span class="fl">8.5</span>, height <span class="op">=</span> <span class="fl">4.8</span>, dpi <span class="op">=</span> <span class="fl">600</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="21%">
+<col width="28%">
+<col width="28%">
+<col width="21%">
+</colgroup>
+<thead><tr>
+<th>Test</th>
+<th align="right">Statistic</th>
+<th align="right">p</th>
+<th>Reading</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Shapiro–Wilk (residual normality)</td>
+<td align="right">W = 0.990</td>
+<td align="right">0.232</td>
+<td>No evidence against normality</td>
+</tr>
+<tr>
+<td>Breusch–Pagan (heteroscedasticity)</td>
+<td align="right">2.089</td>
+<td align="right">0.955</td>
+<td>No evidence of heteroscedasticity</td>
+</tr>
+<tr>
+<td>RESET (specification)</td>
+<td align="right">F = 1.321</td>
+<td align="right">0.270</td>
+<td>No evidence of missed fitted-value curvature</td>
+</tr>
+</tbody>
+</table>
+<div class="float">
+<img src="figs/example2_diagnostics.png" alt="Example 2: residual diagnostics"><div class="figcaption">Example 2: residual diagnostics</div>
+</div>
+<p><strong>Reading.</strong> None of the three tests flags a problem, and influence is mild: 7 of 180 observations exceed Cook’s D &gt; 4/n, with no single dominant point. Classical and HC3 inference (Example 1) therefore tell the same story here.</p>
+<p><strong>Limitations.</strong> A non-significant test is absence of evidence, not proof the assumption holds — power depends on n and on the departure’s shape. Always pair tests with the residual plots; the tests do not check independence/clustering, which must come from the study design.</p>
 </div>
 <div class="section level2">
-<h2 id="prediction-and-comparison">Prediction and comparison<a class="anchor" aria-label="anchor" href="#prediction-and-comparison"></a>
+<h2 id="example-3--multicollinearity-vif--gvif--condition-indices">Example 3 — Multicollinearity (VIF / GVIF / condition indices)<a class="anchor" aria-label="anchor" href="#example-3--multicollinearity-vif--gvif--condition-indices"></a>
 </h2>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">pred_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span></span>
-<span>  <span class="va">yield_t_ha</span> <span class="op">~</span> <span class="va">organic_matter_pct</span> <span class="op">+</span> <span class="va">available_P_mg_dm3</span> <span class="op">+</span> <span class="va">season_rain_mm</span>,</span>
-<span>  <span class="va">soil</span>,</span>
-<span>  goal <span class="op">=</span> <span class="st">"prediction"</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://wep69.github.io/multiRegFlow/">multiRegFlow</a></span><span class="op">)</span></span>
+<span><span class="va">coll</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_example_data</a></span><span class="op">(</span><span class="st">"agronomy_collinear"</span><span class="op">)</span></span>
+<span><span class="va">fit_coll</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span><span class="va">yield_t_ha</span> <span class="op">~</span> <span class="va">.</span>, data <span class="op">=</span> <span class="va">coll</span>, goal <span class="op">=</span> <span class="st">"explanation"</span><span class="op">)</span></span>
+<span><span class="va">col</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_collinearity</a></span><span class="op">(</span><span class="va">fit_coll</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/mr_table.html">tidy</a></span><span class="op">(</span><span class="va">col</span><span class="op">)</span>           <span class="co"># VIF / GVIF per term</span></span>
+<span><span class="fu"><a href="reference/mr_table.html">glance</a></span><span class="op">(</span><span class="va">col</span><span class="op">)</span>         <span class="co"># max GVIF_adj, max condition index, flags</span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/mr_plot.html">autoplot</a></span><span class="op">(</span><span class="va">col</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.create</a></span><span class="op">(</span><span class="st">"figs"</span>, showWarnings <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggsave</a></span><span class="op">(</span><span class="st">"figs/example3_collinearity.png"</span>, <span class="va">p</span>, width <span class="op">=</span> <span class="fl">8.5</span>, height <span class="op">=</span> <span class="fl">4.8</span>, dpi <span class="op">=</span> <span class="fl">600</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr>
+<th>Term</th>
+<th align="right">VIF</th>
+<th align="right">GVIF_adj</th>
+<th align="right">Tolerance</th>
+<th>Flag</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>N_rate_kg_ha</td>
+<td align="right">11.45</td>
+<td align="right">3.38</td>
+<td align="right">0.087</td>
+<td>VIF &gt; 10</td>
+</tr>
+<tr>
+<td>N_uptake_kg_ha</td>
+<td align="right">8.49</td>
+<td align="right">2.91</td>
+<td align="right">0.118</td>
+<td>VIF &gt; 5</td>
+</tr>
+<tr>
+<td>canopy_N_g_m2</td>
+<td align="right">1.71</td>
+<td align="right">1.31</td>
+<td align="right">0.586</td>
+<td>—</td>
+</tr>
+<tr>
+<td>NDVI</td>
+<td align="right">3.60</td>
+<td align="right">1.90</td>
+<td align="right">0.278</td>
+<td>—</td>
+</tr>
+<tr>
+<td>season_rain_mm</td>
+<td align="right">1.03</td>
+<td align="right">1.02</td>
+<td align="right">0.967</td>
+<td>—</td>
+</tr>
+<tr>
+<td>soil_mineral_N_mg_kg</td>
+<td align="right">1.02</td>
+<td align="right">1.01</td>
+<td align="right">0.976</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<div class="float">
+<img src="figs/example3_collinearity.png" alt="Example 3: collinearity"><div class="figcaption">Example 3: collinearity</div>
+</div>
+<p><strong>Reading.</strong> N rate and N uptake are almost the same information (r = 0.939; N rate–NDVI r = 0.847), the maximum condition index is 50.4, and only 8.7% of N-rate variance is unique. Individual N coefficients will be unstable even though joint prediction can remain fine.</p>
+<p><strong>Limitations.</strong> Thresholds (5, 10, condition index 30) are flags, not deletion rules — <code>multiRegFlow</code> never removes a variable automatically. Dropping, combining or regularizing (ridge/lasso via <code><a href="reference/multiRegFlow.html">mr_regularize()</a></code>) is a scientific decision about which quantity you want to estimate.</p>
+</div>
+<div class="section level2">
+<h2 id="example-4--pairs-bootstrap">Example 4 — Pairs bootstrap<a class="anchor" aria-label="anchor" href="#example-4--pairs-bootstrap"></a>
+</h2>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://wep69.github.io/multiRegFlow/">multiRegFlow</a></span><span class="op">)</span></span>
+<span><span class="va">soil</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_example_data</a></span><span class="op">(</span><span class="st">"soil_fertility"</span><span class="op">)</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span></span>
+<span>  <span class="va">yield_t_ha</span> <span class="op">~</span> <span class="va">soil_pH</span> <span class="op">+</span> <span class="va">organic_matter_pct</span> <span class="op">+</span> <span class="va">clay_pct</span> <span class="op">+</span></span>
+<span>    <span class="va">available_P_mg_dm3</span> <span class="op">+</span> <span class="va">exchangeable_K_mg_dm3</span> <span class="op">+</span></span>
+<span>    <span class="va">soil_moisture_pct</span> <span class="op">+</span> <span class="va">season_rain_mm</span>,</span>
+<span>  data <span class="op">=</span> <span class="va">soil</span>, goal <span class="op">=</span> <span class="st">"explanation"</span></span>
 <span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="reference/multiRegFlow.html">mr_validate</a></span><span class="op">(</span><span class="va">pred_fit</span>, v <span class="op">=</span> <span class="fl">10</span>, repeats <span class="op">=</span> <span class="fl">5</span>, seed <span class="op">=</span> <span class="fl">123</span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="reference/multiRegFlow.html">mr_compare()</a></code> reports inferential fit and out-of-sample predictive metrics in separate tables.</p>
+<span><span class="va">boot</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_bootstrap</a></span><span class="op">(</span><span class="va">fit</span>, R <span class="op">=</span> <span class="fl">999</span>, type <span class="op">=</span> <span class="st">"pairs"</span>, seed <span class="op">=</span> <span class="fl">42</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/mr_table.html">tidy</a></span><span class="op">(</span><span class="va">boot</span><span class="op">)</span>          <span class="co"># percentile intervals, sign stability, MCSE</span></span>
+<span><span class="fu"><a href="reference/mr_table.html">glance</a></span><span class="op">(</span><span class="va">boot</span><span class="op">)</span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/mr_plot.html">autoplot</a></span><span class="op">(</span><span class="va">boot</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.create</a></span><span class="op">(</span><span class="st">"figs"</span>, showWarnings <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggsave</a></span><span class="op">(</span><span class="st">"figs/example4_bootstrap.png"</span>, <span class="va">p</span>, width <span class="op">=</span> <span class="fl">8.5</span>, height <span class="op">=</span> <span class="fl">4.8</span>, dpi <span class="op">=</span> <span class="fl">600</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="15%">
+<col width="21%">
+<col width="21%">
+<col width="21%">
+<col width="21%">
+</colgroup>
+<thead><tr>
+<th>Term</th>
+<th align="right">Estimate</th>
+<th align="right">Bootstrap median</th>
+<th align="right">95% percentile CI</th>
+<th align="right">Sign stability</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>(Intercept)</td>
+<td align="right">1.595</td>
+<td align="right">1.589</td>
+<td align="right">[0.489, 2.763]</td>
+<td align="right">0.999</td>
+</tr>
+<tr>
+<td>soil_pH</td>
+<td align="right">-0.039</td>
+<td align="right">-0.037</td>
+<td align="right">[-0.195, 0.111]</td>
+<td align="right">0.697</td>
+</tr>
+<tr>
+<td>organic_matter_pct</td>
+<td align="right">0.161</td>
+<td align="right">0.164</td>
+<td align="right">[0.053, 0.277]</td>
+<td align="right">0.999</td>
+</tr>
+<tr>
+<td>clay_pct</td>
+<td align="right">-0.0026</td>
+<td align="right">-0.0030</td>
+<td align="right">[-0.0116, 0.0062]</td>
+<td align="right">0.730</td>
+</tr>
+<tr>
+<td>available_P_mg_dm3</td>
+<td align="right">0.0273</td>
+<td align="right">0.0271</td>
+<td align="right">[0.0192, 0.0352]</td>
+<td align="right">1.000</td>
+</tr>
+<tr>
+<td>exchangeable_K_mg_dm3</td>
+<td align="right">0.00714</td>
+<td align="right">0.00714</td>
+<td align="right">[0.00453, 0.00969]</td>
+<td align="right">1.000</td>
+</tr>
+<tr>
+<td>soil_moisture_pct</td>
+<td align="right">0.0248</td>
+<td align="right">0.0251</td>
+<td align="right">[0.0040, 0.0439]</td>
+<td align="right">0.993</td>
+</tr>
+<tr>
+<td>season_rain_mm</td>
+<td align="right">0.00326</td>
+<td align="right">0.00328</td>
+<td align="right">[0.00237, 0.00418]</td>
+<td align="right">1.000</td>
+</tr>
+</tbody>
+</table>
+<div class="float">
+<img src="figs/example4_bootstrap.png" alt="Example 4: bootstrap distributions"><div class="figcaption">Example 4: bootstrap distributions</div>
+</div>
+<p><strong>Reading.</strong> All 999 resamples succeeded. Bootstrap intervals agree closely with the HC3 intervals of Example 1, and the same two terms (pH, clay) are the sign-unstable ones (stability 0.70 and 0.73, versus ≥ 0.99 for the rest).</p>
+<p><strong>Limitations.</strong> Pairs bootstrap assumes independent rows; clustered or spatial designs need the cluster / wild-cluster variants. Percentile intervals at R = 999 carry Monte Carlo error (reported as MCSE in <code>tidy(boot)</code>); increase R for publication endpoints.</p>
 </div>
 <div class="section level2">
-<h2 id="synthetic-teaching-datasets">Synthetic teaching datasets<a class="anchor" aria-label="anchor" href="#synthetic-teaching-datasets"></a>
+<h2 id="example-5--out-of-sample-validation-repeated-cv">Example 5 — Out-of-sample validation (repeated CV)<a class="anchor" aria-label="anchor" href="#example-5--out-of-sample-validation-repeated-cv"></a>
 </h2>
-<p>Five frozen datasets are included:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://wep69.github.io/multiRegFlow/">multiRegFlow</a></span><span class="op">)</span></span>
+<span><span class="va">soil</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_example_data</a></span><span class="op">(</span><span class="st">"soil_fertility"</span><span class="op">)</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span></span>
+<span>  <span class="va">yield_t_ha</span> <span class="op">~</span> <span class="va">soil_pH</span> <span class="op">+</span> <span class="va">organic_matter_pct</span> <span class="op">+</span> <span class="va">clay_pct</span> <span class="op">+</span></span>
+<span>    <span class="va">available_P_mg_dm3</span> <span class="op">+</span> <span class="va">exchangeable_K_mg_dm3</span> <span class="op">+</span></span>
+<span>    <span class="va">soil_moisture_pct</span> <span class="op">+</span> <span class="va">season_rain_mm</span>,</span>
+<span>  data <span class="op">=</span> <span class="va">soil</span>, goal <span class="op">=</span> <span class="st">"explanation"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co"># Repeated 10-fold CV: metrics come from out-of-fold predictions only.</span></span>
+<span><span class="va">val</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_validate</a></span><span class="op">(</span><span class="va">fit</span>, v <span class="op">=</span> <span class="fl">10</span>, repeats <span class="op">=</span> <span class="fl">5</span>, seed <span class="op">=</span> <span class="fl">42</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/mr_table.html">tidy</a></span><span class="op">(</span><span class="va">val</span><span class="op">)</span>           <span class="co"># RMSE, MAE, R2, calibration (mean +/- sd over repeats)</span></span>
+<span><span class="fu"><a href="reference/mr_table.html">glance</a></span><span class="op">(</span><span class="va">val</span><span class="op">)</span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/mr_plot.html">autoplot</a></span><span class="op">(</span><span class="va">val</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.create</a></span><span class="op">(</span><span class="st">"figs"</span>, showWarnings <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggsave</a></span><span class="op">(</span><span class="st">"figs/example5_validation.png"</span>, <span class="va">p</span>, width <span class="op">=</span> <span class="fl">8.5</span>, height <span class="op">=</span> <span class="fl">4.8</span>, dpi <span class="op">=</span> <span class="fl">600</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr>
+<th>Metric (out-of-fold)</th>
+<th align="right">Mean</th>
+<th align="right">SD over 5 repeats</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>RMSE (t/ha)</td>
+<td align="right">0.590</td>
+<td align="right">0.003</td>
+</tr>
+<tr>
+<td>MAE (t/ha)</td>
+<td align="right">0.482</td>
+<td align="right">0.004</td>
+</tr>
+<tr>
+<td>R²</td>
+<td align="right">0.365</td>
+<td align="right">0.007</td>
+</tr>
+<tr>
+<td>Calibration intercept</td>
+<td align="right">0.363</td>
+<td align="right">0.064</td>
+</tr>
+<tr>
+<td>Calibration slope</td>
+<td align="right">0.935</td>
+<td align="right">0.011</td>
+</tr>
+</tbody>
+</table>
+<div class="float">
+<img src="figs/example5_validation.png" alt="Example 5: out-of-fold validation"><div class="figcaption">Example 5: out-of-fold validation</div>
+</div>
+<p><strong>Reading.</strong> Out-of-fold R² = 0.365 versus in-sample R² = 0.418: about 0.05 of R² is optimism. RMSE = 0.590 t/ha is the honest predictive error scale, and the calibration slope of 0.935 indicates mild overfitting (predictions slightly too spread out).</p>
+<p><strong>Limitations.</strong> Random folds assume exchangeable rows; grouped, spatial or temporal data need grouped folds or the prediction error will be optimistic. CV estimates the error of the <em>procedure</em> at 90% training size, not of this exact fitted model on a new site/season.</p>
+</div>
+<div class="section level2">
+<h2 id="example-6--relative-importance-semi-partial-r²">Example 6 — Relative importance (semi-partial R²)<a class="anchor" aria-label="anchor" href="#example-6--relative-importance-semi-partial-r%C2%B2"></a>
+</h2>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://wep69.github.io/multiRegFlow/">multiRegFlow</a></span><span class="op">)</span></span>
+<span><span class="va">soil</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_example_data</a></span><span class="op">(</span><span class="st">"soil_fertility"</span><span class="op">)</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span></span>
+<span>  <span class="va">yield_t_ha</span> <span class="op">~</span> <span class="va">soil_pH</span> <span class="op">+</span> <span class="va">organic_matter_pct</span> <span class="op">+</span> <span class="va">clay_pct</span> <span class="op">+</span></span>
+<span>    <span class="va">available_P_mg_dm3</span> <span class="op">+</span> <span class="va">exchangeable_K_mg_dm3</span> <span class="op">+</span></span>
+<span>    <span class="va">soil_moisture_pct</span> <span class="op">+</span> <span class="va">season_rain_mm</span>,</span>
+<span>  data <span class="op">=</span> <span class="va">soil</span>, goal <span class="op">=</span> <span class="st">"explanation"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">imp</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_importance</a></span><span class="op">(</span><span class="va">fit</span>, method <span class="op">=</span> <span class="st">"semi_partial_r2"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/mr_table.html">tidy</a></span><span class="op">(</span><span class="va">imp</span><span class="op">)</span>           <span class="co"># unique R2 contribution of each term</span></span>
+<span><span class="fu"><a href="reference/mr_table.html">glance</a></span><span class="op">(</span><span class="va">imp</span><span class="op">)</span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/mr_plot.html">autoplot</a></span><span class="op">(</span><span class="va">imp</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.create</a></span><span class="op">(</span><span class="st">"figs"</span>, showWarnings <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggsave</a></span><span class="op">(</span><span class="st">"figs/example6_importance.png"</span>, <span class="va">p</span>, width <span class="op">=</span> <span class="fl">8.5</span>, height <span class="op">=</span> <span class="fl">4.8</span>, dpi <span class="op">=</span> <span class="fl">600</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr>
+<th>Term</th>
+<th align="right">Semi-partial R² (unique)</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>season_rain_mm</td>
+<td align="right">0.147</td>
+</tr>
+<tr>
+<td>available_P_mg_dm3</td>
+<td align="right">0.118</td>
+</tr>
+<tr>
+<td>exchangeable_K_mg_dm3</td>
+<td align="right">0.106</td>
+</tr>
+<tr>
+<td>organic_matter_pct</td>
+<td align="right">0.028</td>
+</tr>
+<tr>
+<td>soil_moisture_pct</td>
+<td align="right">0.020</td>
+</tr>
+<tr>
+<td>soil_pH</td>
+<td align="right">0.0010</td>
+</tr>
+<tr>
+<td>clay_pct</td>
+<td align="right">0.0009</td>
+</tr>
+</tbody>
+</table>
+<div class="float">
+<img src="figs/example6_importance.png" alt="Example 6: semi-partial R2 importance"><div class="figcaption">Example 6: semi-partial R2 importance</div>
+</div>
+<p><strong>Reading.</strong> Rain, P and K each contribute 0.11–0.15 of unique R²; pH and clay contribute ≈ 0.001 each once the others are in the model — consistent with their intervals covering zero in Examples 1 and 4.</p>
+<p><strong>Limitations.</strong> Semi-partial R² is unique contribution <em>given the other terms in this specification</em>; it is not a causal share, it changes if the term set changes, and the values need not sum to the model R² (here they sum to 0.420 vs R² = 0.418). Shared variance among correlated predictors is credited to none of them.</p>
+</div>
+<div class="section level2">
+<h2 id="example-7--bayesian-regression-with-a-declared-prior">Example 7 — Bayesian regression with a declared prior<a class="anchor" aria-label="anchor" href="#example-7--bayesian-regression-with-a-declared-prior"></a>
+</h2>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://wep69.github.io/multiRegFlow/">multiRegFlow</a></span><span class="op">)</span></span>
+<span><span class="va">soil</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_example_data</a></span><span class="op">(</span><span class="st">"soil_fertility"</span><span class="op">)</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span></span>
+<span>  <span class="va">yield_t_ha</span> <span class="op">~</span> <span class="va">soil_pH</span> <span class="op">+</span> <span class="va">organic_matter_pct</span> <span class="op">+</span> <span class="va">clay_pct</span> <span class="op">+</span></span>
+<span>    <span class="va">available_P_mg_dm3</span> <span class="op">+</span> <span class="va">exchangeable_K_mg_dm3</span> <span class="op">+</span></span>
+<span>    <span class="va">soil_moisture_pct</span> <span class="op">+</span> <span class="va">season_rain_mm</span>,</span>
+<span>  data <span class="op">=</span> <span class="va">soil</span>, goal <span class="op">=</span> <span class="st">"explanation"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co"># The prior is mandatory and declared -- there is no silent default.</span></span>
+<span><span class="co"># Scales below are on each coefficient's own units (yield t/ha per unit).</span></span>
+<span><span class="va">prior</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>  beta_sd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"(Intercept)"</span> <span class="op">=</span> <span class="fl">5</span>, soil_pH <span class="op">=</span> <span class="fl">1</span>, organic_matter_pct <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>              clay_pct <span class="op">=</span> <span class="fl">0.1</span>, available_P_mg_dm3 <span class="op">=</span> <span class="fl">0.1</span>,</span>
+<span>              exchangeable_K_mg_dm3 <span class="op">=</span> <span class="fl">0.05</span>, soil_moisture_pct <span class="op">=</span> <span class="fl">0.2</span>,</span>
+<span>              season_rain_mm <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span>,</span>
+<span>  sigma_shape <span class="op">=</span> <span class="fl">3</span>, sigma_rate <span class="op">=</span> <span class="fl">1</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">bayes</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/mr_bayes.html">mr_bayes</a></span><span class="op">(</span><span class="va">fit</span>, prior <span class="op">=</span> <span class="va">prior</span>, chains <span class="op">=</span> <span class="fl">4</span>, iter <span class="op">=</span> <span class="fl">2000</span>,</span>
+<span>                  warmup <span class="op">=</span> <span class="fl">1000</span>, seed <span class="op">=</span> <span class="fl">42</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/mr_table.html">tidy</a></span><span class="op">(</span><span class="va">bayes</span><span class="op">)</span>         <span class="co"># median, HDI 89/95, pd, ESS, split-Rhat</span></span>
+<span><span class="fu"><a href="reference/mr_table.html">glance</a></span><span class="op">(</span><span class="va">bayes</span><span class="op">)</span>       <span class="co"># sigma median, max Rhat, min ESS, converged</span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/mr_plot.html">autoplot</a></span><span class="op">(</span><span class="va">bayes</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.create</a></span><span class="op">(</span><span class="st">"figs"</span>, showWarnings <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggsave</a></span><span class="op">(</span><span class="st">"figs/example7_bayesian.png"</span>, <span class="va">p</span>, width <span class="op">=</span> <span class="fl">8.5</span>, height <span class="op">=</span> <span class="fl">4.8</span>, dpi <span class="op">=</span> <span class="fl">600</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="15%">
+<col width="21%">
+<col width="21%">
+<col width="21%">
+<col width="21%">
+</colgroup>
+<thead><tr>
+<th>Term</th>
+<th align="right">Posterior median</th>
+<th align="right">SD</th>
+<th align="right">95% HDI</th>
+<th align="right">pd</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>(Intercept)</td>
+<td align="right">1.583</td>
+<td align="right">0.585</td>
+<td align="right">[0.390, 2.675]</td>
+<td align="right">0.997</td>
+</tr>
+<tr>
+<td>soil_pH</td>
+<td align="right">-0.037</td>
+<td align="right">0.074</td>
+<td align="right">[-0.182, 0.104]</td>
+<td align="right">0.695</td>
+</tr>
+<tr>
+<td>organic_matter_pct</td>
+<td align="right">0.161</td>
+<td align="right">0.057</td>
+<td align="right">[0.050, 0.274]</td>
+<td align="right">0.998</td>
+</tr>
+<tr>
+<td>clay_pct</td>
+<td align="right">-0.0027</td>
+<td align="right">0.0050</td>
+<td align="right">[-0.0124, 0.0072]</td>
+<td align="right">0.703</td>
+</tr>
+<tr>
+<td>available_P_mg_dm3</td>
+<td align="right">0.0273</td>
+<td align="right">0.0046</td>
+<td align="right">[0.0183, 0.0364]</td>
+<td align="right">1.000</td>
+</tr>
+<tr>
+<td>exchangeable_K_mg_dm3</td>
+<td align="right">0.00717</td>
+<td align="right">0.00128</td>
+<td align="right">[0.00456, 0.00957]</td>
+<td align="right">1.000</td>
+</tr>
+<tr>
+<td>soil_moisture_pct</td>
+<td align="right">0.0248</td>
+<td align="right">0.0103</td>
+<td align="right">[0.0039, 0.0445]</td>
+<td align="right">0.991</td>
+</tr>
+<tr>
+<td>season_rain_mm</td>
+<td align="right">0.00327</td>
+<td align="right">0.00050</td>
+<td align="right">[0.00228, 0.00424]</td>
+<td align="right">1.000</td>
+</tr>
+</tbody>
+</table>
+<div class="float">
+<img src="figs/example7_bayesian.png" alt="Example 7: posterior intervals"><div class="figcaption">Example 7: posterior intervals</div>
+</div>
+<p><strong>Reading.</strong> With weakly informative declared priors, posterior medians match OLS closely; σ median = 0.579, max split-R̂ = 1.001, min ESS = 7200, converged = TRUE. <code>pd</code> is the posterior probability of the median’s sign — for pH it is only 0.695, mirroring the frequentist ambiguity.</p>
+<p><strong>Limitations.</strong> The prior is mandatory and must be declared on each coefficient’s own scale — there is no silent default, and no Bayes factor is computed. <code>pd</code> is never converted to a p-value. Check the prior with <code><a href="reference/mr_bayes.html">mr_bayes_prior_predictive()</a></code> before fitting and <code><a href="reference/mr_bayes.html">mr_bayes_sensitivity()</a></code> afterwards; associations remain conditional on the specification and prior, not causal by themselves.</p>
+</div>
+<div class="section level2">
+<h2 id="example-8--conformal-prediction-intervals-cv">Example 8 — Conformal prediction intervals (CV+)<a class="anchor" aria-label="anchor" href="#example-8--conformal-prediction-intervals-cv"></a>
+</h2>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://wep69.github.io/multiRegFlow/">multiRegFlow</a></span><span class="op">)</span></span>
+<span><span class="va">soil</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_example_data</a></span><span class="op">(</span><span class="st">"soil_fertility"</span><span class="op">)</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span></span>
+<span>  <span class="va">yield_t_ha</span> <span class="op">~</span> <span class="va">soil_pH</span> <span class="op">+</span> <span class="va">organic_matter_pct</span> <span class="op">+</span> <span class="va">clay_pct</span> <span class="op">+</span></span>
+<span>    <span class="va">available_P_mg_dm3</span> <span class="op">+</span> <span class="va">exchangeable_K_mg_dm3</span> <span class="op">+</span></span>
+<span>    <span class="va">soil_moisture_pct</span> <span class="op">+</span> <span class="va">season_rain_mm</span>,</span>
+<span>  data <span class="op">=</span> <span class="va">soil</span>, goal <span class="op">=</span> <span class="st">"explanation"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co"># CV+ conformal intervals: marginal 90% guarantee under exchangeability</span></span>
+<span><span class="co"># (not conditional, not a confidence interval for the mean).</span></span>
+<span><span class="va">conf</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/mr_conformal.html">mr_conformal</a></span><span class="op">(</span><span class="va">fit</span>, level <span class="op">=</span> <span class="fl">0.90</span>, method <span class="op">=</span> <span class="st">"cv_plus"</span>, v <span class="op">=</span> <span class="fl">5</span>, seed <span class="op">=</span> <span class="fl">42</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="reference/mr_table.html">tidy</a></span><span class="op">(</span><span class="va">conf</span><span class="op">)</span><span class="op">)</span>    <span class="co"># prediction, lower, upper, width per row</span></span>
+<span><span class="fu"><a href="reference/mr_table.html">glance</a></span><span class="op">(</span><span class="va">conf</span><span class="op">)</span>        <span class="co"># method, level, median width</span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/mr_plot.html">autoplot</a></span><span class="op">(</span><span class="va">conf</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.create</a></span><span class="op">(</span><span class="st">"figs"</span>, showWarnings <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggsave</a></span><span class="op">(</span><span class="st">"figs/example8_conformal.png"</span>, <span class="va">p</span>, width <span class="op">=</span> <span class="fl">8.5</span>, height <span class="op">=</span> <span class="fl">4.8</span>, dpi <span class="op">=</span> <span class="fl">600</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr>
+<th align="right">Row</th>
+<th align="right">Prediction</th>
+<th align="right">Lower</th>
+<th align="right">Upper</th>
+<th align="right">Width</th>
+</tr></thead>
+<tbody>
+<tr>
+<td align="right">1</td>
+<td align="right">5.274</td>
+<td align="right">4.151</td>
+<td align="right">6.407</td>
+<td align="right">2.257</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="right">5.938</td>
+<td align="right">4.786</td>
+<td align="right">7.116</td>
+<td align="right">2.331</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right">5.284</td>
+<td align="right">4.086</td>
+<td align="right">6.466</td>
+<td align="right">2.380</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="right">5.232</td>
+<td align="right">4.057</td>
+<td align="right">6.395</td>
+<td align="right">2.338</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="right">5.234</td>
+<td align="right">4.060</td>
+<td align="right">6.343</td>
+<td align="right">2.283</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td align="right">5.797</td>
+<td align="right">4.670</td>
+<td align="right">6.980</td>
+<td align="right">2.309</td>
+</tr>
+</tbody>
+</table>
+<div class="float">
+<img src="figs/example8_conformal.png" alt="Example 8: CV+ conformal intervals"><div class="figcaption">Example 8: CV+ conformal intervals</div>
+</div>
+<p><strong>Reading.</strong> Median interval width is 2.31 t/ha (range 2.22–2.39) at marginal 90% level — much wider than a confidence interval for the mean, because it must contain a <em>new observation</em>, including its residual noise (σ ≈ 0.58 t/ha).</p>
+<p><strong>Limitations.</strong> The guarantee is marginal over calibration/test draws under exchangeability — not conditional on a given field, season or covariate region — and CV+/jackknife+ are typically conservative (coverage above nominal). Intervals above are shown on the used data (in-sample, labelled as such); supply <code>newdata</code> for genuinely new observations, and use grouped splits when rows are clustered.</p>
+</div>
+<div class="section level2">
+<h2 id="scope-and-limitations">Scope and limitations<a class="anchor" aria-label="anchor" href="#scope-and-limitations"></a>
+</h2>
 <ul>
-<li><code>soil_fertility</code></li>
-<li><code>plant_growth</code></li>
-<li><code>agronomy_collinear</code></li>
-<li><code>irrigation_nonlinear</code></li>
-<li><code>agronomy_heteroskedastic</code></li>
+<li>Numeric responses and (generalized) linear-model structure; specialized estimation is delegated to established packages (<code>sandwich</code>, <code>glmnet</code>, <code>mgcv</code>, <code>brms</code>, …) through guarded <code>Suggests</code> backends, which <code>dependencies = TRUE</code> installs.</li>
+<li>Inference, importance and Bayesian summaries are conditional on the declared specification (and prior); none of them converts an observational association into a causal effect.</li>
+<li>Prediction claims require out-of-fold evaluation with folds that respect the sampling structure (groups, space, time).</li>
 </ul>
-<p>They are synthetic and intended only for teaching, testing and reproducible examples.</p>
 </div>
 <div class="section level2">
-<h2 id="documentation">Documentation<a class="anchor" aria-label="anchor" href="#documentation"></a>
+<h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
 </h2>
-<p>The package includes 13 English vignettes organized from overview and foundations to diagnostics, collinearity, selection, regularization, bootstrap, importance, flexible alternatives, predictive validation, soil and plant-science case studies, and reporting/audit trails.</p>
-</div>
-<div class="section level2">
-<h2 id="validation">Validation<a class="anchor" aria-label="anchor" href="#validation"></a>
-</h2>
-<p>The source tree includes <code>LOCAL_VALIDATION.md</code> and <code>VALIDATION_STATUS.md</code>. The local validation workflow executes package examples, optional backends, vignette rendering, <code>R CMD build</code>, and <code>R CMD check --as-cran</code>.</p>
-</div>
-<div class="section level2">
-<h2 id="maintainer-metadata">Maintainer metadata<a class="anchor" aria-label="anchor" href="#maintainer-metadata"></a>
-</h2>
-<p>The current development source uses <code>maintainer@multiregflow.invalid</code> as an explicit placeholder. Replace it with a verified maintainer email before CRAN submission or public release.</p>
+<p>MIT + file LICENSE.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">

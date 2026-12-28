@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">multiRegFlow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,6 +60,7 @@
 
     
     
+<p><em>Package version: multiRegFlow 0.3.0.</em></p>
 <div class="section level2">
 <h2 id="why-regularize">Why regularize?<a class="anchor" aria-label="anchor" href="#why-regularize"></a>
 </h2>
@@ -78,13 +79,20 @@ keeps regularization separate from confirmatory OLS inference.</p>
 <code class="sourceCode R"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_example_data</a></span><span class="op">(</span><span class="st">"agronomy_collinear"</span><span class="op">)</span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span><span class="va">yield_t_ha</span> <span class="op">~</span> <span class="va">.</span>, <span class="va">d</span>, goal <span class="op">=</span> <span class="st">"prediction"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/multiRegFlow.html">mr_collinearity</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">$</span><span class="va">VIF</span></span>
-<span><span class="co">#&gt;                   term       VIF  tolerance flag_vif5 flag_vif10</span></span>
-<span><span class="co">#&gt; 1         N_rate_kg_ha 11.449832 0.08733752      TRUE       TRUE</span></span>
-<span><span class="co">#&gt; 2       N_uptake_kg_ha  8.485220 0.11785198      TRUE      FALSE</span></span>
-<span><span class="co">#&gt; 3        canopy_N_g_m2  1.707740 0.58556922     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 4                 NDVI  3.597993 0.27793270     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 5       season_rain_mm  1.033892 0.96721862     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 6 soil_mineral_N_mg_kg  1.024386 0.97619415     FALSE      FALSE</span></span></code></pre></div>
+<span><span class="co">#&gt;                   term df       VIF      GVIF GVIF_adj  tolerance flag_vif5</span></span>
+<span><span class="co">#&gt; 1         N_rate_kg_ha  1 11.449832 11.449832 3.383760 0.08733752      TRUE</span></span>
+<span><span class="co">#&gt; 2       N_uptake_kg_ha  1  8.485220  8.485220 2.912940 0.11785198      TRUE</span></span>
+<span><span class="co">#&gt; 3        canopy_N_g_m2  1  1.707740  1.707740 1.306805 0.58556922     FALSE</span></span>
+<span><span class="co">#&gt; 4                 NDVI  1  3.597993  3.597993 1.896838 0.27793270     FALSE</span></span>
+<span><span class="co">#&gt; 5       season_rain_mm  1  1.033892  1.033892 1.016805 0.96721862     FALSE</span></span>
+<span><span class="co">#&gt; 6 soil_mineral_N_mg_kg  1  1.024386  1.024386 1.012120 0.97619415     FALSE</span></span>
+<span><span class="co">#&gt;   flag_vif10</span></span>
+<span><span class="co">#&gt; 1       TRUE</span></span>
+<span><span class="co">#&gt; 2      FALSE</span></span>
+<span><span class="co">#&gt; 3      FALSE</span></span>
+<span><span class="co">#&gt; 4      FALSE</span></span>
+<span><span class="co">#&gt; 5      FALSE</span></span>
+<span><span class="co">#&gt; 6      FALSE</span></span></code></pre></div>
 <p>The related N-status measurements create a realistic setting in which
 coefficient stabilization is valuable.</p>
 </div>
@@ -97,18 +105,12 @@ coefficient stabilization is valuable.</p>
 <span>                         lambda <span class="op">=</span> <span class="st">"1se"</span>, seed <span class="op">=</span> <span class="fl">101</span><span class="op">)</span></span>
 <span>  <span class="va">ridge</span><span class="op">$</span><span class="va">coefficients</span></span>
 <span>  <span class="va">ridge</span><span class="op">$</span><span class="va">lambda_1se</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; [1] 0.4523893</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 <p>Ridge retains all predictors but shrinks their coefficients. This
 makes it well suited to groups of correlated measurements that all carry
 information.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/exists.html" class="external-link">exists</a></span><span class="op">(</span><span class="st">"ridge"</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">ridge</span><span class="op">$</span><span class="va">model</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="v05-regularization_files/figure-html/ridgecv-1.png" class="r-plt" alt="Cross-validation curve for ridge regression." width="672"><p class="caption">
-Cross-validation curve for ridge regression.
-</p>
-</div>
 </div>
 <div class="section level2">
 <h2 id="example-2-lasso">Example 2: lasso<a class="anchor" aria-label="anchor" href="#example-2-lasso"></a>
@@ -119,15 +121,7 @@ Cross-validation curve for ridge regression.
 <span>                         lambda <span class="op">=</span> <span class="st">"1se"</span>, seed <span class="op">=</span> <span class="fl">101</span><span class="op">)</span></span>
 <span>  <span class="va">lasso</span><span class="op">$</span><span class="va">selected</span></span>
 <span>  <span class="va">lasso</span><span class="op">$</span><span class="va">coefficients</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt;                       lambda.1se</span></span>
-<span><span class="co">#&gt; (Intercept)          3.481387000</span></span>
-<span><span class="co">#&gt; N_rate_kg_ha         0.021377170</span></span>
-<span><span class="co">#&gt; N_uptake_kg_ha       0.000000000</span></span>
-<span><span class="co">#&gt; canopy_N_g_m2        0.000000000</span></span>
-<span><span class="co">#&gt; NDVI                 0.000000000</span></span>
-<span><span class="co">#&gt; season_rain_mm       0.003494168</span></span>
-<span><span class="co">#&gt; soil_mineral_N_mg_kg 0.063029906</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 <p>Lasso performs shrinkage and selection. With highly correlated
 predictors, the selected member of a group can change under small
 perturbations of the data. That instability is not a software failure;
@@ -143,15 +137,7 @@ encode similar signals.</p>
 <span>                        nfolds <span class="op">=</span> <span class="fl">5</span>, lambda <span class="op">=</span> <span class="st">"1se"</span>, seed <span class="op">=</span> <span class="fl">101</span><span class="op">)</span></span>
 <span>  <span class="va">enet</span><span class="op">$</span><span class="va">selected</span></span>
 <span>  <span class="va">enet</span><span class="op">$</span><span class="va">coefficients</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt;                       lambda.1se</span></span>
-<span><span class="co">#&gt; (Intercept)          3.056501192</span></span>
-<span><span class="co">#&gt; N_rate_kg_ha         0.016005006</span></span>
-<span><span class="co">#&gt; N_uptake_kg_ha       0.004635089</span></span>
-<span><span class="co">#&gt; canopy_N_g_m2        0.001134504</span></span>
-<span><span class="co">#&gt; NDVI                 0.784270005</span></span>
-<span><span class="co">#&gt; season_rain_mm       0.003646561</span></span>
-<span><span class="co">#&gt; soil_mineral_N_mg_kg 0.064416101</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 <p>Elastic net often behaves more smoothly than lasso when predictors
 occur in correlated groups. The mixing parameter <code>alpha</code>
 controls the balance between ridge and lasso penalties.</p>
@@ -165,9 +151,7 @@ controls the balance between ridge and lasso penalties.</p>
 <span>                             nfolds <span class="op">=</span> <span class="fl">5</span>, seed <span class="op">=</span> <span class="fl">101</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>lambda_min <span class="op">=</span> <span class="va">lasso_min</span><span class="op">$</span><span class="va">lambda_min</span>,</span>
 <span>    lambda_1se <span class="op">=</span> <span class="va">lasso_min</span><span class="op">$</span><span class="va">lambda_1se</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt;  lambda_min  lambda_1se </span></span>
-<span><span class="co">#&gt; 0.006121043 0.131873880</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 <p><code>lambda.min</code> minimizes cross-validated loss.
 <code>lambda.1se</code> selects a more regularized solution whose
 estimated loss is within one standard error of the minimum. The latter
@@ -191,9 +175,7 @@ also contain partially redundant information.</p>
 <span>  <span class="va">soil_ridge</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_regularize</a></span><span class="op">(</span><span class="va">soil_fit</span>, <span class="st">"ridge"</span>, nfolds <span class="op">=</span> <span class="fl">5</span>, seed <span class="op">=</span> <span class="fl">22</span><span class="op">)</span></span>
 <span>  <span class="va">soil_lasso</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_regularize</a></span><span class="op">(</span><span class="va">soil_fit</span>, <span class="st">"lasso"</span>, nfolds <span class="op">=</span> <span class="fl">5</span>, seed <span class="op">=</span> <span class="fl">22</span><span class="op">)</span></span>
 <span>  <span class="va">soil_lasso</span><span class="op">$</span><span class="va">selected</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; [1] "organic_matter_pct"    "available_P_mg_dm3"    "exchangeable_K_mg_dm3"</span></span>
-<span><span class="co">#&gt; [4] "season_rain_mm"</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="plant-science-example">Plant-science example<a class="anchor" aria-label="anchor" href="#plant-science-example"></a>
@@ -211,9 +193,7 @@ also contain partially redundant information.</p>
 <span>  <span class="va">plant_enet</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_regularize</a></span><span class="op">(</span><span class="va">plant_fit</span>, <span class="st">"elastic_net"</span>, alpha <span class="op">=</span> <span class="fl">0.4</span>,</span>
 <span>                              nfolds <span class="op">=</span> <span class="fl">5</span>, seed <span class="op">=</span> <span class="fl">23</span><span class="op">)</span></span>
 <span>  <span class="va">plant_enet</span><span class="op">$</span><span class="va">selected</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; [1] "leaf_area_cm2"        "chlorophyll_spad"     "leaf_N_pct"          </span></span>
-<span><span class="co">#&gt; [4] "stomatal_conductance" "plant_height_cm"      "root_mass_g"</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="coefficient-interpretation">Coefficient interpretation<a class="anchor" aria-label="anchor" href="#coefficient-interpretation"></a>

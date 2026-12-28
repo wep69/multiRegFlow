@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">multiRegFlow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,6 +60,7 @@
 
     
     
+<p><em>Package version: multiRegFlow 0.3.0.</em></p>
 <div class="section level2">
 <h2 id="scientific-setting">Scientific setting<a class="anchor" aria-label="anchor" href="#scientific-setting"></a>
 </h2>
@@ -503,8 +504,8 @@ analysis.</p>
 <span><span class="co">#&gt;     227.960905310908, 184.983755233964, 125.919577838178, 201.524438323416, </span></span>
 <span><span class="co">#&gt;     193.770545802864, 182.419114091248, 155.155025771463, 216.019940752097, </span></span>
 <span><span class="co">#&gt;     195.491575014129, 181.798926867471, 196.389879213564, 194.72846033814, </span></span>
-<span><span class="co">#&gt;     231.953533512891, 222.31840186501, 169.83922920699)), class = "data.frame", row.names = c(NA, </span></span>
-<span><span class="co">#&gt;     -160L)))</span></span>
+<span><span class="co">#&gt;     231.953533512891, 222.31840186501, 169.83922920699)), row.names = c(NA, </span></span>
+<span><span class="co">#&gt;     160L), class = "data.frame"))</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Residuals:</span></span>
 <span><span class="co">#&gt;     Min      1Q  Median      3Q     Max </span></span>
@@ -556,114 +557,167 @@ form are separate aspects of adequacy.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">infl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_influence</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">infl</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">infl</span><span class="op">$</span><span class="va">cooks_distance</span><span class="op">)</span>, <span class="op">]</span>, <span class="fl">8</span><span class="op">)</span></span>
-<span><span class="co">#&gt;     row   fitted  residual rstandard  rstudent   leverage cooks_distance</span></span>
-<span><span class="co">#&gt; 74   74 31.56761 -3.449009 -2.670675 -2.726616 0.10185983     0.10111390</span></span>
-<span><span class="co">#&gt; 8     8 25.99566 -3.548672 -2.711276 -2.770158 0.07746745     0.07716050</span></span>
-<span><span class="co">#&gt; 141 141 22.86846  3.000829  2.282561  2.315063 0.06924615     0.04845246</span></span>
-<span><span class="co">#&gt; 143 143 26.00007 -3.162670 -2.394563 -2.433004 0.06059528     0.04623261</span></span>
-<span><span class="co">#&gt; 68   68 21.01400 -2.945462 -2.237585 -2.267876 0.06686303     0.04484454</span></span>
-<span><span class="co">#&gt; 93   93 27.60275  2.682488  2.050487  2.072597 0.07836491     0.04468758</span></span>
-<span><span class="co">#&gt; 3     3 28.23215 -3.160961 -2.388019 -2.426096 0.05646012     0.04265473</span></span>
-<span><span class="co">#&gt; 137 137 20.97774 -2.125191 -1.639151 -1.648384 0.09477810     0.03516423</span></span>
-<span><span class="co">#&gt;         dffits max_abs_dfbeta flag_leverage flag_cook flag_dffits flag_dfbeta</span></span>
-<span><span class="co">#&gt; 74  -0.9182341      0.6579258          TRUE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 8   -0.8027370      0.5310012         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 141  0.6314562      0.3503523         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 143 -0.6179252      0.4062075         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 68  -0.6070712      0.4182276         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 93   0.6043608      0.2964152         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 3   -0.5934700      0.4713866         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 137 -0.5333778      0.3179097         FALSE      TRUE        TRUE        TRUE</span></span></code></pre></div>
+<span><span class="co">#&gt;     row original_row   fitted  residual rstandard  rstudent   leverage</span></span>
+<span><span class="co">#&gt; 74   74           74 31.56761 -3.449009 -2.670675 -2.726616 0.10185983</span></span>
+<span><span class="co">#&gt; 8     8            8 25.99566 -3.548672 -2.711276 -2.770158 0.07746745</span></span>
+<span><span class="co">#&gt; 141 141          141 22.86846  3.000829  2.282561  2.315063 0.06924615</span></span>
+<span><span class="co">#&gt; 143 143          143 26.00007 -3.162670 -2.394563 -2.433004 0.06059528</span></span>
+<span><span class="co">#&gt; 68   68           68 21.01400 -2.945462 -2.237585 -2.267876 0.06686303</span></span>
+<span><span class="co">#&gt; 93   93           93 27.60275  2.682488  2.050487  2.072597 0.07836491</span></span>
+<span><span class="co">#&gt; 3     3            3 28.23215 -3.160961 -2.388019 -2.426096 0.05646012</span></span>
+<span><span class="co">#&gt; 137 137          137 20.97774 -2.125191 -1.639151 -1.648384 0.09477810</span></span>
+<span><span class="co">#&gt;     cooks_distance     dffits max_abs_dfbeta flag_leverage flag_cook</span></span>
+<span><span class="co">#&gt; 74      0.10111390 -0.9182341      0.6579258          TRUE      TRUE</span></span>
+<span><span class="co">#&gt; 8       0.07716050 -0.8027370      0.5310012         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 141     0.04845246  0.6314562      0.3503523         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 143     0.04623261 -0.6179252      0.4062075         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 68      0.04484454 -0.6070712      0.4182276         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 93      0.04468758  0.6043608      0.2964152         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 3       0.04265473 -0.5934700      0.4713866         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 137     0.03516423 -0.5333778      0.3179097         FALSE      TRUE</span></span>
+<span><span class="co">#&gt;     flag_dffits flag_dfbeta</span></span>
+<span><span class="co">#&gt; 74         TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 8          TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 141        TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 143        TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 68         TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 93         TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 3          TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 137        TRUE        TRUE</span></span></code></pre></div>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">infl</span>, <span class="va">flag_leverage</span> <span class="op">|</span> <span class="va">flag_cook</span> <span class="op">|</span> <span class="va">flag_dffits</span> <span class="op">|</span> <span class="va">flag_dfbeta</span><span class="op">)</span></span>
-<span><span class="co">#&gt;     row   fitted  residual  rstandard   rstudent   leverage cooks_distance</span></span>
-<span><span class="co">#&gt; 1     1 24.15254 -1.740716 -1.3214030 -1.3246797 0.06549292    0.015296509</span></span>
-<span><span class="co">#&gt; 2     2 28.95439 -2.147535 -1.6209874 -1.6297949 0.05481116    0.019046699</span></span>
-<span><span class="co">#&gt; 3     3 28.23215 -3.160961 -2.3880190 -2.4260961 0.05646012    0.042654726</span></span>
-<span><span class="co">#&gt; 4     4 26.19094  1.926298  1.4586957  1.4641738 0.06089292    0.017246110</span></span>
-<span><span class="co">#&gt; 8     8 25.99566 -3.548672 -2.7112759 -2.7701577 0.07746745    0.077160497</span></span>
-<span><span class="co">#&gt; 10   10 22.22030  2.810888  2.1221871  2.1472448 0.05524912    0.032921940</span></span>
-<span><span class="co">#&gt; 15   15 26.91744  1.952447  1.4587195  1.4641980 0.03525550    0.009720043</span></span>
-<span><span class="co">#&gt; 16   16 22.28636 -1.967227 -1.4693694 -1.4750413 0.03474015    0.009713136</span></span>
-<span><span class="co">#&gt; 20   20 21.92741 -2.248930 -1.6891952 -1.6996582 0.04546955    0.016990282</span></span>
-<span><span class="co">#&gt; 21   21 21.47646 -2.232550 -1.6962804 -1.7069246 0.06716595    0.025897039</span></span>
-<span><span class="co">#&gt; 29   29 25.83119 -1.489201 -1.1215116 -1.1224701 0.05049618    0.008361407</span></span>
-<span><span class="co">#&gt; 31   31 19.57667 -1.518514 -1.1425213 -1.1436782 0.04872399    0.008357472</span></span>
-<span><span class="co">#&gt; 33   33 19.50006 -1.944161 -1.4776951 -1.4835206 0.06783638    0.019863243</span></span>
-<span><span class="co">#&gt; 44   44 21.38626  1.158286  0.8903698  0.8897595 0.08864381    0.009638538</span></span>
-<span><span class="co">#&gt; 48   48 27.08879  1.614907  1.2183481  1.2203069 0.05387256    0.010565031</span></span>
-<span><span class="co">#&gt; 59   59 23.08723 -1.485599 -1.1365730 -1.1376728 0.07996157    0.014033954</span></span>
-<span><span class="co">#&gt; 61   61 20.44878 -1.169108 -0.8958629 -0.8952778 0.08288484    0.009066598</span></span>
-<span><span class="co">#&gt; 62   62 20.87272 -1.915820 -1.4489539 -1.4542580 0.05854865    0.016320675</span></span>
-<span><span class="co">#&gt; 65   65 24.40208  2.221215  1.6559984  1.6656359 0.03114487    0.011019391</span></span>
-<span><span class="co">#&gt; 68   68 21.01400 -2.945462 -2.2375846 -2.2678760 0.06686303    0.044844543</span></span>
-<span><span class="co">#&gt; 74   74 31.56761 -3.449009 -2.6706749 -2.7266162 0.10185983    0.101113905</span></span>
-<span><span class="co">#&gt; 84   84 24.63259 -2.696869 -2.0322951 -2.0536931 0.05170442    0.028149292</span></span>
-<span><span class="co">#&gt; 91   91 24.03450  1.329754  1.0111228  1.0111977 0.06860844    0.009413759</span></span>
-<span><span class="co">#&gt; 93   93 27.60275  2.682488  2.0504873  2.0725974 0.07836491    0.044687579</span></span>
-<span><span class="co">#&gt; 95   95 25.87320 -1.690507 -1.2784212 -1.2811150 0.05836323    0.012662335</span></span>
-<span><span class="co">#&gt; 104 104 20.86253 -1.779105 -1.3394370 -1.3429729 0.04992959    0.011785740</span></span>
-<span><span class="co">#&gt; 108 108 24.84453  1.795190  1.3665732  1.3705158 0.07070774    0.017761943</span></span>
-<span><span class="co">#&gt; 109 109 27.61317  1.962855  1.4834147  1.4893470 0.05713647    0.016668623</span></span>
-<span><span class="co">#&gt; 113 113 27.00686  2.170264  1.6178667  1.6266021 0.03097008    0.010456843</span></span>
-<span><span class="co">#&gt; 118 118 24.66343  2.303001  1.7217073  1.7330161 0.03646627    0.014023392</span></span>
-<span><span class="co">#&gt; 123 123 23.09633 -1.161710 -0.8992535 -0.8986843 0.10127129    0.011390219</span></span>
-<span><span class="co">#&gt; 127 127 23.71822  1.955272  1.4642189  1.4697969 0.03971607    0.011083800</span></span>
-<span><span class="co">#&gt; 133 133 25.76885 -1.531678 -1.1927569 -1.1944298 0.11196784    0.022422215</span></span>
-<span><span class="co">#&gt; 134 134 27.68456 -1.590191 -1.2093919 -1.2112488 0.06897415    0.013544680</span></span>
-<span><span class="co">#&gt; 135 135 21.83094  1.978898  1.4879179  1.4939349 0.04745318    0.013786274</span></span>
-<span><span class="co">#&gt; 136 136 22.00874 -1.867822 -1.4156242 -1.4203540 0.06249758    0.016699241</span></span>
-<span><span class="co">#&gt; 137 137 20.97774 -2.125191 -1.6391514 -1.6483843 0.09477810    0.035164230</span></span>
-<span><span class="co">#&gt; 138 138 26.47045 -1.521485 -1.1515895 -1.1528352 0.05997970    0.010577241</span></span>
-<span><span class="co">#&gt; 141 141 22.86846  3.000829  2.2825615  2.3150632 0.06924615    0.048452456</span></span>
-<span><span class="co">#&gt; 143 143 26.00007 -3.162670 -2.3945627 -2.4330044 0.06059528    0.046232614</span></span>
-<span><span class="co">#&gt; 148 148 23.81775  1.783622  1.3530484  1.3567858 0.06421419    0.015703311</span></span>
-<span><span class="co">#&gt; 151 151 25.00837  1.839361  1.3904656  1.3947832 0.05765340    0.014785798</span></span>
-<span><span class="co">#&gt; 155 155 21.88145  1.611585  1.2259147  1.2279611 0.06935681    0.014000269</span></span>
-<span><span class="co">#&gt;         dffits max_abs_dfbeta flag_leverage flag_cook flag_dffits flag_dfbeta</span></span>
-<span><span class="co">#&gt; 1   -0.3506847      0.2173030         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 2   -0.3924715      0.2806851         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 3   -0.5934700      0.4713866         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 4    0.3728366      0.2834108         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 8   -0.8027370      0.5310012         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 10   0.5192609      0.3314086         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 15   0.2799027      0.2134710         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 16  -0.2798324      0.1595278         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 20  -0.3709600      0.2248671         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 21  -0.4580224      0.3517680         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 29  -0.2588545      0.1810585         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 31  -0.2588344      0.1953469         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 33  -0.4002016      0.2228909         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 44   0.2774935      0.1702798         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 48   0.2911911      0.1629676         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 59  -0.3353938      0.2143417         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 61  -0.2691432      0.1803409         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 62  -0.3626611      0.2239852         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 65   0.2986372      0.1794518         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 68  -0.6070712      0.4182276         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 74  -0.9182341      0.6579258          TRUE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 84  -0.4795429      0.3443419         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 91   0.2744471      0.1789590         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 93   0.6043608      0.2964152         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 95  -0.3189452      0.1918985         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 104 -0.3078707      0.1914042         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 108  0.3780431      0.2359092         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 109  0.3666301      0.2113936         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 113  0.2907930      0.1644303         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 118  0.3371435      0.2271753         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 123 -0.3016727      0.1718021          TRUE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 127  0.2989101      0.1826051         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 133 -0.4241241      0.2506078          TRUE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 134 -0.3296823      0.2496664         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 135  0.3334427      0.1595872         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 136 -0.3667262      0.2705940         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 137 -0.5333778      0.3179097         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 138 -0.2912063      0.1586495         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 141  0.6314562      0.3503523         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 143 -0.6179252      0.4062075         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 148  0.3554173      0.2265458         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 151  0.3449958      0.2199461         FALSE     FALSE       FALSE        TRUE</span></span>
-<span><span class="co">#&gt; 155  0.3352259      0.2465132         FALSE     FALSE       FALSE        TRUE</span></span></code></pre></div>
+<span><span class="co">#&gt;     row original_row   fitted  residual  rstandard   rstudent   leverage</span></span>
+<span><span class="co">#&gt; 1     1            1 24.15254 -1.740716 -1.3214030 -1.3246797 0.06549292</span></span>
+<span><span class="co">#&gt; 2     2            2 28.95439 -2.147535 -1.6209874 -1.6297949 0.05481116</span></span>
+<span><span class="co">#&gt; 3     3            3 28.23215 -3.160961 -2.3880190 -2.4260961 0.05646012</span></span>
+<span><span class="co">#&gt; 4     4            4 26.19094  1.926298  1.4586957  1.4641738 0.06089292</span></span>
+<span><span class="co">#&gt; 8     8            8 25.99566 -3.548672 -2.7112759 -2.7701577 0.07746745</span></span>
+<span><span class="co">#&gt; 10   10           10 22.22030  2.810888  2.1221871  2.1472448 0.05524912</span></span>
+<span><span class="co">#&gt; 15   15           15 26.91744  1.952447  1.4587195  1.4641980 0.03525550</span></span>
+<span><span class="co">#&gt; 16   16           16 22.28636 -1.967227 -1.4693694 -1.4750413 0.03474015</span></span>
+<span><span class="co">#&gt; 20   20           20 21.92741 -2.248930 -1.6891952 -1.6996582 0.04546955</span></span>
+<span><span class="co">#&gt; 21   21           21 21.47646 -2.232550 -1.6962804 -1.7069246 0.06716595</span></span>
+<span><span class="co">#&gt; 29   29           29 25.83119 -1.489201 -1.1215116 -1.1224701 0.05049618</span></span>
+<span><span class="co">#&gt; 31   31           31 19.57667 -1.518514 -1.1425213 -1.1436782 0.04872399</span></span>
+<span><span class="co">#&gt; 33   33           33 19.50006 -1.944161 -1.4776951 -1.4835206 0.06783638</span></span>
+<span><span class="co">#&gt; 44   44           44 21.38626  1.158286  0.8903698  0.8897595 0.08864381</span></span>
+<span><span class="co">#&gt; 48   48           48 27.08879  1.614907  1.2183481  1.2203069 0.05387256</span></span>
+<span><span class="co">#&gt; 59   59           59 23.08723 -1.485599 -1.1365730 -1.1376728 0.07996157</span></span>
+<span><span class="co">#&gt; 61   61           61 20.44878 -1.169108 -0.8958629 -0.8952778 0.08288484</span></span>
+<span><span class="co">#&gt; 62   62           62 20.87272 -1.915820 -1.4489539 -1.4542580 0.05854865</span></span>
+<span><span class="co">#&gt; 65   65           65 24.40208  2.221215  1.6559984  1.6656359 0.03114487</span></span>
+<span><span class="co">#&gt; 68   68           68 21.01400 -2.945462 -2.2375846 -2.2678760 0.06686303</span></span>
+<span><span class="co">#&gt; 74   74           74 31.56761 -3.449009 -2.6706749 -2.7266162 0.10185983</span></span>
+<span><span class="co">#&gt; 84   84           84 24.63259 -2.696869 -2.0322951 -2.0536931 0.05170442</span></span>
+<span><span class="co">#&gt; 91   91           91 24.03450  1.329754  1.0111228  1.0111977 0.06860844</span></span>
+<span><span class="co">#&gt; 93   93           93 27.60275  2.682488  2.0504873  2.0725974 0.07836491</span></span>
+<span><span class="co">#&gt; 95   95           95 25.87320 -1.690507 -1.2784212 -1.2811150 0.05836323</span></span>
+<span><span class="co">#&gt; 104 104          104 20.86253 -1.779105 -1.3394370 -1.3429729 0.04992959</span></span>
+<span><span class="co">#&gt; 108 108          108 24.84453  1.795190  1.3665732  1.3705158 0.07070774</span></span>
+<span><span class="co">#&gt; 109 109          109 27.61317  1.962855  1.4834147  1.4893470 0.05713647</span></span>
+<span><span class="co">#&gt; 113 113          113 27.00686  2.170264  1.6178667  1.6266021 0.03097008</span></span>
+<span><span class="co">#&gt; 118 118          118 24.66343  2.303001  1.7217073  1.7330161 0.03646627</span></span>
+<span><span class="co">#&gt; 123 123          123 23.09633 -1.161710 -0.8992535 -0.8986843 0.10127129</span></span>
+<span><span class="co">#&gt; 127 127          127 23.71822  1.955272  1.4642189  1.4697969 0.03971607</span></span>
+<span><span class="co">#&gt; 133 133          133 25.76885 -1.531678 -1.1927569 -1.1944298 0.11196784</span></span>
+<span><span class="co">#&gt; 134 134          134 27.68456 -1.590191 -1.2093919 -1.2112488 0.06897415</span></span>
+<span><span class="co">#&gt; 135 135          135 21.83094  1.978898  1.4879179  1.4939349 0.04745318</span></span>
+<span><span class="co">#&gt; 136 136          136 22.00874 -1.867822 -1.4156242 -1.4203540 0.06249758</span></span>
+<span><span class="co">#&gt; 137 137          137 20.97774 -2.125191 -1.6391514 -1.6483843 0.09477810</span></span>
+<span><span class="co">#&gt; 138 138          138 26.47045 -1.521485 -1.1515895 -1.1528352 0.05997970</span></span>
+<span><span class="co">#&gt; 141 141          141 22.86846  3.000829  2.2825615  2.3150632 0.06924615</span></span>
+<span><span class="co">#&gt; 143 143          143 26.00007 -3.162670 -2.3945627 -2.4330044 0.06059528</span></span>
+<span><span class="co">#&gt; 148 148          148 23.81775  1.783622  1.3530484  1.3567858 0.06421419</span></span>
+<span><span class="co">#&gt; 151 151          151 25.00837  1.839361  1.3904656  1.3947832 0.05765340</span></span>
+<span><span class="co">#&gt; 155 155          155 21.88145  1.611585  1.2259147  1.2279611 0.06935681</span></span>
+<span><span class="co">#&gt;     cooks_distance     dffits max_abs_dfbeta flag_leverage flag_cook</span></span>
+<span><span class="co">#&gt; 1      0.015296509 -0.3506847      0.2173030         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 2      0.019046699 -0.3924715      0.2806851         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 3      0.042654726 -0.5934700      0.4713866         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 4      0.017246110  0.3728366      0.2834108         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 8      0.077160497 -0.8027370      0.5310012         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 10     0.032921940  0.5192609      0.3314086         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 15     0.009720043  0.2799027      0.2134710         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 16     0.009713136 -0.2798324      0.1595278         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 20     0.016990282 -0.3709600      0.2248671         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 21     0.025897039 -0.4580224      0.3517680         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 29     0.008361407 -0.2588545      0.1810585         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 31     0.008357472 -0.2588344      0.1953469         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 33     0.019863243 -0.4002016      0.2228909         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 44     0.009638538  0.2774935      0.1702798         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 48     0.010565031  0.2911911      0.1629676         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 59     0.014033954 -0.3353938      0.2143417         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 61     0.009066598 -0.2691432      0.1803409         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 62     0.016320675 -0.3626611      0.2239852         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 65     0.011019391  0.2986372      0.1794518         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 68     0.044844543 -0.6070712      0.4182276         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 74     0.101113905 -0.9182341      0.6579258          TRUE      TRUE</span></span>
+<span><span class="co">#&gt; 84     0.028149292 -0.4795429      0.3443419         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 91     0.009413759  0.2744471      0.1789590         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 93     0.044687579  0.6043608      0.2964152         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 95     0.012662335 -0.3189452      0.1918985         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 104    0.011785740 -0.3078707      0.1914042         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 108    0.017761943  0.3780431      0.2359092         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 109    0.016668623  0.3666301      0.2113936         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 113    0.010456843  0.2907930      0.1644303         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 118    0.014023392  0.3371435      0.2271753         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 123    0.011390219 -0.3016727      0.1718021          TRUE     FALSE</span></span>
+<span><span class="co">#&gt; 127    0.011083800  0.2989101      0.1826051         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 133    0.022422215 -0.4241241      0.2506078          TRUE     FALSE</span></span>
+<span><span class="co">#&gt; 134    0.013544680 -0.3296823      0.2496664         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 135    0.013786274  0.3334427      0.1595872         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 136    0.016699241 -0.3667262      0.2705940         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 137    0.035164230 -0.5333778      0.3179097         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 138    0.010577241 -0.2912063      0.1586495         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 141    0.048452456  0.6314562      0.3503523         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 143    0.046232614 -0.6179252      0.4062075         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 148    0.015703311  0.3554173      0.2265458         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 151    0.014785798  0.3449958      0.2199461         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 155    0.014000269  0.3352259      0.2465132         FALSE     FALSE</span></span>
+<span><span class="co">#&gt;     flag_dffits flag_dfbeta</span></span>
+<span><span class="co">#&gt; 1         FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 2         FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 3          TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 4         FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 8          TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 10         TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 15        FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 16        FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 20        FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 21         TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 29        FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 31        FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 33        FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 44        FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 48        FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 59        FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 61        FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 62        FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 65        FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 68         TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 74         TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 84         TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 91        FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 93         TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 95        FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 104       FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 108       FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 109       FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 113       FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 118       FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 123       FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 127       FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 133       FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 134       FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 135       FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 136       FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 137        TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 138       FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 141        TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 143        TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 148       FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 151       FALSE        TRUE</span></span>
+<span><span class="co">#&gt; 155       FALSE        TRUE</span></span></code></pre></div>
 <p>A plant with an unusual combination of leaf area, conductance and
 root mass may have high leverage even if its biomass is not an obvious
 univariate outlier. This is why influence diagnostics are
@@ -675,14 +729,22 @@ multivariate.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">co</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_collinearity</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
 <span><span class="va">co</span><span class="op">$</span><span class="va">VIF</span></span>
-<span><span class="co">#&gt;                       term      VIF tolerance flag_vif5 flag_vif10</span></span>
-<span><span class="co">#&gt; 1            leaf_area_cm2 1.023202 0.9773243     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 2         chlorophyll_spad 1.033957 0.9671583     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 3               leaf_N_pct 1.013308 0.9868669     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 4     stomatal_conductance 1.038567 0.9628651     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 5          plant_height_cm 1.028080 0.9726870     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 6              root_mass_g 1.029847 0.9710178     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 7 specific_leaf_area_cm2_g 1.012667 0.9874915     FALSE      FALSE</span></span>
+<span><span class="co">#&gt;                       term df      VIF     GVIF GVIF_adj tolerance flag_vif5</span></span>
+<span><span class="co">#&gt; 1            leaf_area_cm2  1 1.023202 1.023202 1.011534 0.9773243     FALSE</span></span>
+<span><span class="co">#&gt; 2         chlorophyll_spad  1 1.033957 1.033957 1.016837 0.9671583     FALSE</span></span>
+<span><span class="co">#&gt; 3               leaf_N_pct  1 1.013308 1.013308 1.006632 0.9868669     FALSE</span></span>
+<span><span class="co">#&gt; 4     stomatal_conductance  1 1.038567 1.038567 1.019101 0.9628651     FALSE</span></span>
+<span><span class="co">#&gt; 5          plant_height_cm  1 1.028080 1.028080 1.013943 0.9726870     FALSE</span></span>
+<span><span class="co">#&gt; 6              root_mass_g  1 1.029847 1.029847 1.014814 0.9710178     FALSE</span></span>
+<span><span class="co">#&gt; 7 specific_leaf_area_cm2_g  1 1.012667 1.012667 1.006314 0.9874915     FALSE</span></span>
+<span><span class="co">#&gt;   flag_vif10</span></span>
+<span><span class="co">#&gt; 1      FALSE</span></span>
+<span><span class="co">#&gt; 2      FALSE</span></span>
+<span><span class="co">#&gt; 3      FALSE</span></span>
+<span><span class="co">#&gt; 4      FALSE</span></span>
+<span><span class="co">#&gt; 5      FALSE</span></span>
+<span><span class="co">#&gt; 6      FALSE</span></span>
+<span><span class="co">#&gt; 7      FALSE</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">co</span><span class="op">$</span><span class="va">correlations</span>, <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                   term1                    term2 correlation abs_correlation</span></span>
 <span><span class="co">#&gt; 14 stomatal_conductance              root_mass_g -0.14883918      0.14883918</span></span>
@@ -705,13 +767,13 @@ well.</p>
 </h2>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/multiRegFlow.html">mr_importance</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"standardized"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;                       term standardized_beta</span></span>
-<span><span class="co">#&gt; 1            leaf_area_cm2        0.59547892</span></span>
-<span><span class="co">#&gt; 2         chlorophyll_spad        0.44549293</span></span>
-<span><span class="co">#&gt; 3               leaf_N_pct        0.27391741</span></span>
-<span><span class="co">#&gt; 4     stomatal_conductance        0.24853924</span></span>
-<span><span class="co">#&gt; 5          plant_height_cm        0.13429484</span></span>
-<span><span class="co">#&gt; 6              root_mass_g        0.14548961</span></span>
+<span><span class="co">#&gt;                       term standardized_beta note</span></span>
+<span><span class="co">#&gt; 1            leaf_area_cm2        0.59547892     </span></span>
+<span><span class="co">#&gt; 2         chlorophyll_spad        0.44549293     </span></span>
+<span><span class="co">#&gt; 3               leaf_N_pct        0.27391741     </span></span>
+<span><span class="co">#&gt; 4     stomatal_conductance        0.24853924     </span></span>
+<span><span class="co">#&gt; 5          plant_height_cm        0.13429484     </span></span>
+<span><span class="co">#&gt; 6              root_mass_g        0.14548961     </span></span>
 <span><span class="co">#&gt; 7 specific_leaf_area_cm2_g       -0.03060275</span></span>
 <span><span class="fu"><a href="../reference/multiRegFlow.html">mr_importance</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"partial_r2"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                       term  partial_R2</span></span>
@@ -742,36 +804,28 @@ not the same quantity as unique explained variance.</p>
 <span>  <span class="fu"><a href="../reference/multiRegFlow.html">mr_effects</a></span><span class="op">(</span><span class="va">fit</span>, variables <span class="op">=</span> <span class="st">"leaf_N_pct"</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="../reference/multiRegFlow.html">mr_effects</a></span><span class="op">(</span><span class="va">fit</span>, variables <span class="op">=</span> <span class="st">"chlorophyll_spad"</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="../reference/multiRegFlow.html">mr_effects</a></span><span class="op">(</span><span class="va">fit</span>, variables <span class="op">=</span> <span class="st">"stomatal_conductance"</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  Estimate Std. Error    z Pr(&gt;|z|)    S 2.5 % 97.5 %</span></span>
-<span><span class="co">#&gt;      8.24       1.49 5.54   &lt;0.001 25.0  5.32   11.2</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Term: stomatal_conductance</span></span>
-<span><span class="co">#&gt; Type: response</span></span>
-<span><span class="co">#&gt; Comparison: dY/dX</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="robust-regression-sensitivity">Robust-regression sensitivity<a class="anchor" aria-label="anchor" href="#robust-regression-sensitivity"></a>
 </h2>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">rob</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span></span>
-<span>  <span class="va">biomass_g</span> <span class="op">~</span> <span class="va">leaf_area_cm2</span> <span class="op">+</span> <span class="va">chlorophyll_spad</span> <span class="op">+</span> <span class="va">leaf_N_pct</span> <span class="op">+</span></span>
-<span>    <span class="va">stomatal_conductance</span> <span class="op">+</span> <span class="va">plant_height_cm</span> <span class="op">+</span> <span class="va">root_mass_g</span> <span class="op">+</span></span>
-<span>    <span class="va">specific_leaf_area_cm2_g</span>,</span>
-<span>  <span class="va">d</span>,</span>
-<span>  engine <span class="op">=</span> <span class="st">"robust"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>OLS <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span>, Robust <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">rob</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt;                                   OLS       Robust</span></span>
-<span><span class="co">#&gt; (Intercept)               1.501603671  1.028300475</span></span>
-<span><span class="co">#&gt; leaf_area_cm2             0.148576349  0.156714957</span></span>
-<span><span class="co">#&gt; chlorophyll_spad          0.177283054  0.175705227</span></span>
-<span><span class="co">#&gt; leaf_N_pct                1.488846220  1.634891187</span></span>
-<span><span class="co">#&gt; stomatal_conductance      8.237029137  8.508563455</span></span>
-<span><span class="co">#&gt; plant_height_cm           0.025958267  0.022595455</span></span>
-<span><span class="co">#&gt; root_mass_g               0.092846714  0.096991623</span></span>
-<span><span class="co">#&gt; specific_leaf_area_cm2_g -0.002550005 -0.002964307</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="co"># Robust regression delegates to the Suggests backend robustbase; guarded</span></span>
+<span><span class="co"># like the other optional backends in these vignettes.</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"robustbase"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">rob</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span></span>
+<span>    <span class="va">biomass_g</span> <span class="op">~</span> <span class="va">leaf_area_cm2</span> <span class="op">+</span> <span class="va">chlorophyll_spad</span> <span class="op">+</span> <span class="va">leaf_N_pct</span> <span class="op">+</span></span>
+<span>      <span class="va">stomatal_conductance</span> <span class="op">+</span> <span class="va">plant_height_cm</span> <span class="op">+</span> <span class="va">root_mass_g</span> <span class="op">+</span></span>
+<span>      <span class="va">specific_leaf_area_cm2_g</span>,</span>
+<span>    <span class="va">d</span>,</span>
+<span>    engine <span class="op">=</span> <span class="st">"robust"</span></span>
+<span>  <span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>OLS <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span>, Robust <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">rob</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="st">"Skipped: robust regression requires Suggests package "</span>,</span>
+<span>          <span class="st">"'robustbase', not installed."</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="co">#&gt; Skipped: robust regression requires Suggests package 'robustbase', not installed.</span></span></code></pre></div>
 <p>Large changes suggest that a small number of observations may be
 influential. Agreement does not prove the absence of influence, but it
 provides useful sensitivity evidence.</p>
@@ -794,9 +848,7 @@ provides useful sensitivity evidence.</p>
 <span>                        nfolds <span class="op">=</span> <span class="fl">5</span>, seed <span class="op">=</span> <span class="fl">81</span><span class="op">)</span></span>
 <span>  <span class="va">lasso</span><span class="op">$</span><span class="va">selected</span></span>
 <span>  <span class="va">enet</span><span class="op">$</span><span class="va">selected</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; [1] "leaf_area_cm2"        "chlorophyll_spad"     "leaf_N_pct"          </span></span>
-<span><span class="co">#&gt; [4] "stomatal_conductance" "plant_height_cm"      "root_mass_g"</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="out-of-fold-predictive-performance">Out-of-fold predictive performance<a class="anchor" aria-label="anchor" href="#out-of-fold-predictive-performance"></a>

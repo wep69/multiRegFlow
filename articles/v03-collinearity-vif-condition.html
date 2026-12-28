@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">multiRegFlow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,6 +60,7 @@
 
     
     
+<p><em>Package version: multiRegFlow 0.3.0.</em></p>
 <div class="section level2">
 <h2 id="collinearity-is-not-merely-a-threshold-problem">Collinearity is not merely a threshold problem<a class="anchor" aria-label="anchor" href="#collinearity-is-not-merely-a-threshold-problem"></a>
 </h2>
@@ -70,9 +71,9 @@ track plant vigor. The question is not simply whether two predictors
 correlate, but whether the data contain enough independent information
 to estimate their conditional effects.</p>
 <p>For predictor
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>j</mi></msub><annotation encoding="application/x-tex">X_j</annotation></semantics></math>,
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>X</mi><mi>j</mi></msub><annotation encoding="application/x-tex">X_j</annotation></semantics></math>,
 VIF is based on the coefficient of determination from regressing
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>j</mi></msub><annotation encoding="application/x-tex">X_j</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>X</mi><mi>j</mi></msub><annotation encoding="application/x-tex">X_j</annotation></semantics></math>
 on the remaining predictors. Large VIF therefore indicates that the
 unique variation available for estimating its slope is limited.</p>
 </div>
@@ -84,13 +85,20 @@ unique variation available for estimating its slope is limited.</p>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span><span class="va">yield_t_ha</span> <span class="op">~</span> <span class="va">.</span>, <span class="va">d</span><span class="op">)</span></span>
 <span><span class="va">col</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_collinearity</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
 <span><span class="va">col</span><span class="op">$</span><span class="va">VIF</span></span>
-<span><span class="co">#&gt;                   term       VIF  tolerance flag_vif5 flag_vif10</span></span>
-<span><span class="co">#&gt; 1         N_rate_kg_ha 11.449832 0.08733752      TRUE       TRUE</span></span>
-<span><span class="co">#&gt; 2       N_uptake_kg_ha  8.485220 0.11785198      TRUE      FALSE</span></span>
-<span><span class="co">#&gt; 3        canopy_N_g_m2  1.707740 0.58556922     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 4                 NDVI  3.597993 0.27793270     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 5       season_rain_mm  1.033892 0.96721862     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 6 soil_mineral_N_mg_kg  1.024386 0.97619415     FALSE      FALSE</span></span></code></pre></div>
+<span><span class="co">#&gt;                   term df       VIF      GVIF GVIF_adj  tolerance flag_vif5</span></span>
+<span><span class="co">#&gt; 1         N_rate_kg_ha  1 11.449832 11.449832 3.383760 0.08733752      TRUE</span></span>
+<span><span class="co">#&gt; 2       N_uptake_kg_ha  1  8.485220  8.485220 2.912940 0.11785198      TRUE</span></span>
+<span><span class="co">#&gt; 3        canopy_N_g_m2  1  1.707740  1.707740 1.306805 0.58556922     FALSE</span></span>
+<span><span class="co">#&gt; 4                 NDVI  1  3.597993  3.597993 1.896838 0.27793270     FALSE</span></span>
+<span><span class="co">#&gt; 5       season_rain_mm  1  1.033892  1.033892 1.016805 0.96721862     FALSE</span></span>
+<span><span class="co">#&gt; 6 soil_mineral_N_mg_kg  1  1.024386  1.024386 1.012120 0.97619415     FALSE</span></span>
+<span><span class="co">#&gt;   flag_vif10</span></span>
+<span><span class="co">#&gt; 1       TRUE</span></span>
+<span><span class="co">#&gt; 2      FALSE</span></span>
+<span><span class="co">#&gt; 3      FALSE</span></span>
+<span><span class="co">#&gt; 4      FALSE</span></span>
+<span><span class="co">#&gt; 5      FALSE</span></span>
+<span><span class="co">#&gt; 6      FALSE</span></span></code></pre></div>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">col</span><span class="op">$</span><span class="va">correlations</span>, <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="co">#&gt;             term1                term2 correlation abs_correlation</span></span>
@@ -107,22 +115,24 @@ unique variation available for estimating its slope is limited.</p>
 <span><span class="va">col</span><span class="op">$</span><span class="va">condition_index</span></span>
 <span><span class="co">#&gt;   dimension condition_index flag_ci15 flag_ci30</span></span>
 <span><span class="co">#&gt; 1      Dim1        1.000000     FALSE     FALSE</span></span>
-<span><span class="co">#&gt; 2      Dim2        1.768396     FALSE     FALSE</span></span>
-<span><span class="co">#&gt; 3      Dim3        1.821708     FALSE     FALSE</span></span>
-<span><span class="co">#&gt; 4      Dim4        2.541635     FALSE     FALSE</span></span>
-<span><span class="co">#&gt; 5      Dim5        3.880533     FALSE     FALSE</span></span>
-<span><span class="co">#&gt; 6      Dim6        7.689868     FALSE     FALSE</span></span></code></pre></div>
+<span><span class="co">#&gt; 2      Dim2        7.958194     FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 3      Dim3       11.602125     FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 4      Dim4       17.055871      TRUE     FALSE</span></span>
+<span><span class="co">#&gt; 5      Dim5       30.035204      TRUE      TRUE</span></span>
+<span><span class="co">#&gt; 6      Dim6       38.927145      TRUE      TRUE</span></span>
+<span><span class="co">#&gt; 7      Dim7       50.357935      TRUE      TRUE</span></span></code></pre></div>
 <p>Variance-decomposition proportions help identify which coefficient
 dimensions are associated with high condition indices.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">col</span><span class="op">$</span><span class="va">variance_decomposition</span>, <span class="fl">3</span><span class="op">)</span></span>
-<span><span class="co">#&gt;                       Dim1  Dim2  Dim3  Dim4  Dim5  Dim6</span></span>
-<span><span class="co">#&gt; N_rate_kg_ha         0.008 0.000 0.000 0.006 0.030 0.955</span></span>
-<span><span class="co">#&gt; N_uptake_kg_ha       0.010 0.001 0.000 0.010 0.163 0.816</span></span>
-<span><span class="co">#&gt; canopy_N_g_m2        0.032 0.017 0.000 0.918 0.019 0.014</span></span>
-<span><span class="co">#&gt; NDVI                 0.022 0.000 0.003 0.056 0.798 0.121</span></span>
-<span><span class="co">#&gt; season_rain_mm       0.001 0.509 0.431 0.027 0.031 0.002</span></span>
-<span><span class="co">#&gt; soil_mineral_N_mg_kg 0.002 0.394 0.556 0.045 0.000 0.003</span></span></code></pre></div>
+<span><span class="co">#&gt;                       Dim1  Dim2  Dim3  Dim4  Dim5  Dim6  Dim7</span></span>
+<span><span class="co">#&gt; (Intercept)          0.000 0.001 0.009 0.057 0.083 0.438 0.412</span></span>
+<span><span class="co">#&gt; N_rate_kg_ha         0.000 0.007 0.007 0.009 0.001 0.165 0.811</span></span>
+<span><span class="co">#&gt; N_uptake_kg_ha       0.000 0.013 0.015 0.035 0.019 0.588 0.330</span></span>
+<span><span class="co">#&gt; canopy_N_g_m2        0.000 0.001 0.002 0.127 0.664 0.110 0.096</span></span>
+<span><span class="co">#&gt; NDVI                 0.000 0.001 0.000 0.012 0.292 0.183 0.512</span></span>
+<span><span class="co">#&gt; season_rain_mm       0.001 0.007 0.378 0.451 0.030 0.086 0.048</span></span>
+<span><span class="co">#&gt; soil_mineral_N_mg_kg 0.002 0.464 0.360 0.080 0.046 0.027 0.022</span></span></code></pre></div>
 <p>A high condition index becomes more informative when two or more
 variables have large variance proportions concentrated in the same
 high-index dimension.</p>
@@ -139,14 +149,22 @@ high-index dimension.</p>
 <span><span class="op">)</span></span>
 <span><span class="va">col_soil</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_collinearity</a></span><span class="op">(</span><span class="va">fit_soil</span><span class="op">)</span></span>
 <span><span class="va">col_soil</span><span class="op">$</span><span class="va">VIF</span></span>
-<span><span class="co">#&gt;                    term      VIF tolerance flag_vif5 flag_vif10</span></span>
-<span><span class="co">#&gt; 1               soil_pH 1.079348 0.9264855     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 2    organic_matter_pct 1.598825 0.6254592     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 3              clay_pct 3.713320 0.2693008     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 4         CEC_cmolc_dm3 4.281042 0.2335880     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 5    available_P_mg_dm3 1.017423 0.9828751     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 6 exchangeable_K_mg_dm3 1.044288 0.9575906     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 7     soil_moisture_pct 1.024203 0.9763686     FALSE      FALSE</span></span>
+<span><span class="co">#&gt;                    term df      VIF     GVIF GVIF_adj tolerance flag_vif5</span></span>
+<span><span class="co">#&gt; 1               soil_pH  1 1.079348 1.079348 1.038917 0.9264855     FALSE</span></span>
+<span><span class="co">#&gt; 2    organic_matter_pct  1 1.598825 1.598825 1.264447 0.6254592     FALSE</span></span>
+<span><span class="co">#&gt; 3              clay_pct  1 3.713320 3.713320 1.926998 0.2693008     FALSE</span></span>
+<span><span class="co">#&gt; 4         CEC_cmolc_dm3  1 4.281042 4.281042 2.069068 0.2335880     FALSE</span></span>
+<span><span class="co">#&gt; 5    available_P_mg_dm3  1 1.017423 1.017423 1.008674 0.9828751     FALSE</span></span>
+<span><span class="co">#&gt; 6 exchangeable_K_mg_dm3  1 1.044288 1.044288 1.021904 0.9575906     FALSE</span></span>
+<span><span class="co">#&gt; 7     soil_moisture_pct  1 1.024203 1.024203 1.012029 0.9763686     FALSE</span></span>
+<span><span class="co">#&gt;   flag_vif10</span></span>
+<span><span class="co">#&gt; 1      FALSE</span></span>
+<span><span class="co">#&gt; 2      FALSE</span></span>
+<span><span class="co">#&gt; 3      FALSE</span></span>
+<span><span class="co">#&gt; 4      FALSE</span></span>
+<span><span class="co">#&gt; 5      FALSE</span></span>
+<span><span class="co">#&gt; 6      FALSE</span></span>
+<span><span class="co">#&gt; 7      FALSE</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">col_soil</span><span class="op">$</span><span class="va">correlations</span>, <span class="fl">8</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                 term1                 term2 correlation abs_correlation</span></span>
 <span><span class="co">#&gt; 6            clay_pct         CEC_cmolc_dm3  0.78397595      0.78397595</span></span>
@@ -174,14 +192,22 @@ descriptors merely to reduce VIF can change the scientific estimand.</p>
 <span>  <span class="va">plant</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/multiRegFlow.html">mr_collinearity</a></span><span class="op">(</span><span class="va">fit_plant</span><span class="op">)</span><span class="op">$</span><span class="va">VIF</span></span>
-<span><span class="co">#&gt;                       term      VIF tolerance flag_vif5 flag_vif10</span></span>
-<span><span class="co">#&gt; 1            leaf_area_cm2 1.023202 0.9773243     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 2         chlorophyll_spad 1.033957 0.9671583     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 3               leaf_N_pct 1.013308 0.9868669     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 4     stomatal_conductance 1.038567 0.9628651     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 5          plant_height_cm 1.028080 0.9726870     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 6              root_mass_g 1.029847 0.9710178     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 7 specific_leaf_area_cm2_g 1.012667 0.9874915     FALSE      FALSE</span></span></code></pre></div>
+<span><span class="co">#&gt;                       term df      VIF     GVIF GVIF_adj tolerance flag_vif5</span></span>
+<span><span class="co">#&gt; 1            leaf_area_cm2  1 1.023202 1.023202 1.011534 0.9773243     FALSE</span></span>
+<span><span class="co">#&gt; 2         chlorophyll_spad  1 1.033957 1.033957 1.016837 0.9671583     FALSE</span></span>
+<span><span class="co">#&gt; 3               leaf_N_pct  1 1.013308 1.013308 1.006632 0.9868669     FALSE</span></span>
+<span><span class="co">#&gt; 4     stomatal_conductance  1 1.038567 1.038567 1.019101 0.9628651     FALSE</span></span>
+<span><span class="co">#&gt; 5          plant_height_cm  1 1.028080 1.028080 1.013943 0.9726870     FALSE</span></span>
+<span><span class="co">#&gt; 6              root_mass_g  1 1.029847 1.029847 1.014814 0.9710178     FALSE</span></span>
+<span><span class="co">#&gt; 7 specific_leaf_area_cm2_g  1 1.012667 1.012667 1.006314 0.9874915     FALSE</span></span>
+<span><span class="co">#&gt;   flag_vif10</span></span>
+<span><span class="co">#&gt; 1      FALSE</span></span>
+<span><span class="co">#&gt; 2      FALSE</span></span>
+<span><span class="co">#&gt; 3      FALSE</span></span>
+<span><span class="co">#&gt; 4      FALSE</span></span>
+<span><span class="co">#&gt; 5      FALSE</span></span>
+<span><span class="co">#&gt; 6      FALSE</span></span>
+<span><span class="co">#&gt; 7      FALSE</span></span></code></pre></div>
 <p>This third example demonstrates that the same diagnostics can be used
 when predictors represent physiology and morphology rather than soil
 attributes.</p>
@@ -205,15 +231,7 @@ and VIF &gt;= 10, but never automatically removes a term.</p>
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"glmnet"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">ridge</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_regularize</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"ridge"</span>, nfolds <span class="op">=</span> <span class="fl">5</span>, seed <span class="op">=</span> <span class="fl">44</span><span class="op">)</span></span>
 <span>  <span class="va">ridge</span><span class="op">$</span><span class="va">coefficients</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt;                       lambda.1se</span></span>
-<span><span class="co">#&gt; (Intercept)          2.684121969</span></span>
-<span><span class="co">#&gt; N_rate_kg_ha         0.009551325</span></span>
-<span><span class="co">#&gt; N_uptake_kg_ha       0.008453892</span></span>
-<span><span class="co">#&gt; canopy_N_g_m2        0.015665531</span></span>
-<span><span class="co">#&gt; NDVI                 1.641964466</span></span>
-<span><span class="co">#&gt; season_rain_mm       0.003410322</span></span>
-<span><span class="co">#&gt; soil_mineral_N_mg_kg 0.058140766</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 <p>Ridge does not make collinearity disappear. It changes the estimation
 problem by shrinking coefficients, which can greatly improve stability
 and prediction. For explanatory work, this makes ridge a useful
@@ -224,12 +242,19 @@ prespecified OLS estimand.</p>
 <h2 id="compare-selection-stability">Compare selection stability<a class="anchor" aria-label="anchor" href="#compare-selection-stability"></a>
 </h2>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"stabs"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
+<code class="sourceCode R"><span><span class="co"># Stability selection delegates to the Suggests backends stabs + glmnet;</span></span>
+<span><span class="co"># the chunk runs whenever both are installed and is skipped, with this</span></span>
+<span><span class="co"># declared guard, otherwise.</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"stabs"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"glmnet"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">stab</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_select</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"stability"</span>, cutoff <span class="op">=</span> <span class="fl">0.75</span>, PFER <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span>  <span class="va">stab</span><span class="op">$</span><span class="va">selected</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="va">stab</span><span class="op">$</span><span class="va">selection_probabilities</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div>
+<span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="st">"Skipped: stability selection requires Suggests packages "</span>,</span>
+<span>          <span class="st">"'stabs' and 'glmnet', not installed."</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="co">#&gt; Skipped: stability selection requires Suggests packages 'stabs' and 'glmnet', not installed.</span></span></code></pre></div>
 <p>If two correlated indicators alternate across resamples, the
 instability itself is scientifically informative. It suggests that the
 dataset supports a shared signal more strongly than a unique ranking

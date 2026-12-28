@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">multiRegFlow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,6 +60,7 @@
 
     
     
+<p><em>Package version: multiRegFlow 0.3.0.</em></p>
 <div class="section level2">
 <h2 id="purpose">Purpose<a class="anchor" aria-label="anchor" href="#purpose"></a>
 </h2>
@@ -110,66 +111,37 @@ these goals.</p>
 <span><span class="co">#&gt; 1       TRUE</span></span>
 <span><span class="co">#&gt; 2       TRUE</span></span>
 <span><span class="co">#&gt; 3       TRUE</span></span>
-<span><span class="co">#&gt; 4       TRUE</span></span>
+<span><span class="co">#&gt; 4      FALSE</span></span>
 <span><span class="co">#&gt; 5       TRUE</span></span>
 <span><span class="co">#&gt; 6       TRUE</span></span>
-<span><span class="co">#&gt; 7       TRUE</span></span>
-<span><span class="co">#&gt; 8       TRUE</span></span>
-<span><span class="co">#&gt; 9       TRUE</span></span>
+<span><span class="co">#&gt; 7      FALSE</span></span>
+<span><span class="co">#&gt; 8      FALSE</span></span>
+<span><span class="co">#&gt; 9      FALSE</span></span>
 <span><span class="co">#&gt; 10      TRUE</span></span>
 <span><span class="co">#&gt; 11      TRUE</span></span>
-<span><span class="co">#&gt; 12      TRUE</span></span>
+<span><span class="co">#&gt; 12     FALSE</span></span>
 <span><span class="co">#&gt; 13      TRUE</span></span>
-<span><span class="co">#&gt; 14      TRUE</span></span>
+<span><span class="co">#&gt; 14     FALSE</span></span>
 <span><span class="co">#&gt; 15      TRUE</span></span>
 <span><span class="co">#&gt; 16      TRUE</span></span>
-<span><span class="co">#&gt; 17      TRUE</span></span>
-<span><span class="co">#&gt; 18      TRUE</span></span>
-<span><span class="co">#&gt; 19      TRUE</span></span></code></pre></div>
+<span><span class="co">#&gt; 17     FALSE</span></span>
+<span><span class="co">#&gt; 18     FALSE</span></span>
+<span><span class="co">#&gt; 19     FALSE</span></span></code></pre></div>
 <p>The capability table also provides a quick check of optional backends
 installed in the current R library.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="fu"><a href="../reference/multiRegFlow.html">mr_capabilities</a></span><span class="op">(</span><span class="op">)</span>, <span class="va">available</span><span class="op">)</span></span>
-<span><span class="co">#&gt;                         module                  backend         package</span></span>
-<span><span class="co">#&gt; 1                          OLS                    stats            &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 2                  diagnostics             multiRegFlow            &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 3              influence flags             multiRegFlow            &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 4        VIF/condition indices multiRegFlow/performance     performance</span></span>
-<span><span class="co">#&gt; 5  robust covariance inference                 sandwich        sandwich</span></span>
-<span><span class="co">#&gt; 6            AIC/BIC selection                    stats            &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 7                 best subsets                    leaps           leaps</span></span>
-<span><span class="co">#&gt; 8      ridge/lasso/elastic net                   glmnet          glmnet</span></span>
-<span><span class="co">#&gt; 9          stability selection             stabs+glmnet           stabs</span></span>
-<span><span class="co">#&gt; 10                   bootstrap             multiRegFlow                </span></span>
-<span><span class="co">#&gt; 11     cross-engine validation             multiRegFlow                </span></span>
-<span><span class="co">#&gt; 12           robust regression               robustbase      robustbase</span></span>
-<span><span class="co">#&gt; 13         quantile regression                 quantreg        quantreg</span></span>
-<span><span class="co">#&gt; 14           kernel regression                       np              np</span></span>
-<span><span class="co">#&gt; 15                         GAM                     mgcv            mgcv</span></span>
-<span><span class="co">#&gt; 16     partial/semi-partial R2             multiRegFlow                </span></span>
-<span><span class="co">#&gt; 17              LMG importance                 relaimpo        relaimpo</span></span>
-<span><span class="co">#&gt; 18                        SHAP               kernelshap      kernelshap</span></span>
-<span><span class="co">#&gt; 19            marginal effects          marginaleffects marginaleffects</span></span>
-<span><span class="co">#&gt;    available</span></span>
-<span><span class="co">#&gt; 1       TRUE</span></span>
-<span><span class="co">#&gt; 2       TRUE</span></span>
-<span><span class="co">#&gt; 3       TRUE</span></span>
-<span><span class="co">#&gt; 4       TRUE</span></span>
-<span><span class="co">#&gt; 5       TRUE</span></span>
-<span><span class="co">#&gt; 6       TRUE</span></span>
-<span><span class="co">#&gt; 7       TRUE</span></span>
-<span><span class="co">#&gt; 8       TRUE</span></span>
-<span><span class="co">#&gt; 9       TRUE</span></span>
-<span><span class="co">#&gt; 10      TRUE</span></span>
-<span><span class="co">#&gt; 11      TRUE</span></span>
-<span><span class="co">#&gt; 12      TRUE</span></span>
-<span><span class="co">#&gt; 13      TRUE</span></span>
-<span><span class="co">#&gt; 14      TRUE</span></span>
-<span><span class="co">#&gt; 15      TRUE</span></span>
-<span><span class="co">#&gt; 16      TRUE</span></span>
-<span><span class="co">#&gt; 17      TRUE</span></span>
-<span><span class="co">#&gt; 18      TRUE</span></span>
-<span><span class="co">#&gt; 19      TRUE</span></span></code></pre></div>
+<span><span class="co">#&gt;                         module      backend  package available</span></span>
+<span><span class="co">#&gt; 1                          OLS        stats     &lt;NA&gt;      TRUE</span></span>
+<span><span class="co">#&gt; 2                  diagnostics multiRegFlow     &lt;NA&gt;      TRUE</span></span>
+<span><span class="co">#&gt; 3              influence flags multiRegFlow     &lt;NA&gt;      TRUE</span></span>
+<span><span class="co">#&gt; 5  robust covariance inference     sandwich sandwich      TRUE</span></span>
+<span><span class="co">#&gt; 6            AIC/BIC selection        stats     &lt;NA&gt;      TRUE</span></span>
+<span><span class="co">#&gt; 10                   bootstrap multiRegFlow               TRUE</span></span>
+<span><span class="co">#&gt; 11     cross-engine validation multiRegFlow               TRUE</span></span>
+<span><span class="co">#&gt; 13         quantile regression     quantreg quantreg      TRUE</span></span>
+<span><span class="co">#&gt; 15                         GAM         mgcv     mgcv      TRUE</span></span>
+<span><span class="co">#&gt; 16     partial/semi-partial R2 multiRegFlow               TRUE</span></span></code></pre></div>
 <p>A third useful view is the set of modules that need optional
 packages.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
@@ -188,18 +160,18 @@ packages.</p>
 <span><span class="co">#&gt; 18                        SHAP               kernelshap      kernelshap</span></span>
 <span><span class="co">#&gt; 19            marginal effects          marginaleffects marginaleffects</span></span>
 <span><span class="co">#&gt;    available</span></span>
-<span><span class="co">#&gt; 4       TRUE</span></span>
+<span><span class="co">#&gt; 4      FALSE</span></span>
 <span><span class="co">#&gt; 5       TRUE</span></span>
-<span><span class="co">#&gt; 7       TRUE</span></span>
-<span><span class="co">#&gt; 8       TRUE</span></span>
-<span><span class="co">#&gt; 9       TRUE</span></span>
-<span><span class="co">#&gt; 12      TRUE</span></span>
+<span><span class="co">#&gt; 7      FALSE</span></span>
+<span><span class="co">#&gt; 8      FALSE</span></span>
+<span><span class="co">#&gt; 9      FALSE</span></span>
+<span><span class="co">#&gt; 12     FALSE</span></span>
 <span><span class="co">#&gt; 13      TRUE</span></span>
-<span><span class="co">#&gt; 14      TRUE</span></span>
+<span><span class="co">#&gt; 14     FALSE</span></span>
 <span><span class="co">#&gt; 15      TRUE</span></span>
-<span><span class="co">#&gt; 17      TRUE</span></span>
-<span><span class="co">#&gt; 18      TRUE</span></span>
-<span><span class="co">#&gt; 19      TRUE</span></span></code></pre></div>
+<span><span class="co">#&gt; 17     FALSE</span></span>
+<span><span class="co">#&gt; 18     FALSE</span></span>
+<span><span class="co">#&gt; 19     FALSE</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="teaching-datasets">Teaching datasets<a class="anchor" aria-label="anchor" href="#teaching-datasets"></a>
@@ -294,13 +266,20 @@ represented as observations from real field trials.</p>
 <span><span class="co">#&gt;    adjusted_R2          sigma            AIC            BIC </span></span>
 <span><span class="co">#&gt;      0.3970174      0.5765153    321.4069086    346.9505634</span></span>
 <span><span class="fu"><a href="../reference/multiRegFlow.html">mr_collinearity</a></span><span class="op">(</span><span class="va">fit_soil</span><span class="op">)</span><span class="op">$</span><span class="va">VIF</span></span>
-<span><span class="co">#&gt;                    term      VIF tolerance flag_vif5 flag_vif10</span></span>
-<span><span class="co">#&gt; 1               soil_pH 1.035742 0.9654917     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 2    organic_matter_pct 1.014413 0.9857914     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 3    available_P_mg_dm3 1.012355 0.9877961     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 4 exchangeable_K_mg_dm3 1.006033 0.9940033     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 5     soil_moisture_pct 1.019701 0.9806799     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 6        season_rain_mm 1.023927 0.9766320     FALSE      FALSE</span></span>
+<span><span class="co">#&gt;                    term df      VIF     GVIF GVIF_adj tolerance flag_vif5</span></span>
+<span><span class="co">#&gt; 1               soil_pH  1 1.035742 1.035742 1.017714 0.9654917     FALSE</span></span>
+<span><span class="co">#&gt; 2    organic_matter_pct  1 1.014413 1.014413 1.007181 0.9857914     FALSE</span></span>
+<span><span class="co">#&gt; 3    available_P_mg_dm3  1 1.012355 1.012355 1.006158 0.9877961     FALSE</span></span>
+<span><span class="co">#&gt; 4 exchangeable_K_mg_dm3  1 1.006033 1.006033 1.003012 0.9940033     FALSE</span></span>
+<span><span class="co">#&gt; 5     soil_moisture_pct  1 1.019701 1.019701 1.009802 0.9806799     FALSE</span></span>
+<span><span class="co">#&gt; 6        season_rain_mm  1 1.023927 1.023927 1.011893 0.9766320     FALSE</span></span>
+<span><span class="co">#&gt;   flag_vif10</span></span>
+<span><span class="co">#&gt; 1      FALSE</span></span>
+<span><span class="co">#&gt; 2      FALSE</span></span>
+<span><span class="co">#&gt; 3      FALSE</span></span>
+<span><span class="co">#&gt; 4      FALSE</span></span>
+<span><span class="co">#&gt; 5      FALSE</span></span>
+<span><span class="co">#&gt; 6      FALSE</span></span>
 <span><span class="fu"><a href="../reference/multiRegFlow.html">mr_recommend</a></span><span class="op">(</span><span class="va">fit_soil</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         domain                                                finding</span></span>
 <span><span class="co">#&gt; 1 collinearity No strong VIF signal under the package screening rule.</span></span>

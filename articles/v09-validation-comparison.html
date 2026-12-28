@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">multiRegFlow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,6 +60,7 @@
 
     
     
+<p><em>Package version: multiRegFlow 0.3.0.</em></p>
 <div class="section level2">
 <h2 id="training-fit-is-not-predictive-validation">Training fit is not predictive validation<a class="anchor" aria-label="anchor" href="#training-fit-is-not-predictive-validation"></a>
 </h2>
@@ -176,12 +177,12 @@ not a universal acceptance test.</p>
 <span><span class="va">cmp1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_compare</a></span><span class="op">(</span>full <span class="op">=</span> <span class="va">soil_full</span>, reduced <span class="op">=</span> <span class="va">soil_small</span>,</span>
 <span>                   v <span class="op">=</span> <span class="fl">5</span>, repeats <span class="op">=</span> <span class="fl">3</span>, seed <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span>
 <span><span class="va">cmp1</span><span class="op">$</span><span class="va">inference</span></span>
-<span><span class="co">#&gt;     model engine     AIC      BIC R2_or_gam_R2</span></span>
-<span><span class="co">#&gt; 1    full    ols 323.118 351.8546    0.4181638</span></span>
-<span><span class="co">#&gt; 2 reduced    ols 349.723 365.6878    0.2948299</span></span>
-<span><span class="co">#&gt;   adjusted_R2_or_deviance_explained</span></span>
-<span><span class="co">#&gt; 1                         0.3944845</span></span>
-<span><span class="co">#&gt; 2                         0.2828099</span></span>
+<span><span class="co">#&gt;     model engine   n   response     AIC      BIC R2_or_gam_R2</span></span>
+<span><span class="co">#&gt; 1    full    ols 180 yield_t_ha 323.118 351.8546    0.4181638</span></span>
+<span><span class="co">#&gt; 2 reduced    ols 180 yield_t_ha 349.723 365.6878    0.2948299</span></span>
+<span><span class="co">#&gt;   adjusted_R2_or_deviance_explained aic_comparable</span></span>
+<span><span class="co">#&gt; 1                         0.3944845           TRUE</span></span>
+<span><span class="co">#&gt; 2                         0.2828099           TRUE</span></span>
 <span><span class="va">cmp1</span><span class="op">$</span><span class="va">prediction</span></span>
 <span><span class="co">#&gt;      model engine                metric      mean          sd note</span></span>
 <span><span class="co">#&gt; 1     full    ols                  RMSE 0.5905306 0.015206875 &lt;NA&gt;</span></span>
@@ -231,30 +232,23 @@ they are not interchangeable.</p>
 <span>  <span class="va">coll</span>,</span>
 <span>  goal <span class="op">=</span> <span class="st">"prediction"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">rob</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span></span>
-<span>  <span class="va">yield_t_ha</span> <span class="op">~</span> <span class="va">N_rate_kg_ha</span> <span class="op">+</span> <span class="va">season_rain_mm</span> <span class="op">+</span> <span class="va">soil_mineral_N_mg_kg</span>,</span>
-<span>  <span class="va">coll</span>,</span>
-<span>  engine <span class="op">=</span> <span class="st">"robust"</span>,</span>
-<span>  goal <span class="op">=</span> <span class="st">"prediction"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">cmp3</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_compare</a></span><span class="op">(</span>OLS <span class="op">=</span> <span class="va">ols</span>, robust <span class="op">=</span> <span class="va">rob</span>,</span>
-<span>                   v <span class="op">=</span> <span class="fl">5</span>, repeats <span class="op">=</span> <span class="fl">3</span>, seed <span class="op">=</span> <span class="fl">62</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in lmrob.S(x, y, control = control): S refinements did not converge (to</span></span>
-<span><span class="co">#&gt; refine.tol=1e-07) in 200 (= k.max) steps</span></span>
-<span><span class="co">#&gt; Warning in lmrob.fit(x, y, control, init = init): initial estim. 'init' not</span></span>
-<span><span class="co">#&gt; converged -- will be return()ed basically unchanged</span></span>
-<span><span class="va">cmp3</span><span class="op">$</span><span class="va">prediction</span></span>
-<span><span class="co">#&gt;     model engine                metric        mean          sd note</span></span>
-<span><span class="co">#&gt; 1     OLS    ols                  RMSE  0.73012252 0.012153651 &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 2     OLS    ols                   MAE  0.58456214 0.010312109 &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 3     OLS    ols                    R2  0.69205086 0.010298040 &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 4     OLS    ols calibration_intercept  0.08844062 0.061558490 &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 5     OLS    ols     calibration_slope  0.99081194 0.006449994 &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 6  robust robust                  RMSE  0.73382615 0.011978141 &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 7  robust robust                   MAE  0.58351210 0.012330459 &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 8  robust robust                    R2  0.68892093 0.010201398 &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 9  robust robust calibration_intercept -0.20864963 0.140993957 &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 10 robust robust     calibration_slope  1.02091951 0.014157313 &lt;NA&gt;</span></span></code></pre></div>
+<span><span class="co"># Robust regression delegates to the Suggests backend robustbase; guarded</span></span>
+<span><span class="co"># like the other optional backends in these vignettes.</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"robustbase"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">rob</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span></span>
+<span>    <span class="va">yield_t_ha</span> <span class="op">~</span> <span class="va">N_rate_kg_ha</span> <span class="op">+</span> <span class="va">season_rain_mm</span> <span class="op">+</span> <span class="va">soil_mineral_N_mg_kg</span>,</span>
+<span>    <span class="va">coll</span>,</span>
+<span>    engine <span class="op">=</span> <span class="st">"robust"</span>,</span>
+<span>    goal <span class="op">=</span> <span class="st">"prediction"</span></span>
+<span>  <span class="op">)</span></span>
+<span>  <span class="va">cmp3</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_compare</a></span><span class="op">(</span>OLS <span class="op">=</span> <span class="va">ols</span>, robust <span class="op">=</span> <span class="va">rob</span>,</span>
+<span>                     v <span class="op">=</span> <span class="fl">5</span>, repeats <span class="op">=</span> <span class="fl">3</span>, seed <span class="op">=</span> <span class="fl">62</span><span class="op">)</span></span>
+<span>  <span class="va">cmp3</span><span class="op">$</span><span class="va">prediction</span></span>
+<span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="st">"Skipped: robust comparison requires Suggests package "</span>,</span>
+<span>          <span class="st">"'robustbase', not installed."</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="co">#&gt; Skipped: robust comparison requires Suggests package 'robustbase', not installed.</span></span></code></pre></div>
 <p>Robust regression can improve prediction when extreme observations
 distort OLS, but it need not outperform OLS in every dataset. The
 comparison should be made with the same folds, response and predictor

@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">multiRegFlow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,6 +60,7 @@
 
     
     
+<p><em>Package version: multiRegFlow 0.3.0.</em></p>
 <div class="section level2">
 <h2 id="why-diagnostics-come-before-selection">Why diagnostics come before selection<a class="anchor" aria-label="anchor" href="#why-diagnostics-come-before-selection"></a>
 </h2>
@@ -183,20 +184,27 @@ to different problems and therefore different responses.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">i_soil</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_influence</a></span><span class="op">(</span><span class="va">fit_soil</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">i_soil</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">i_soil</span><span class="op">$</span><span class="va">cooks_distance</span><span class="op">)</span>, <span class="op">]</span>, <span class="fl">6</span><span class="op">)</span></span>
-<span><span class="co">#&gt;     row   fitted   residual rstandard  rstudent   leverage cooks_distance</span></span>
-<span><span class="co">#&gt; 73   73 5.878029 -1.1232495 -2.021454 -2.039838 0.07102695     0.04463235</span></span>
-<span><span class="co">#&gt; 12   12 6.494224  1.0894235  1.953013  1.969189 0.06381509     0.03714273</span></span>
-<span><span class="co">#&gt; 128 128 5.642370 -0.9369591 -1.690017 -1.699211 0.07522224     0.03318891</span></span>
-<span><span class="co">#&gt; 106 106 5.263650 -1.1255596 -2.005380 -2.023230 0.05218840     0.03163349</span></span>
-<span><span class="co">#&gt; 114 114 6.107488  1.2075520  2.135968  2.158437 0.03838658     0.02601778</span></span>
-<span><span class="co">#&gt; 179 179 5.614852 -1.3092858 -2.309200 -2.338844 0.03278287     0.02581953</span></span>
-<span><span class="co">#&gt;         dffits max_abs_dfbeta flag_leverage flag_cook flag_dffits flag_dfbeta</span></span>
-<span><span class="co">#&gt; 73  -0.5640345      0.3595524         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 12   0.5141245      0.4502872         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 128 -0.4846203      0.3159662         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 106 -0.4747568      0.3131832         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 114  0.4312497      0.3217298         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 179 -0.4305889      0.2921588         FALSE      TRUE        TRUE        TRUE</span></span></code></pre></div>
+<span><span class="co">#&gt;     row original_row   fitted   residual rstandard  rstudent   leverage</span></span>
+<span><span class="co">#&gt; 73   73           73 5.878029 -1.1232495 -2.021454 -2.039838 0.07102695</span></span>
+<span><span class="co">#&gt; 12   12           12 6.494224  1.0894235  1.953013  1.969189 0.06381509</span></span>
+<span><span class="co">#&gt; 128 128          128 5.642370 -0.9369591 -1.690017 -1.699211 0.07522224</span></span>
+<span><span class="co">#&gt; 106 106          106 5.263650 -1.1255596 -2.005380 -2.023230 0.05218840</span></span>
+<span><span class="co">#&gt; 114 114          114 6.107488  1.2075520  2.135968  2.158437 0.03838658</span></span>
+<span><span class="co">#&gt; 179 179          179 5.614852 -1.3092858 -2.309200 -2.338844 0.03278287</span></span>
+<span><span class="co">#&gt;     cooks_distance     dffits max_abs_dfbeta flag_leverage flag_cook</span></span>
+<span><span class="co">#&gt; 73      0.04463235 -0.5640345      0.3595524         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 12      0.03714273  0.5141245      0.4502872         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 128     0.03318891 -0.4846203      0.3159662         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 106     0.03163349 -0.4747568      0.3131832         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 114     0.02601778  0.4312497      0.3217298         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 179     0.02581953 -0.4305889      0.2921588         FALSE      TRUE</span></span>
+<span><span class="co">#&gt;     flag_dffits flag_dfbeta</span></span>
+<span><span class="co">#&gt; 73         TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 12         TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 128        TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 106        TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 114        TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 179        TRUE        TRUE</span></span></code></pre></div>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">i_plant</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_influence</a></span><span class="op">(</span><span class="fu"><a href="../reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span></span>
 <span>  <span class="va">biomass_g</span> <span class="op">~</span> <span class="va">leaf_area_cm2</span> <span class="op">+</span> <span class="va">chlorophyll_spad</span> <span class="op">+</span> <span class="va">leaf_N_pct</span> <span class="op">+</span></span>
@@ -204,20 +212,27 @@ to different problems and therefore different responses.</p>
 <span>  <span class="fu"><a href="../reference/multiRegFlow.html">mr_example_data</a></span><span class="op">(</span><span class="st">"plant_growth"</span><span class="op">)</span></span>
 <span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">i_plant</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">i_plant</span><span class="op">$</span><span class="va">leverage</span><span class="op">)</span>, <span class="op">]</span>, <span class="fl">6</span><span class="op">)</span></span>
-<span><span class="co">#&gt;     row   fitted   residual  rstandard   rstudent   leverage cooks_distance</span></span>
-<span><span class="co">#&gt; 74   74 31.56864 -3.4500400 -2.6760449 -2.7319873 0.10185863   0.1160224150</span></span>
-<span><span class="co">#&gt; 92   92 22.49267 -0.5299776 -0.4088453 -0.4077298 0.09201196   0.0024198266</span></span>
-<span><span class="co">#&gt; 111 111 21.67869  0.8964108  0.6882856  0.6870972 0.08344177   0.0061611643</span></span>
-<span><span class="co">#&gt; 42   42 20.52856  0.2119060  0.1626612  0.1621428 0.08293128   0.0003418114</span></span>
-<span><span class="co">#&gt; 69   69 21.50928 -0.8778497 -0.6738357 -0.6726288 0.08290223   0.0058635484</span></span>
-<span><span class="co">#&gt; 24   24 19.23010  0.3754861  0.2880473  0.2871823 0.08178747   0.0010557794</span></span>
-<span><span class="co">#&gt;          dffits max_abs_dfbeta flag_leverage flag_cook flag_dffits flag_dfbeta</span></span>
-<span><span class="co">#&gt; 74  -0.92003690     0.66056953          TRUE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 92  -0.12979399     0.09928953          TRUE     FALSE       FALSE       FALSE</span></span>
-<span><span class="co">#&gt; 111  0.20731460     0.13379438         FALSE     FALSE       FALSE       FALSE</span></span>
-<span><span class="co">#&gt; 42   0.04875912     0.02972187         FALSE     FALSE       FALSE       FALSE</span></span>
-<span><span class="co">#&gt; 69  -0.20223240     0.15546888         FALSE     FALSE       FALSE       FALSE</span></span>
-<span><span class="co">#&gt; 24   0.08570960     0.05707863         FALSE     FALSE       FALSE       FALSE</span></span></code></pre></div>
+<span><span class="co">#&gt;     row original_row   fitted   residual  rstandard   rstudent   leverage</span></span>
+<span><span class="co">#&gt; 74   74           74 31.56864 -3.4500400 -2.6760449 -2.7319873 0.10185863</span></span>
+<span><span class="co">#&gt; 92   92           92 22.49267 -0.5299776 -0.4088453 -0.4077298 0.09201196</span></span>
+<span><span class="co">#&gt; 111 111          111 21.67869  0.8964108  0.6882856  0.6870972 0.08344177</span></span>
+<span><span class="co">#&gt; 42   42           42 20.52856  0.2119060  0.1626612  0.1621428 0.08293128</span></span>
+<span><span class="co">#&gt; 69   69           69 21.50928 -0.8778497 -0.6738357 -0.6726288 0.08290223</span></span>
+<span><span class="co">#&gt; 24   24           24 19.23010  0.3754861  0.2880473  0.2871823 0.08178747</span></span>
+<span><span class="co">#&gt;     cooks_distance      dffits max_abs_dfbeta flag_leverage flag_cook</span></span>
+<span><span class="co">#&gt; 74    0.1160224150 -0.92003690     0.66056953          TRUE      TRUE</span></span>
+<span><span class="co">#&gt; 92    0.0024198266 -0.12979399     0.09928953          TRUE     FALSE</span></span>
+<span><span class="co">#&gt; 111   0.0061611643  0.20731460     0.13379438         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 42    0.0003418114  0.04875912     0.02972187         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 69    0.0058635484 -0.20223240     0.15546888         FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 24    0.0010557794  0.08570960     0.05707863         FALSE     FALSE</span></span>
+<span><span class="co">#&gt;     flag_dffits flag_dfbeta</span></span>
+<span><span class="co">#&gt; 74         TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 92        FALSE       FALSE</span></span>
+<span><span class="co">#&gt; 111       FALSE       FALSE</span></span>
+<span><span class="co">#&gt; 42        FALSE       FALSE</span></span>
+<span><span class="co">#&gt; 69        FALSE       FALSE</span></span>
+<span><span class="co">#&gt; 24        FALSE       FALSE</span></span></code></pre></div>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">i_het</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_influence</a></span><span class="op">(</span><span class="va">fit_het</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/with.html" class="external-link">with</a></span><span class="op">(</span><span class="va">i_het</span>, <span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">flag_leverage</span>, <span class="va">flag_cook</span><span class="op">)</span><span class="op">)</span></span>

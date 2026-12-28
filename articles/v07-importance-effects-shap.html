@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">multiRegFlow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,6 +60,7 @@
 
     
     
+<p><em>Package version: multiRegFlow 0.3.0.</em></p>
 <div class="section level2">
 <h2 id="there-is-no-single-universal-definition-of-importance">There is no single universal definition of importance<a class="anchor" aria-label="anchor" href="#there-is-no-single-universal-definition-of-importance"></a>
 </h2>
@@ -88,13 +89,13 @@ they describe different properties of the fitted model.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">std</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_importance</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"standardized"</span><span class="op">)</span></span>
 <span><span class="va">std</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">std</span><span class="op">$</span><span class="va">standardized_beta</span><span class="op">)</span><span class="op">)</span>, <span class="op">]</span></span>
-<span><span class="co">#&gt;                    term standardized_beta</span></span>
-<span><span class="co">#&gt; 7        season_rain_mm        0.38835898</span></span>
-<span><span class="co">#&gt; 4    available_P_mg_dm3        0.34510847</span></span>
-<span><span class="co">#&gt; 5 exchangeable_K_mg_dm3        0.33206057</span></span>
-<span><span class="co">#&gt; 2    organic_matter_pct        0.16713549</span></span>
-<span><span class="co">#&gt; 6     soil_moisture_pct        0.14200401</span></span>
-<span><span class="co">#&gt; 1               soil_pH       -0.03219004</span></span>
+<span><span class="co">#&gt;                    term standardized_beta note</span></span>
+<span><span class="co">#&gt; 7        season_rain_mm        0.38835898     </span></span>
+<span><span class="co">#&gt; 4    available_P_mg_dm3        0.34510847     </span></span>
+<span><span class="co">#&gt; 5 exchangeable_K_mg_dm3        0.33206057     </span></span>
+<span><span class="co">#&gt; 2    organic_matter_pct        0.16713549     </span></span>
+<span><span class="co">#&gt; 6     soil_moisture_pct        0.14200401     </span></span>
+<span><span class="co">#&gt; 1               soil_pH       -0.03219004     </span></span>
 <span><span class="co">#&gt; 3              clay_pct       -0.03168960</span></span></code></pre></div>
 <p>A standardized coefficient expresses the conditional slope after
 scaling the predictor and response by their standard deviations. It is
@@ -146,13 +147,7 @@ multi-degree-of-freedom terms as well as simple slopes.</p>
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"relaimpo"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">lmg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_importance</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"lmg"</span><span class="op">)</span></span>
 <span>  <span class="va">lmg</span><span class="op">$</span><span class="va">lmg</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt;               soil_pH    organic_matter_pct              clay_pct </span></span>
-<span><span class="co">#&gt;           0.001812739           0.069128532           0.003421464 </span></span>
-<span><span class="co">#&gt;    available_P_mg_dm3 exchangeable_K_mg_dm3     soil_moisture_pct </span></span>
-<span><span class="co">#&gt;           0.268276694           0.266684064           0.046873903 </span></span>
-<span><span class="co">#&gt;        season_rain_mm </span></span>
-<span><span class="co">#&gt;           0.343802603</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 <p>LMG averages the incremental contribution to <code>R-squared</code>
 over predictor orderings. It is especially useful when predictors share
 explained variation. It remains a descriptive decomposition of model fit
@@ -166,14 +161,7 @@ rather than a causal ranking.</p>
 <span>  <span class="va">sh</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_importance</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"shap"</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">sh</span><span class="op">$</span><span class="va">S</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">colMeans</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">sh</span><span class="op">$</span><span class="va">S</span><span class="op">)</span><span class="op">)</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; Exact additive SHAP via predict(..., type = 'terms')</span></span>
-<span><span class="co">#&gt;        season_rain_mm    available_P_mg_dm3 exchangeable_K_mg_dm3 </span></span>
-<span><span class="co">#&gt;            0.23268189            0.19227006            0.19089483 </span></span>
-<span><span class="co">#&gt;    organic_matter_pct     soil_moisture_pct               soil_pH </span></span>
-<span><span class="co">#&gt;            0.09934998            0.08410735            0.01921310 </span></span>
-<span><span class="co">#&gt;              clay_pct </span></span>
-<span><span class="co">#&gt;            0.01916650</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 <p>For an additive linear model, the package delegates to the efficient
 additive SHAP route. Model-agnostic Kernel SHAP would be unnecessarily
 expensive here. SHAP contributions describe model predictions relative
@@ -187,14 +175,7 @@ amount.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"marginaleffects"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/multiRegFlow.html">mr_effects</a></span><span class="op">(</span><span class="va">fit</span>, variables <span class="op">=</span> <span class="st">"available_P_mg_dm3"</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  Estimate Std. Error   z Pr(&gt;|z|)    S  2.5 % 97.5 %</span></span>
-<span><span class="co">#&gt;    0.0273    0.00462 5.9   &lt;0.001 28.0 0.0182 0.0363</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Term: available_P_mg_dm3</span></span>
-<span><span class="co">#&gt; Type: response</span></span>
-<span><span class="co">#&gt; Comparison: dY/dX</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="marginal-effects-rainfall-example">Marginal effects: rainfall example<a class="anchor" aria-label="anchor" href="#marginal-effects-rainfall-example"></a>
@@ -202,14 +183,7 @@ amount.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"marginaleffects"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/multiRegFlow.html">mr_effects</a></span><span class="op">(</span><span class="va">fit</span>, variables <span class="op">=</span> <span class="st">"season_rain_mm"</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  Estimate Std. Error    z Pr(&gt;|z|)    S   2.5 %  97.5 %</span></span>
-<span><span class="co">#&gt;   0.00326   0.000495 6.59   &lt;0.001 34.4 0.00229 0.00423</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Term: season_rain_mm</span></span>
-<span><span class="co">#&gt; Type: response</span></span>
-<span><span class="co">#&gt; Comparison: dY/dX</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="marginal-effects-plant-science-example">Marginal effects: plant-science example<a class="anchor" aria-label="anchor" href="#marginal-effects-plant-science-example"></a>
@@ -223,14 +197,7 @@ amount.</p>
 <span><span class="op">)</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"marginaleffects"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/multiRegFlow.html">mr_effects</a></span><span class="op">(</span><span class="va">fit_plant</span>, variables <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"leaf_N_pct"</span>, <span class="st">"chlorophyll_spad"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;              Term Estimate Std. Error    z Pr(&gt;|z|)    S 2.5 % 97.5 %</span></span>
-<span><span class="co">#&gt;  chlorophyll_spad    0.177     0.0178 9.95   &lt;0.001 75.1 0.142  0.212</span></span>
-<span><span class="co">#&gt;  leaf_N_pct          1.477     0.2397 6.16   &lt;0.001 30.4 1.007  1.947</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Type: response</span></span>
-<span><span class="co">#&gt; Comparison: dY/dX</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 <p>For a purely additive linear model, average slopes equal the
 corresponding coefficients. The distinction becomes more valuable for
 interactions and nonlinear models.</p>
@@ -725,8 +692,8 @@ interactions and nonlinear models.</p>
 <span><span class="co">#&gt;     769.945548391529, 621.171444387449, 703.394972837583, 492.963074415292, </span></span>
 <span><span class="co">#&gt;     739.348961059902, 583.214829364031, 608.497075971746, 562.682498597428, </span></span>
 <span><span class="co">#&gt;     688.58605412454, 582.702123153595, 591.158620966261, 671.006094658809, </span></span>
-<span><span class="co">#&gt;     685.231189505079, 554.242189109716, 675.371941037993)), class = "data.frame", row.names = c(NA, </span></span>
-<span><span class="co">#&gt; -180L)))</span></span>
+<span><span class="co">#&gt;     685.231189505079, 554.242189109716, 675.371941037993)), row.names = c(NA, </span></span>
+<span><span class="co">#&gt; 180L), class = "data.frame"))</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Residuals:</span></span>
 <span><span class="co">#&gt;      Min       1Q   Median       3Q      Max </span></span>
@@ -753,14 +720,7 @@ slope at meaningful moisture values.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"marginaleffects"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/multiRegFlow.html">mr_effects</a></span><span class="op">(</span><span class="va">fit_int</span>, variables <span class="op">=</span> <span class="st">"available_P_mg_dm3"</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  Estimate Std. Error    z Pr(&gt;|z|)    S 2.5 % 97.5 %</span></span>
-<span><span class="co">#&gt;     0.027    0.00512 5.28   &lt;0.001 22.9 0.017 0.0371</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Term: available_P_mg_dm3</span></span>
-<span><span class="co">#&gt; Type: response</span></span>
-<span><span class="co">#&gt; Comparison: dY/dX</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="compare-importance-under-collinearity">Compare importance under collinearity<a class="anchor" aria-label="anchor" href="#compare-importance-under-collinearity"></a>
@@ -769,12 +729,12 @@ slope at meaningful moisture values.</p>
 <code class="sourceCode R"><span><span class="va">coll</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_example_data</a></span><span class="op">(</span><span class="st">"agronomy_collinear"</span><span class="op">)</span></span>
 <span><span class="va">fit_coll</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span><span class="va">yield_t_ha</span> <span class="op">~</span> <span class="va">.</span>, <span class="va">coll</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/multiRegFlow.html">mr_importance</a></span><span class="op">(</span><span class="va">fit_coll</span>, <span class="st">"standardized"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;                   term standardized_beta</span></span>
-<span><span class="co">#&gt; 1         N_rate_kg_ha        0.53571374</span></span>
-<span><span class="co">#&gt; 2       N_uptake_kg_ha       -0.03307519</span></span>
-<span><span class="co">#&gt; 3        canopy_N_g_m2        0.05102155</span></span>
-<span><span class="co">#&gt; 4                 NDVI        0.05026329</span></span>
-<span><span class="co">#&gt; 5       season_rain_mm        0.38360424</span></span>
+<span><span class="co">#&gt;                   term standardized_beta note</span></span>
+<span><span class="co">#&gt; 1         N_rate_kg_ha        0.53571374     </span></span>
+<span><span class="co">#&gt; 2       N_uptake_kg_ha       -0.03307519     </span></span>
+<span><span class="co">#&gt; 3        canopy_N_g_m2        0.05102155     </span></span>
+<span><span class="co">#&gt; 4                 NDVI        0.05026329     </span></span>
+<span><span class="co">#&gt; 5       season_rain_mm        0.38360424     </span></span>
 <span><span class="co">#&gt; 6 soil_mineral_N_mg_kg        0.47514661</span></span>
 <span><span class="fu"><a href="../reference/multiRegFlow.html">mr_importance</a></span><span class="op">(</span><span class="va">fit_coll</span>, <span class="st">"semi_partial_r2"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                   term semi_partial_R2</span></span>

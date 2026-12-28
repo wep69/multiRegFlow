@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">multiRegFlow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,6 +60,7 @@
 
     
     
+<p><em>Package version: multiRegFlow 0.3.0.</em></p>
 <div class="section level2">
 <h2 id="selection-is-a-model-search-operation">Selection is a model-search operation<a class="anchor" aria-label="anchor" href="#selection-is-a-model-search-operation"></a>
 </h2>
@@ -132,9 +133,7 @@ estimand.</p>
 <span>  <span class="va">best</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_select</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"best_subset"</span><span class="op">)</span></span>
 <span>  <span class="va">best</span><span class="op">$</span><span class="va">variables_by_bic</span></span>
 <span>  <span class="va">best</span><span class="op">$</span><span class="va">variables_by_adjr2</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; [1] "organic_matter_pct"    "available_P_mg_dm3"    "exchangeable_K_mg_dm3"</span></span>
-<span><span class="co">#&gt; [4] "soil_moisture_pct"     "season_rain_mm"</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 <p>Best subsets enumerates candidate combinations efficiently. It is
 useful for teaching how selection criteria can disagree. It becomes
 computationally unattractive as the number of predictors grows and still
@@ -154,9 +153,7 @@ does not solve post-selection inference.</p>
 <span>  <span class="va">s_lasso_1se</span><span class="op">$</span><span class="va">selected</span></span>
 <span>  <span class="va">s_lasso_min</span><span class="op">$</span><span class="va">selected</span></span>
 <span>  <span class="va">s_enet</span><span class="op">$</span><span class="va">selected</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; [1] "N_rate_kg_ha"         "N_uptake_kg_ha"       "canopy_N_g_m2"       </span></span>
-<span><span class="co">#&gt; [4] "NDVI"                 "season_rain_mm"       "soil_mineral_N_mg_kg"</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 <p>The one-standard-error rule usually favors a simpler penalized model
 than the minimum-CV-error rule. In correlated predictor groups,
 differences between the two solutions are useful evidence about
@@ -166,14 +163,24 @@ selection stability.</p>
 <h2 id="stability-selection">Stability selection<a class="anchor" aria-label="anchor" href="#stability-selection"></a>
 </h2>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">stab</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_select</a></span><span class="op">(</span></span>
-<span>  <span class="va">fit_coll</span>,</span>
-<span>  method <span class="op">=</span> <span class="st">"stability"</span>,</span>
-<span>  cutoff <span class="op">=</span> <span class="fl">0.75</span>,</span>
-<span>  PFER <span class="op">=</span> <span class="fl">1</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">stab</span><span class="op">$</span><span class="va">selected</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="va">stab</span><span class="op">$</span><span class="va">selection_probabilities</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="co"># Stability selection delegates to the Suggests backends stabs + glmnet;</span></span>
+<span><span class="co"># the chunk runs whenever both are installed and is skipped, with this</span></span>
+<span><span class="co"># declared guard, otherwise.</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"stabs"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"glmnet"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">stab</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_select</a></span><span class="op">(</span></span>
+<span>    <span class="va">fit_coll</span>,</span>
+<span>    method <span class="op">=</span> <span class="st">"stability"</span>,</span>
+<span>    cutoff <span class="op">=</span> <span class="fl">0.75</span>,</span>
+<span>    PFER <span class="op">=</span> <span class="fl">1</span></span>
+<span>  <span class="op">)</span></span>
+<span>  <span class="va">stab</span><span class="op">$</span><span class="va">selected</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="va">stab</span><span class="op">$</span><span class="va">selection_probabilities</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="st">"Skipped: stability selection requires Suggests packages "</span>,</span>
+<span>          <span class="st">"'stabs' and 'glmnet', not installed."</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="co">#&gt; Skipped: stability selection requires Suggests packages 'stabs' and 'glmnet', not installed.</span></span></code></pre></div>
 <p>Stability selection asks a different question: which variables
 continue to be selected when the data are repeatedly perturbed through
 subsampling? The output is therefore more informative than a single

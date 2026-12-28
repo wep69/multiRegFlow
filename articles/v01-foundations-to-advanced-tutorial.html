@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">multiRegFlow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,6 +60,7 @@
 
     
     
+<p><em>Package version: multiRegFlow 0.3.0.</em></p>
 <div class="section level2">
 <h2 id="begin-with-the-scientific-question">1. Begin with the scientific question<a class="anchor" aria-label="anchor" href="#begin-with-the-scientific-question"></a>
 </h2>
@@ -574,8 +575,7 @@ uncertainty, declare an explanatory goal.</p>
 <span><span class="co">#&gt; 621.171444387449, 703.394972837583, 492.963074415292, 739.348961059902, </span></span>
 <span><span class="co">#&gt; 583.214829364031, 608.497075971746, 562.682498597428, 688.58605412454, </span></span>
 <span><span class="co">#&gt; 582.702123153595, 591.158620966261, 671.006094658809, 685.231189505079, </span></span>
-<span><span class="co">#&gt; 554.242189109716, 675.371941037993)), class = "data.frame", row.names = c(NA, </span></span>
-<span><span class="co">#&gt; -180L)))</span></span>
+<span><span class="co">#&gt; 554.242189109716, 675.371941037993)), row.names = c(NA, 180L), class = "data.frame"))</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Residuals:</span></span>
 <span><span class="co">#&gt;      Min       1Q   Median       3Q      Max </span></span>
@@ -652,24 +652,33 @@ automatically deleting any observation.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">infl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_influence</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">infl</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">infl</span><span class="op">$</span><span class="va">cooks_distance</span><span class="op">)</span>, <span class="op">]</span>, <span class="fl">8</span><span class="op">)</span></span>
-<span><span class="co">#&gt;     row   fitted   residual rstandard  rstudent   leverage cooks_distance</span></span>
-<span><span class="co">#&gt; 73   73 5.851826 -1.0970468 -1.978106 -1.995173 0.07847138     0.04164969</span></span>
-<span><span class="co">#&gt; 106 106 5.224720 -1.0866292 -1.948934 -1.965079 0.06862138     0.03498142</span></span>
-<span><span class="co">#&gt; 12   12 6.487176  1.0964716  1.962097  1.978654 0.06435372     0.03309885</span></span>
-<span><span class="co">#&gt; 128 128 5.652588 -0.9471769 -1.705915 -1.715523 0.07635425     0.03007131</span></span>
-<span><span class="co">#&gt; 114 114 6.130440  1.1846000  2.097220  2.118375 0.04409850     0.02536348</span></span>
-<span><span class="co">#&gt; 64   64 6.087018  1.1145716  1.973866  1.990797 0.04470329     0.02279012</span></span>
-<span><span class="co">#&gt; 179 179 5.609719 -1.3041528 -2.295670 -2.324882 0.03306856     0.02252935</span></span>
-<span><span class="co">#&gt; 35   35 5.123160  1.1255420  1.990929  2.008410 0.04243173     0.02195546</span></span>
-<span><span class="co">#&gt;         dffits max_abs_dfbeta flag_leverage flag_cook flag_dffits flag_dfbeta</span></span>
-<span><span class="co">#&gt; 73  -0.5822128      0.3583472         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 106 -0.5333922      0.3289579         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 12   0.5189205      0.4531092         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 128 -0.4932425      0.3208617         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 114  0.4549967      0.3400383         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 64   0.4306531      0.3459384         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 179 -0.4299428      0.2781647         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 35   0.4227785      0.2433125         FALSE     FALSE        TRUE        TRUE</span></span></code></pre></div>
+<span><span class="co">#&gt;     row original_row   fitted   residual rstandard  rstudent   leverage</span></span>
+<span><span class="co">#&gt; 73   73           73 5.851826 -1.0970468 -1.978106 -1.995173 0.07847138</span></span>
+<span><span class="co">#&gt; 106 106          106 5.224720 -1.0866292 -1.948934 -1.965079 0.06862138</span></span>
+<span><span class="co">#&gt; 12   12           12 6.487176  1.0964716  1.962097  1.978654 0.06435372</span></span>
+<span><span class="co">#&gt; 128 128          128 5.652588 -0.9471769 -1.705915 -1.715523 0.07635425</span></span>
+<span><span class="co">#&gt; 114 114          114 6.130440  1.1846000  2.097220  2.118375 0.04409850</span></span>
+<span><span class="co">#&gt; 64   64           64 6.087018  1.1145716  1.973866  1.990797 0.04470329</span></span>
+<span><span class="co">#&gt; 179 179          179 5.609719 -1.3041528 -2.295670 -2.324882 0.03306856</span></span>
+<span><span class="co">#&gt; 35   35           35 5.123160  1.1255420  1.990929  2.008410 0.04243173</span></span>
+<span><span class="co">#&gt;     cooks_distance     dffits max_abs_dfbeta flag_leverage flag_cook</span></span>
+<span><span class="co">#&gt; 73      0.04164969 -0.5822128      0.3583472         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 106     0.03498142 -0.5333922      0.3289579         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 12      0.03309885  0.5189205      0.4531092         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 128     0.03007131 -0.4932425      0.3208617         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 114     0.02536348  0.4549967      0.3400383         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 64      0.02279012  0.4306531      0.3459384         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 179     0.02252935 -0.4299428      0.2781647         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 35      0.02195546  0.4227785      0.2433125         FALSE     FALSE</span></span>
+<span><span class="co">#&gt;     flag_dffits flag_dfbeta</span></span>
+<span><span class="co">#&gt; 73         TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 106        TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 12         TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 128        TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 114        TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 64         TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 179        TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 35         TRUE        TRUE</span></span></code></pre></div>
 <p>The flags correspond to transparent screening cutoffs for leverage,
 Cook’s distance, DFFITS and DFBETA. A flagged observation can be
 scientifically important precisely because it represents a rare
@@ -689,22 +698,30 @@ which are biologically related.</p>
 <span><span class="va">fit_coll</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_fit</a></span><span class="op">(</span><span class="va">yield_t_ha</span> <span class="op">~</span> <span class="va">.</span>, data <span class="op">=</span> <span class="va">coll</span><span class="op">)</span></span>
 <span><span class="va">co</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_collinearity</a></span><span class="op">(</span><span class="va">fit_coll</span><span class="op">)</span></span>
 <span><span class="va">co</span><span class="op">$</span><span class="va">VIF</span></span>
-<span><span class="co">#&gt;                   term       VIF  tolerance flag_vif5 flag_vif10</span></span>
-<span><span class="co">#&gt; 1         N_rate_kg_ha 11.449832 0.08733752      TRUE       TRUE</span></span>
-<span><span class="co">#&gt; 2       N_uptake_kg_ha  8.485220 0.11785198      TRUE      FALSE</span></span>
-<span><span class="co">#&gt; 3        canopy_N_g_m2  1.707740 0.58556922     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 4                 NDVI  3.597993 0.27793270     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 5       season_rain_mm  1.033892 0.96721862     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 6 soil_mineral_N_mg_kg  1.024386 0.97619415     FALSE      FALSE</span></span></code></pre></div>
+<span><span class="co">#&gt;                   term df       VIF      GVIF GVIF_adj  tolerance flag_vif5</span></span>
+<span><span class="co">#&gt; 1         N_rate_kg_ha  1 11.449832 11.449832 3.383760 0.08733752      TRUE</span></span>
+<span><span class="co">#&gt; 2       N_uptake_kg_ha  1  8.485220  8.485220 2.912940 0.11785198      TRUE</span></span>
+<span><span class="co">#&gt; 3        canopy_N_g_m2  1  1.707740  1.707740 1.306805 0.58556922     FALSE</span></span>
+<span><span class="co">#&gt; 4                 NDVI  1  3.597993  3.597993 1.896838 0.27793270     FALSE</span></span>
+<span><span class="co">#&gt; 5       season_rain_mm  1  1.033892  1.033892 1.016805 0.96721862     FALSE</span></span>
+<span><span class="co">#&gt; 6 soil_mineral_N_mg_kg  1  1.024386  1.024386 1.012120 0.97619415     FALSE</span></span>
+<span><span class="co">#&gt;   flag_vif10</span></span>
+<span><span class="co">#&gt; 1       TRUE</span></span>
+<span><span class="co">#&gt; 2      FALSE</span></span>
+<span><span class="co">#&gt; 3      FALSE</span></span>
+<span><span class="co">#&gt; 4      FALSE</span></span>
+<span><span class="co">#&gt; 5      FALSE</span></span>
+<span><span class="co">#&gt; 6      FALSE</span></span></code></pre></div>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">co</span><span class="op">$</span><span class="va">condition_index</span></span>
 <span><span class="co">#&gt;   dimension condition_index flag_ci15 flag_ci30</span></span>
 <span><span class="co">#&gt; 1      Dim1        1.000000     FALSE     FALSE</span></span>
-<span><span class="co">#&gt; 2      Dim2        1.768396     FALSE     FALSE</span></span>
-<span><span class="co">#&gt; 3      Dim3        1.821708     FALSE     FALSE</span></span>
-<span><span class="co">#&gt; 4      Dim4        2.541635     FALSE     FALSE</span></span>
-<span><span class="co">#&gt; 5      Dim5        3.880533     FALSE     FALSE</span></span>
-<span><span class="co">#&gt; 6      Dim6        7.689868     FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 2      Dim2        7.958194     FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 3      Dim3       11.602125     FALSE     FALSE</span></span>
+<span><span class="co">#&gt; 4      Dim4       17.055871      TRUE     FALSE</span></span>
+<span><span class="co">#&gt; 5      Dim5       30.035204      TRUE      TRUE</span></span>
+<span><span class="co">#&gt; 6      Dim6       38.927145      TRUE      TRUE</span></span>
+<span><span class="co">#&gt; 7      Dim7       50.357935      TRUE      TRUE</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">co</span><span class="op">$</span><span class="va">correlations</span>, <span class="fl">6</span><span class="op">)</span></span>
 <span><span class="co">#&gt;            term1          term2 correlation abs_correlation</span></span>
 <span><span class="co">#&gt; 1   N_rate_kg_ha N_uptake_kg_ha   0.9389824       0.9389824</span></span>
@@ -805,16 +822,24 @@ fixed in advance.</p>
 <span>  <span class="va">bs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_select</a></span><span class="op">(</span><span class="va">fit</span>, method <span class="op">=</span> <span class="st">"best_subset"</span><span class="op">)</span></span>
 <span>  <span class="va">bs</span><span class="op">$</span><span class="va">variables_by_bic</span></span>
 <span>  <span class="va">bs</span><span class="op">$</span><span class="va">variables_by_adjr2</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; [1] "organic_matter_pct"    "available_P_mg_dm3"    "exchangeable_K_mg_dm3"</span></span>
-<span><span class="co">#&gt; [4] "soil_moisture_pct"     "season_rain_mm"</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 <p>Stability selection uses repeated subsampling with a selection
 procedure and is especially valuable when the question is whether a
 predictor is repeatedly selected rather than merely selected once.</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">st</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_select</a></span><span class="op">(</span><span class="va">fit_coll</span>, method <span class="op">=</span> <span class="st">"stability"</span>, cutoff <span class="op">=</span> <span class="fl">0.75</span>, PFER <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="va">st</span><span class="op">$</span><span class="va">selected</span></span>
-<span><span class="va">st</span><span class="op">$</span><span class="va">selection_probabilities</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="co"># Stability selection delegates to the Suggests backends stabs + glmnet;</span></span>
+<span><span class="co"># the chunk runs whenever both are installed and is skipped, with this</span></span>
+<span><span class="co"># declared guard, otherwise.</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"stabs"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"glmnet"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">st</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_select</a></span><span class="op">(</span><span class="va">fit_coll</span>, method <span class="op">=</span> <span class="st">"stability"</span>, cutoff <span class="op">=</span> <span class="fl">0.75</span>, PFER <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span>  <span class="va">st</span><span class="op">$</span><span class="va">selected</span></span>
+<span>  <span class="va">st</span><span class="op">$</span><span class="va">selection_probabilities</span></span>
+<span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="st">"Skipped: stability selection requires Suggests packages "</span>,</span>
+<span>          <span class="st">"'stabs' and 'glmnet', not installed."</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="co">#&gt; Skipped: stability selection requires Suggests packages 'stabs' and 'glmnet', not installed.</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="regularization-for-correlated-predictors">8. Regularization for correlated predictors<a class="anchor" aria-label="anchor" href="#regularization-for-correlated-predictors"></a>
@@ -831,16 +856,9 @@ combines both penalties.</p>
 <span>  <span class="va">ridge</span><span class="op">$</span><span class="va">lambda_1se</span></span>
 <span>  <span class="va">lasso</span><span class="op">$</span><span class="va">selected</span></span>
 <span>  <span class="va">enet</span><span class="op">$</span><span class="va">selected</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; [1] "N_rate_kg_ha"         "N_uptake_kg_ha"       "canopy_N_g_m2"       </span></span>
-<span><span class="co">#&gt; [4] "NDVI"                 "season_rain_mm"       "soil_mineral_N_mg_kg"</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/exists.html" class="external-link">exists</a></span><span class="op">(</span><span class="st">"lasso"</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">lasso</span><span class="op">$</span><span class="va">model</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="v01-foundations-to-advanced-tutorial_files/figure-html/regplot-1.png" class="r-plt" alt="Cross-validation curve for lasso in the collinear agronomic example." width="672"><p class="caption">
-Cross-validation curve for lasso in the collinear agronomic example.
-</p>
-</div>
 <p>For highly correlated measurements of the same biological process,
 ridge is often useful as a coefficient-stabilization sensitivity
 analysis. Lasso can be unstable with strongly correlated predictors
@@ -898,13 +916,13 @@ Semi-partial R-squared measures the unique contribution of a term to
 total response variation.</p>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/multiRegFlow.html">mr_importance</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"standardized"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;                    term standardized_beta</span></span>
-<span><span class="co">#&gt; 1               soil_pH       -0.03219004</span></span>
-<span><span class="co">#&gt; 2    organic_matter_pct        0.16713549</span></span>
-<span><span class="co">#&gt; 3              clay_pct       -0.03168960</span></span>
-<span><span class="co">#&gt; 4    available_P_mg_dm3        0.34510847</span></span>
-<span><span class="co">#&gt; 5 exchangeable_K_mg_dm3        0.33206057</span></span>
-<span><span class="co">#&gt; 6     soil_moisture_pct        0.14200401</span></span>
+<span><span class="co">#&gt;                    term standardized_beta note</span></span>
+<span><span class="co">#&gt; 1               soil_pH       -0.03219004     </span></span>
+<span><span class="co">#&gt; 2    organic_matter_pct        0.16713549     </span></span>
+<span><span class="co">#&gt; 3              clay_pct       -0.03168960     </span></span>
+<span><span class="co">#&gt; 4    available_P_mg_dm3        0.34510847     </span></span>
+<span><span class="co">#&gt; 5 exchangeable_K_mg_dm3        0.33206057     </span></span>
+<span><span class="co">#&gt; 6     soil_moisture_pct        0.14200401     </span></span>
 <span><span class="co">#&gt; 7        season_rain_mm        0.38835898</span></span>
 <span><span class="fu"><a href="../reference/multiRegFlow.html">mr_importance</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"partial_r2"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                    term  partial_R2</span></span>
@@ -930,13 +948,7 @@ orderings.</p>
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"relaimpo"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">lmg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_importance</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"lmg"</span><span class="op">)</span></span>
 <span>  <span class="va">lmg</span><span class="op">$</span><span class="va">lmg</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt;               soil_pH    organic_matter_pct              clay_pct </span></span>
-<span><span class="co">#&gt;           0.001812739           0.069128532           0.003421464 </span></span>
-<span><span class="co">#&gt;    available_P_mg_dm3 exchangeable_K_mg_dm3     soil_moisture_pct </span></span>
-<span><span class="co">#&gt;           0.268276694           0.266684064           0.046873903 </span></span>
-<span><span class="co">#&gt;        season_rain_mm </span></span>
-<span><span class="co">#&gt;           0.343802603</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 <p>SHAP provides an additive contribution scale useful when comparing
 explanatory patterns across model classes. It should not be re-labelled
 as a causal effect.</p>
@@ -944,22 +956,7 @@ as a causal effect.</p>
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"kernelshap"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">sh</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_importance</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"shap"</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">sh</span><span class="op">$</span><span class="va">S</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; Exact additive SHAP via predict(..., type = 'terms')</span></span>
-<span><span class="co">#&gt;            soil_pH organic_matter_pct     clay_pct available_P_mg_dm3</span></span>
-<span><span class="co">#&gt; [1,]  0.0127791284         -0.2202158  0.004921542         0.03538826</span></span>
-<span><span class="co">#&gt; [2,]  0.0007565419          0.2546322  0.010139891         0.10790544</span></span>
-<span><span class="co">#&gt; [3,]  0.0243448337         -0.1157169  0.033590575         0.44926752</span></span>
-<span><span class="co">#&gt; [4,]  0.0011920778         -0.2223508  0.040575701        -0.28833014</span></span>
-<span><span class="co">#&gt; [5,]  0.0118330024         -0.1628625 -0.052353291        -0.37762171</span></span>
-<span><span class="co">#&gt; [6,] -0.0423720298          0.1300495  0.021862631        -0.26920261</span></span>
-<span><span class="co">#&gt;      exchangeable_K_mg_dm3 soil_moisture_pct season_rain_mm</span></span>
-<span><span class="co">#&gt; [1,]           -0.07635483      -0.148075777    -0.01908422</span></span>
-<span><span class="co">#&gt; [2,]           -0.13370150      -0.063378314     0.07815065</span></span>
-<span><span class="co">#&gt; [3,]           -0.46630613       0.006005118    -0.32989274</span></span>
-<span><span class="co">#&gt; [4,]           -0.30920227       0.097659724     0.22609881</span></span>
-<span><span class="co">#&gt; [5,]            0.09743018       0.063317171    -0.03540379</span></span>
-<span><span class="co">#&gt; [6,]            0.04286660      -0.047796929     0.27711000</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="marginal-effects">11. Marginal effects<a class="anchor" aria-label="anchor" href="#marginal-effects"></a>
@@ -969,25 +966,11 @@ contains interactions or nonlinear terms.</p>
 <div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"marginaleffects"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/multiRegFlow.html">mr_effects</a></span><span class="op">(</span><span class="va">fit</span>, variables <span class="op">=</span> <span class="st">"available_P_mg_dm3"</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  Estimate Std. Error   z Pr(&gt;|z|)    S  2.5 % 97.5 %</span></span>
-<span><span class="co">#&gt;    0.0273    0.00462 5.9   &lt;0.001 28.0 0.0182 0.0363</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Term: available_P_mg_dm3</span></span>
-<span><span class="co">#&gt; Type: response</span></span>
-<span><span class="co">#&gt; Comparison: dY/dX</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 <div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"marginaleffects"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/multiRegFlow.html">mr_effects</a></span><span class="op">(</span><span class="va">fit</span>, variables <span class="op">=</span> <span class="st">"season_rain_mm"</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  Estimate Std. Error    z Pr(&gt;|z|)    S   2.5 %  97.5 %</span></span>
-<span><span class="co">#&gt;   0.00326   0.000495 6.59   &lt;0.001 34.4 0.00229 0.00423</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Term: season_rain_mm</span></span>
-<span><span class="co">#&gt; Type: response</span></span>
-<span><span class="co">#&gt; Comparison: dY/dX</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="when-the-linear-functional-form-is-inadequate">12. When the linear functional form is inadequate<a class="anchor" aria-label="anchor" href="#when-the-linear-functional-form-is-inadequate"></a>
@@ -1041,8 +1024,17 @@ allowing smooth responses.</p>
 interpret in higher dimensions. Its bandwidth selection can also be
 computationally costly.</p>
 <div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ker_nl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_kernel</a></span><span class="op">(</span><span class="va">lin_nl</span><span class="op">)</span></span>
-<span><span class="va">ker_nl</span><span class="op">$</span><span class="va">bandwidth</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="co"># Kernel regression delegates to the Suggests backend np; the chunk runs</span></span>
+<span><span class="co"># whenever np is installed and is skipped, with this declared guard,</span></span>
+<span><span class="co"># otherwise (bandwidth selection can also be computationally costly).</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"np"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">ker_nl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_kernel</a></span><span class="op">(</span><span class="va">lin_nl</span><span class="op">)</span></span>
+<span>  <span class="va">ker_nl</span><span class="op">$</span><span class="va">bandwidth</span></span>
+<span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="st">"Skipped: kernel regression requires Suggests package 'np', "</span>,</span>
+<span>          <span class="st">"not installed."</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="co">#&gt; Skipped: kernel regression requires Suggests package 'np', not installed.</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="quantile-regression-for-low--and-high-response-conditions">13. Quantile regression for low- and high-response conditions<a class="anchor" aria-label="anchor" href="#quantile-regression-for-low--and-high-response-conditions"></a>
@@ -1053,7 +1045,319 @@ computationally costly.</p>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">qfit</span><span class="op">$</span><span class="va">model</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Call: quantreg::rq(formula = x$formula, tau = tau, data = x$data)</span></span>
+<span><span class="co">#&gt; Call: (function (formula, tau = 0.5, data, subset, weights, na.action, </span></span>
+<span><span class="co">#&gt;     method = "br", model = TRUE, contrasts = NULL, ...) </span></span>
+<span><span class="co">#&gt; {</span></span>
+<span><span class="co">#&gt;     call &lt;- match.call()</span></span>
+<span><span class="co">#&gt;     mf &lt;- match.call(expand.dots = FALSE)</span></span>
+<span><span class="co">#&gt;     m &lt;- match(c("formula", "data", "subset", "weights", "na.action"), </span></span>
+<span><span class="co">#&gt;         names(mf), 0)</span></span>
+<span><span class="co">#&gt;     mf &lt;- mf[c(1, m)]</span></span>
+<span><span class="co">#&gt;     mf$drop.unused.levels &lt;- TRUE</span></span>
+<span><span class="co">#&gt;     mf[[1]] &lt;- as.name("model.frame")</span></span>
+<span><span class="co">#&gt;     mf &lt;- eval.parent(mf)</span></span>
+<span><span class="co">#&gt;     if (method == "model.frame") </span></span>
+<span><span class="co">#&gt;         return(mf)</span></span>
+<span><span class="co">#&gt;     mt &lt;- attr(mf, "terms")</span></span>
+<span><span class="co">#&gt;     weights &lt;- as.vector(model.weights(mf))</span></span>
+<span><span class="co">#&gt;     tau &lt;- sort(unique(tau))</span></span>
+<span><span class="co">#&gt;     eps &lt;- .Machine$double.eps^(2/3)</span></span>
+<span><span class="co">#&gt;     if (any(tau == 0)) </span></span>
+<span><span class="co">#&gt;         tau[tau == 0] &lt;- eps</span></span>
+<span><span class="co">#&gt;     if (any(tau == 1)) </span></span>
+<span><span class="co">#&gt;         tau[tau == 1] &lt;- 1 - eps</span></span>
+<span><span class="co">#&gt;     Y &lt;- model.response(mf)</span></span>
+<span><span class="co">#&gt;     if (method == "sfn") {</span></span>
+<span><span class="co">#&gt;         if (requireNamespace("MatrixModels", quietly = TRUE) &amp;&amp; </span></span>
+<span><span class="co">#&gt;             requireNamespace("Matrix", quietly = TRUE)) {</span></span>
+<span><span class="co">#&gt;             X &lt;- MatrixModels::model.Matrix(mt, data, sparse = TRUE)</span></span>
+<span><span class="co">#&gt;             vnames &lt;- dimnames(X)[[2]]</span></span>
+<span><span class="co">#&gt;             X &lt;- as(X, "matrix.csr")</span></span>
+<span><span class="co">#&gt;             mf$x &lt;- X</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;     }</span></span>
+<span><span class="co">#&gt;     else {</span></span>
+<span><span class="co">#&gt;         X &lt;- model.matrix(mt, mf, contrasts)</span></span>
+<span><span class="co">#&gt;         vnames &lt;- dimnames(X)[[2]]</span></span>
+<span><span class="co">#&gt;     }</span></span>
+<span><span class="co">#&gt;     Rho &lt;- function(u, tau) u * (tau - (u &lt; 0))</span></span>
+<span><span class="co">#&gt;     if (length(tau) &gt; 1) {</span></span>
+<span><span class="co">#&gt;         if (any(tau &lt; 0) || any(tau &gt; 1)) </span></span>
+<span><span class="co">#&gt;             stop("invalid tau:  taus should be &gt;= 0 and &lt;= 1")</span></span>
+<span><span class="co">#&gt;         coef &lt;- matrix(0, ncol(X), length(tau))</span></span>
+<span><span class="co">#&gt;         rho &lt;- rep(0, length(tau))</span></span>
+<span><span class="co">#&gt;         if (!(method %in% c("ppro", "qfnb", "pfnb"))) {</span></span>
+<span><span class="co">#&gt;             fitted &lt;- resid &lt;- matrix(0, nrow(X), length(tau))</span></span>
+<span><span class="co">#&gt;             for (i in 1:length(tau)) {</span></span>
+<span><span class="co">#&gt;                 z &lt;- {</span></span>
+<span><span class="co">#&gt;                   if (length(weights)) </span></span>
+<span><span class="co">#&gt;                     rq.wfit(X, Y, tau = tau[i], weights, method, </span></span>
+<span><span class="co">#&gt;                       ...)</span></span>
+<span><span class="co">#&gt;                   else rq.fit(X, Y, tau = tau[i], method, ...)</span></span>
+<span><span class="co">#&gt;                 }</span></span>
+<span><span class="co">#&gt;                 coef[, i] &lt;- z$coefficients</span></span>
+<span><span class="co">#&gt;                 resid[, i] &lt;- z$residuals</span></span>
+<span><span class="co">#&gt;                 rho[i] &lt;- sum(Rho(z$residuals, tau[i]))</span></span>
+<span><span class="co">#&gt;                 fitted[, i] &lt;- Y - z$residuals</span></span>
+<span><span class="co">#&gt;             }</span></span>
+<span><span class="co">#&gt;             taulabs &lt;- paste("tau=", format(round(tau, 3)))</span></span>
+<span><span class="co">#&gt;             dimnames(coef) &lt;- list(vnames, taulabs)</span></span>
+<span><span class="co">#&gt;             dimnames(resid)[[2]] &lt;- taulabs</span></span>
+<span><span class="co">#&gt;             fit &lt;- z</span></span>
+<span><span class="co">#&gt;             fit$coefficients &lt;- coef</span></span>
+<span><span class="co">#&gt;             fit$residuals &lt;- resid</span></span>
+<span><span class="co">#&gt;             fit$fitted.values &lt;- fitted</span></span>
+<span><span class="co">#&gt;             if (method == "lasso") </span></span>
+<span><span class="co">#&gt;                 class(fit) &lt;- c("lassorqs", "rqs")</span></span>
+<span><span class="co">#&gt;             else if (method == "scad") </span></span>
+<span><span class="co">#&gt;                 class(fit) &lt;- c("scadrqs", "rqs")</span></span>
+<span><span class="co">#&gt;             else class(fit) &lt;- "rqs"</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;         else if (method == "pfnb") {</span></span>
+<span><span class="co">#&gt;             fit &lt;- rq.fit.pfnb(X, Y, tau)</span></span>
+<span><span class="co">#&gt;             class(fit) = "rqs"</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;         else if (method == "qfnb") {</span></span>
+<span><span class="co">#&gt;             fit &lt;- rq.fit.qfnb(X, Y, tau)</span></span>
+<span><span class="co">#&gt;             class(fit) = ifelse(length(tau) == 1, "rq", "rqs")</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;         else if (method == "ppro") {</span></span>
+<span><span class="co">#&gt;             fit &lt;- rq.fit.ppro(X, Y, tau, ...)</span></span>
+<span><span class="co">#&gt;             class(fit) = ifelse(length(tau) == 1, "rq", "rqs")</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;     }</span></span>
+<span><span class="co">#&gt;     else {</span></span>
+<span><span class="co">#&gt;         process &lt;- (tau &lt; 0 || tau &gt; 1)</span></span>
+<span><span class="co">#&gt;         if (process &amp;&amp; method != "br") </span></span>
+<span><span class="co">#&gt;             stop("when tau not in [0,1] method br must be used")</span></span>
+<span><span class="co">#&gt;         fit &lt;- {</span></span>
+<span><span class="co">#&gt;             if (length(weights)) </span></span>
+<span><span class="co">#&gt;                 rq.wfit(X, Y, tau = tau, weights, method, ...)</span></span>
+<span><span class="co">#&gt;             else rq.fit(X, Y, tau = tau, method, ...)</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;         if (process) </span></span>
+<span><span class="co">#&gt;             rho &lt;- list(tau = fit$sol[1, ], rho = fit$sol[3, </span></span>
+<span><span class="co">#&gt;                 ])</span></span>
+<span><span class="co">#&gt;         else {</span></span>
+<span><span class="co">#&gt;             if (length(dim(fit$residuals))) </span></span>
+<span><span class="co">#&gt;                 dimnames(fit$residuals) &lt;- list(dimnames(X)[[1]], </span></span>
+<span><span class="co">#&gt;                   NULL)</span></span>
+<span><span class="co">#&gt;             rho &lt;- sum(Rho(fit$residuals, tau))</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;         if (method == "lasso") </span></span>
+<span><span class="co">#&gt;             class(fit) &lt;- c("lassorq", "rq")</span></span>
+<span><span class="co">#&gt;         else if (method == "scad") </span></span>
+<span><span class="co">#&gt;             class(fit) &lt;- c("scadrq", "rq")</span></span>
+<span><span class="co">#&gt;         else class(fit) &lt;- ifelse(process, "rq.process", "rq")</span></span>
+<span><span class="co">#&gt;     }</span></span>
+<span><span class="co">#&gt;     fit$na.action &lt;- attr(mf, "na.action")</span></span>
+<span><span class="co">#&gt;     fit$formula &lt;- formula</span></span>
+<span><span class="co">#&gt;     fit$terms &lt;- mt</span></span>
+<span><span class="co">#&gt;     fit$xlevels &lt;- .getXlevels(mt, mf)</span></span>
+<span><span class="co">#&gt;     fit$call &lt;- call</span></span>
+<span><span class="co">#&gt;     fit$tau &lt;- tau</span></span>
+<span><span class="co">#&gt;     fit$weights &lt;- weights</span></span>
+<span><span class="co">#&gt;     fit$residuals &lt;- drop(fit$residuals)</span></span>
+<span><span class="co">#&gt;     fit$rho &lt;- rho</span></span>
+<span><span class="co">#&gt;     fit$method &lt;- method</span></span>
+<span><span class="co">#&gt;     fit$fitted.values &lt;- drop(fit$fitted.values)</span></span>
+<span><span class="co">#&gt;     attr(fit, "na.message") &lt;- attr(m, "na.message")</span></span>
+<span><span class="co">#&gt;     if (model) </span></span>
+<span><span class="co">#&gt;         fit$model &lt;- mf</span></span>
+<span><span class="co">#&gt;     fit</span></span>
+<span><span class="co">#&gt; })(formula = grain_yield_t_ha ~ N_rate_kg_ha + P_rate_kg_ha + </span></span>
+<span><span class="co">#&gt;     soil_water_m3_m3, tau = c(0.25, 0.5, 0.75), data = structure(list(</span></span>
+<span><span class="co">#&gt;     grain_yield_t_ha = c(6.25442009870256, 8.40051491855052, </span></span>
+<span><span class="co">#&gt;     9.29734270021095, 8.02507199066693, 9.99551101978597, 7.11793001852315, </span></span>
+<span><span class="co">#&gt;     5.79599950588033, 7.81775746659683, 12.1610727199561, 10.6347199057988, </span></span>
+<span><span class="co">#&gt;     7.28644319383535, 10.9149653000934, 7.70086765293107, 9.96467330429293, </span></span>
+<span><span class="co">#&gt;     9.22559266646279, 8.5408609149841, 7.31272586404003, 5.90397816655356, </span></span>
+<span><span class="co">#&gt;     6.27720443003079, 8.11730057473569, 4.84393362344739, 6.37828986269841, </span></span>
+<span><span class="co">#&gt;     11.8346437488374, 6.76616365485437, 8.68784769219013, 8.36857792554897, </span></span>
+<span><span class="co">#&gt;     9.39301972365052, 8.13756362432957, 11.9516441279538, 8.37453464052593, </span></span>
+<span><span class="co">#&gt;     6.13383940339052, 9.49245489074479, 8.66287240174997, 10.1857621787813, </span></span>
+<span><span class="co">#&gt;     10.4059083454581, 11.3438085760028, 7.40800833622038, 8.70264246430992, </span></span>
+<span><span class="co">#&gt;     5.46110471210107, 6.62463971426503, 8.69182696211176, 8.40086287974349, </span></span>
+<span><span class="co">#&gt;     8.93159863127019, 10.8051258771639, 14.8676197891148, 10.5549245111373, </span></span>
+<span><span class="co">#&gt;     8.16602197547181, 9.19680941053578, 7.7499100075005, 8.04211469174668, </span></span>
+<span><span class="co">#&gt;     7.08999815417115, 11.6895978136698, 8.87124436895217, 12.0878503324899, </span></span>
+<span><span class="co">#&gt;     10.8932009774174, 8.74748278113906, 10.71869805928, 5.20633516584224, </span></span>
+<span><span class="co">#&gt;     10.5344183613136, 8.18411347002285, 7.0792673019449, 11.6197950434605, </span></span>
+<span><span class="co">#&gt;     8.67608018898004, 6.60986254642169, 5.69877822315649, 9.95558197265867, </span></span>
+<span><span class="co">#&gt;     7.90881232406229, 7.30847264295638, 5.83256699580661, 11.7733309418873, </span></span>
+<span><span class="co">#&gt;     10.4053830659741, 8.15539876250119, 9.22920295545097, 9.00973569539947, </span></span>
+<span><span class="co">#&gt;     7.93582073430819, 6.19086925873558, 7.30843801180187, 5.64656219978424, </span></span>
+<span><span class="co">#&gt;     6.2147217725292, 6.71514853286488, 7.35649324444707, 7.0990740095963, </span></span>
+<span><span class="co">#&gt;     6.67023366528305, 6.28454771423883, 6.76303658777741, 9.96141732919298, </span></span>
+<span><span class="co">#&gt;     9.25510840359053, 13.2941834924086, 4.67444612163592, 7.39041403021979, </span></span>
+<span><span class="co">#&gt;     7.5601714971673, 8.95793790823261, 6.355237530734, 9.90098640049902, </span></span>
+<span><span class="co">#&gt;     6.94842153245586, 9.81783069892384, 10.3742585937275, 7.55662410424879, </span></span>
+<span><span class="co">#&gt;     5.76364026848029, 7.79882179771533, 9.64041340258416, 9.92522049748667, </span></span>
+<span><span class="co">#&gt;     5.70479867006124, 7.07273108258649, 9.55623478143468, 6.70537781548259, </span></span>
+<span><span class="co">#&gt;     8.66898309082663, 5.53228592376299, 8.93154866911276, 9.29396787782804, </span></span>
+<span><span class="co">#&gt;     8.31551406554085, 4.63570783057719, 6.86088736233066, 8.09093973451716, </span></span>
+<span><span class="co">#&gt;     8.18101230997586, 6.63376388873063, 9.24939866076546, 6.26941277058168, </span></span>
+<span><span class="co">#&gt;     9.22551015641347, 6.53476538936341, 11.424838189113, 7.56833893491463, </span></span>
+<span><span class="co">#&gt;     6.22582826831675, 9.85661035789305, 7.05020625122196, 10.8522998442107, </span></span>
+<span><span class="co">#&gt;     10.5736046095131, 9.47431195944833, 11.3592759788725, 7.93836052489909, </span></span>
+<span><span class="co">#&gt;     8.90034473256181, 10.4345107331857, 10.3761889391234, 5.94679851966945, </span></span>
+<span><span class="co">#&gt;     9.03235113979068, 9.3354085169897, 9.00471453320868, 7.52546147854969, </span></span>
+<span><span class="co">#&gt;     6.6947224179894, 7.42725284352367, 6.59115606367171, 7.6922089096378, </span></span>
+<span><span class="co">#&gt;     8.51110749978105, 8.25158895411336, 6.47615741268922, 5.81007360410979, </span></span>
+<span><span class="co">#&gt;     8.10169055011313, 9.4109643097191, 6.68719971875422, 6.64943776369522, </span></span>
+<span><span class="co">#&gt;     4.88766052291911, 7.95474923672281, 10.5546033513644, 7.36497014492388, </span></span>
+<span><span class="co">#&gt;     13.712122114022, 5.62069113269699, 5.75654833337415, 8.62171729786789, </span></span>
+<span><span class="co">#&gt;     10.5343684755091, 9.90804719516745, 8.53237779699433, 9.32894284809549, </span></span>
+<span><span class="co">#&gt;     8.33421981802711, 10.2135362015925, 5.41813152147611, 6.26943340427323, </span></span>
+<span><span class="co">#&gt;     12.4318771801655, 7.99109005331963, 10.3794771243679, 6.43070149500069, </span></span>
+<span><span class="co">#&gt;     8.15453757378689, 8.91841800087397, 8.96322125825489, 7.18654671968997, </span></span>
+<span><span class="co">#&gt;     8.25717263184781, 8.17241077954539, 4.78018540583769, 7.70835441864295, </span></span>
+<span><span class="co">#&gt;     9.350005366477, 6.61023801736744), N_rate_kg_ha = c(118.918695829254, </span></span>
+<span><span class="co">#&gt;     102.344940293626, 104.598213617048, 112.442164015262, 90.145766417811, </span></span>
+<span><span class="co">#&gt;     51.922358829956, 39.4028069040286, 94.740261281924, 158.853574255558, </span></span>
+<span><span class="co">#&gt;     154.533603671293, 93.6541425395919, 110.465053017336, 88.7512737220767, </span></span>
+<span><span class="co">#&gt;     113.67288253333, 111.677383456132, 114.751454254063, 71.163400240253, </span></span>
+<span><span class="co">#&gt;     129.108828016708, 73.9764597643277, 63.4598090088736, 91.6588836145021, </span></span>
+<span><span class="co">#&gt;     83.1854503798653, 154.683787311854, 103.462716427157, 134.472599207097, </span></span>
+<span><span class="co">#&gt;     77.4015978859149, 90.709635072392, 72.2317479916375, 136.769656117996, </span></span>
+<span><span class="co">#&gt;     83.6634218098436, 63.7644657189175, 156.818331671958, 133.788700822612, </span></span>
+<span><span class="co">#&gt;     101.626152998974, 135.917421162172, 100.390419752189, 75.1541130224307, </span></span>
+<span><span class="co">#&gt;     116.520783808799, 88.4861346302161, 84.7875917074658, 115.66158515922, </span></span>
+<span><span class="co">#&gt;     102.509050279164, 90.6768310252048, 119.757170510594, 150.034312752629, </span></span>
+<span><span class="co">#&gt;     120.185402737704, 102.007341765513, 90.5495711842289, 64.3851322971689, </span></span>
+<span><span class="co">#&gt;     80.1303075460188, 74.7928221659019, 90.3532304634242, 90.584625154793, </span></span>
+<span><span class="co">#&gt;     129.591392228169, 148.334506503258, 102.052659365988, 143.146240900419, </span></span>
+<span><span class="co">#&gt;     71.8485126328377, 139.353116383786, 115.074118270669, 67.657058263604, </span></span>
+<span><span class="co">#&gt;     104.129302431585, 153.57248920453, 72.6893511964776, 24.9635934181148, </span></span>
+<span><span class="co">#&gt;     95.7857826817627, 71.4135790680475, 72.3195672479125, 85.2011097601293, </span></span>
+<span><span class="co">#&gt;     111.352902164813, 118.494438448291, 95.7076265137261, 151.999587154512, </span></span>
+<span><span class="co">#&gt;     76.4303418963652, 81.8496159365802, 120.904685493389, 108.597584031111, </span></span>
+<span><span class="co">#&gt;     97.9537151772676, 32.7928174227313, 66.7621047165007, 103.225777547958, </span></span>
+<span><span class="co">#&gt;     80.4789564761053, 96.620813654996, 75.4952986937183, 99.0831510967721, </span></span>
+<span><span class="co">#&gt;     71.7209178075017, 88.1376862426489, 161.463056729357, 90.1814698033733, </span></span>
+<span><span class="co">#&gt;     97.8362827228874, 106.73491808275, 83.1172120270414, 61.2670895278278, </span></span>
+<span><span class="co">#&gt;     97.323527095853, 78.3787220628433, 96.7380842944929, 98.004824772022, </span></span>
+<span><span class="co">#&gt;     76.7702067061275, 82.6356792185518, 108.641954352663, 95.7864616142558, </span></span>
+<span><span class="co">#&gt;     147.458007234616, 54.7864686540986, 57.5864477704245, 95.6631882073692, </span></span>
+<span><span class="co">#&gt;     115.206916864796, 103.278683062092, 97.4392454056965, 108.380150916883, </span></span>
+<span><span class="co">#&gt;     125.871961484306, 127.270711824915, 138.089017632301, 64.9367327400541, </span></span>
+<span><span class="co">#&gt;     105.778385083746, 70.158548319836, 116.751471784749, 158.66867228801, </span></span>
+<span><span class="co">#&gt;     82.318622685846, 83.2538776490317, 29.8914613048879, 78.1175079605584, </span></span>
+<span><span class="co">#&gt;     74.3188030502499, 37.1438314327974, 86.7566891689305, 109.488467906964, </span></span>
+<span><span class="co">#&gt;     140.018952569907, 126.588771815713, 85.2036229159383, 180, </span></span>
+<span><span class="co">#&gt;     131.212792617219, 104.293481812842, 113.478634401151, 106.811238379526, </span></span>
+<span><span class="co">#&gt;     122.420140606396, 136.952263217629, 96.5653139652585, 98.6253376039524, </span></span>
+<span><span class="co">#&gt;     82.6179241407657, 84.3274042176641, 80.927604726893, 86.4510311860271, </span></span>
+<span><span class="co">#&gt;     92.1566589442202, 113.976217761271, 126.427267824805, 142.877752562029, </span></span>
+<span><span class="co">#&gt;     103.264980094341, 131.292778780292, 126.565440106405, 65.6006419561701, </span></span>
+<span><span class="co">#&gt;     126.019608306084, 92.1920255475525, 135.145753972634, 106.827709485195, </span></span>
+<span><span class="co">#&gt;     95.1179130310291, 119.222798424067, 103.241562921986, 103.534070931051, </span></span>
+<span><span class="co">#&gt;     86.5121046294705, 97.6695772271748, 135.242835425054, 67.756698423618, </span></span>
+<span><span class="co">#&gt;     86.4954234421994, 115.279882410818, 87.3133693679354, 89.9404312191241, </span></span>
+<span><span class="co">#&gt;     156.171429766748, 92.869911043207, 110.439443389212, 122.407419903761, </span></span>
+<span><span class="co">#&gt;     71.6732280769397, 124.003936709667, 93.2918482248313, 92.0574980626799, </span></span>
+<span><span class="co">#&gt;     66.303830774787, 120.126791619837, 143.840274951554, 107.275742304319, </span></span>
+<span><span class="co">#&gt;     75.9298959272553, 87.3409187518382, 74.8223884946685), P_rate_kg_ha = c(31.0039155445995, </span></span>
+<span><span class="co">#&gt;     56.9538237682362, 35.8313284254903, 41.2025357673629, 44.4652517201006, </span></span>
+<span><span class="co">#&gt;     38.4136245241756, 43.5935269460236, 56.4251091630459, 56.5708665782602, </span></span>
+<span><span class="co">#&gt;     50.6513984427727, 24.0157927283231, 29.7404258687779, 40.0133543914351, </span></span>
+<span><span class="co">#&gt;     39.6519303809169, 25.6107128275302, 31.633454915951, 29.9805878831614, </span></span>
+<span><span class="co">#&gt;     42.6769304004931, 21.7839210867547, 32.5005883864083, 5, </span></span>
+<span><span class="co">#&gt;     21.0948963582691, 37.9048447873709, 22.3108482030961, 15.126697031899, </span></span>
+<span><span class="co">#&gt;     27.2842864721227, 22.6210045231568, 45.7506988304263, 34.6705629264227, </span></span>
+<span><span class="co">#&gt;     49.3182285471139, 47.9903539204117, 33.6982919332192, 68.4405663549601, </span></span>
+<span><span class="co">#&gt;     43.3816048228777, 40.630427239971, 53.3045429156449, 25.600540778698, </span></span>
+<span><span class="co">#&gt;     30.2612675366562, 11.4765974231116, 40.1076798191328, 8.57735004962794, </span></span>
+<span><span class="co">#&gt;     24.3987410645114, 46.8434348197009, 34.6659251887632, 30.2520357532253, </span></span>
+<span><span class="co">#&gt;     27.9335470732942, 20.265676792846, 21.1907327194004, 28.0468039255537, </span></span>
+<span><span class="co">#&gt;     28.8041928845711, 14.3645979760185, 15.8533085383699, 37.3886820766304, </span></span>
+<span><span class="co">#&gt;     44.4045336237159, 35.1632103724653, 42.8529092564723, 29.0677335962861, </span></span>
+<span><span class="co">#&gt;     40.4326992478009, 41.378488354746, 28.83410686545, 35.2473721478179, </span></span>
+<span><span class="co">#&gt;     41.6806741280981, 27.2317522224723, 32.2876491026149, 33.1037142578854, </span></span>
+<span><span class="co">#&gt;     50.420718245876, 26.6089663745257, 58.5555360006559, 37.6187106764528, </span></span>
+<span><span class="co">#&gt;     44.7412190503455, 65.2173717637663, 19.6781796445504, 29.03916807421, </span></span>
+<span><span class="co">#&gt;     30.4623924056589, 43.4859986908203, 32.997328035675, 37.122264484313, </span></span>
+<span><span class="co">#&gt;     15.9700593873146, 57.584710257999, 42.9750351771626, 30.2573469512615, </span></span>
+<span><span class="co">#&gt;     68.7790525828173, 37.8611723665809, 25.7717246409441, 55.4908252462675, </span></span>
+<span><span class="co">#&gt;     37.2121145841495, 41.452176938942, 27.254847456575, 40.4103507596442, </span></span>
+<span><span class="co">#&gt;     42.9217784267641, 26.8380530901483, 43.5485112059201, 33.900601994983, </span></span>
+<span><span class="co">#&gt;     46.0778461849966, 31.4511739071771, 45.0788431263241, 60.2487829228698, </span></span>
+<span><span class="co">#&gt;     49.0386326634039, 30.3279621685413, 29.398816610237, 35.1661096045788, </span></span>
+<span><span class="co">#&gt;     45.8638229005521, 38.7299609881436, 40.0807341581669, 47.3311046378041, </span></span>
+<span><span class="co">#&gt;     24.2213766098591, 42.3533739561109, 30.1261483957213, 30.9788257937406, </span></span>
+<span><span class="co">#&gt;     41.2621255973455, 40.9139351542316, 36.471711933786, 19.0388388910602, </span></span>
+<span><span class="co">#&gt;     35.8999634717867, 24.3859634367197, 43.3503086377339, 39.9511892399381, </span></span>
+<span><span class="co">#&gt;     26.9314034072114, 35.7340280683202, 48.6959000269393, 47.9857680040624, </span></span>
+<span><span class="co">#&gt;     12.8231204135374, 61.8127521499922, 25.6642305335212, 30.55689549224, </span></span>
+<span><span class="co">#&gt;     45.2977082399209, 33.9440874313907, 37.356799426101, 41.0734427984872, </span></span>
+<span><span class="co">#&gt;     28.0519572811036, 33.0063505054141, 14.7807474037832, 14.8921502444271, </span></span>
+<span><span class="co">#&gt;     27.4035310166955, 43.9295504036891, 23.8029269007291, 49.2568738067497, </span></span>
+<span><span class="co">#&gt;     26.4825135064143, 21.0192680790281, 25.2448021868377, 10.6644821899979, </span></span>
+<span><span class="co">#&gt;     28.6930884118424, 33.6580285058151, 11.2131036280483, 20.2780829016527, </span></span>
+<span><span class="co">#&gt;     51.1914561167549, 22.8590625900548, 26.9745728010644, 25.2470607051848, </span></span>
+<span><span class="co">#&gt;     47.1138561558454, 28.8841895401995, 53.9063828255912, 53.873971538338, </span></span>
+<span><span class="co">#&gt;     17.7920524135684, 60.8803801172144, 41.5737620274412, 39.6758428721581, </span></span>
+<span><span class="co">#&gt;     29.1580209123891, 59.3778605206927, 58.4022558119577, 28.127281602118, </span></span>
+<span><span class="co">#&gt;     44.9310597650591, 26.5083547063192, 50.866004945199, 36.988584331668, </span></span>
+<span><span class="co">#&gt;     49.7787237682689, 30.7917183805377, 45.4489327814163, 31.2163778845847, </span></span>
+<span><span class="co">#&gt;     21.2933189170037, 35.0923134405402, 31.128417288159, 43.9790722309465, </span></span>
+<span><span class="co">#&gt;     52.3741890381914, 42.2891259623232, 26.7308312406353, 18.3420106590497, </span></span>
+<span><span class="co">#&gt;     35.8908169582047, 33.3935111662944, 15.3452006944946), soil_water_m3_m3 = c(0.252820494168799, </span></span>
+<span><span class="co">#&gt;     0.388374688777748, 0.258401863450011, 0.334993575194986, </span></span>
+<span><span class="co">#&gt;     0.256758679825245, 0.286030330343001, 0.339266180711003, </span></span>
+<span><span class="co">#&gt;     0.302148871784531, 0.331204927389689, 0.228877670879551, </span></span>
+<span><span class="co">#&gt;     0.317539978416183, 0.297746768629592, 0.225533807784716, </span></span>
+<span><span class="co">#&gt;     0.271809029861841, 0.337728254869355, 0.265566926896129, </span></span>
+<span><span class="co">#&gt;     0.247889744596198, 0.231082014304358, 0.181161778986597, </span></span>
+<span><span class="co">#&gt;     0.237131757434141, 0.270512716670202, 0.292301354049356, </span></span>
+<span><span class="co">#&gt;     0.418720314004978, 0.352488316352426, 0.21606296504843, 0.219967975404441, </span></span>
+<span><span class="co">#&gt;     0.30248137635057, 0.350334443387582, 0.42, 0.270271461608635, </span></span>
+<span><span class="co">#&gt;     0.191552084076284, 0.281986698883526, 0.327178295913987, </span></span>
+<span><span class="co">#&gt;     0.318893781025114, 0.248180893324949, 0.196017161684324, </span></span>
+<span><span class="co">#&gt;     0.27170500485387, 0.293026698286032, 0.355917877722918, 0.195376783297687, </span></span>
+<span><span class="co">#&gt;     0.235410627999003, 0.177180076942341, 0.372864018212502, </span></span>
+<span><span class="co">#&gt;     0.260375061886859, 0.30206099436849, 0.228555425953326, 0.337675309397481, </span></span>
+<span><span class="co">#&gt;     0.29834360639826, 0.214080605563436, 0.325924388320216, 0.303260343031364, </span></span>
+<span><span class="co">#&gt;     0.296180978992577, 0.398115435171993, 0.351405355420311, </span></span>
+<span><span class="co">#&gt;     0.37064525759272, 0.251260216295263, 0.221427445243487, 0.238713675991046, </span></span>
+<span><span class="co">#&gt;     0.23070484026493, 0.255589029409441, 0.222792300393846, 0.230179337114267, </span></span>
+<span><span class="co">#&gt;     0.212974452898434, 0.298045920855053, 0.342779887042521, </span></span>
+<span><span class="co">#&gt;     0.340192649164866, 0.261304246844163, 0.301305531089098, </span></span>
+<span><span class="co">#&gt;     0.252206055948811, 0.326310100946306, 0.326602531402244, </span></span>
+<span><span class="co">#&gt;     0.304136664462143, 0.295127368941484, 0.195177812968969, </span></span>
+<span><span class="co">#&gt;     0.209933684081088, 0.190495146069666, 0.399926723197989, </span></span>
+<span><span class="co">#&gt;     0.312321843034379, 0.21183090234041, 0.215208150737889, 0.260504375609489, </span></span>
+<span><span class="co">#&gt;     0.298044980744579, 0.260182823680566, 0.162235682788533, </span></span>
+<span><span class="co">#&gt;     0.315430271778281, 0.220025575026965, 0.246452410194529, </span></span>
+<span><span class="co">#&gt;     0.32515539941341, 0.281539811677665, 0.203773679508633, 0.222647232219082, </span></span>
+<span><span class="co">#&gt;     0.258991744694604, 0.198741922813108, 0.280919099080406, </span></span>
+<span><span class="co">#&gt;     0.307163065896427, 0.256792772846091, 0.238492819157822, </span></span>
+<span><span class="co">#&gt;     0.251687338779275, 0.244690664914303, 0.12, 0.293453211199366, </span></span>
+<span><span class="co">#&gt;     0.322659957133302, 0.303440719588881, 0.211117867261545, </span></span>
+<span><span class="co">#&gt;     0.344791672167044, 0.264690063530477, 0.280254449018299, </span></span>
+<span><span class="co">#&gt;     0.311145191639098, 0.249560390412214, 0.355099137021588, </span></span>
+<span><span class="co">#&gt;     0.383012205140729, 0.28594228749899, 0.375613151132852, 0.262846080809368, </span></span>
+<span><span class="co">#&gt;     0.311561073898686, 0.32353032403403, 0.350401568671927, 0.321674870258541, </span></span>
+<span><span class="co">#&gt;     0.224473873863544, 0.326621528889448, 0.381815646892455, </span></span>
+<span><span class="co">#&gt;     0.246180420937155, 0.159189830256327, 0.252468494687659, </span></span>
+<span><span class="co">#&gt;     0.290034319122508, 0.210648342035993, 0.362539006616745, </span></span>
+<span><span class="co">#&gt;     0.218879846176275, 0.333477488622775, 0.232629424772668, </span></span>
+<span><span class="co">#&gt;     0.275276572282432, 0.310736892013643, 0.249731215693248, </span></span>
+<span><span class="co">#&gt;     0.274691979309984, 0.177602071102852, 0.231631063921703, </span></span>
+<span><span class="co">#&gt;     0.354190952759992, 0.234876559584069, 0.214737994980224, </span></span>
+<span><span class="co">#&gt;     0.276464896498823, 0.298936659906873, 0.262984176687591, </span></span>
+<span><span class="co">#&gt;     0.268255067790962, 0.300174182749203, 0.2620291681384, 0.325844558104329, </span></span>
+<span><span class="co">#&gt;     0.31244586771196, 0.213603270947857, 0.243396252740052, 0.297921856195995, </span></span>
+<span><span class="co">#&gt;     0.339635092325811, 0.23288567807819, 0.255152177086674, 0.181452402713997, </span></span>
+<span><span class="co">#&gt;     0.341304322354757, 0.234329678189356, 0.211102620947742, </span></span>
+<span><span class="co">#&gt;     0.218617014506943, 0.29118418114091, 0.262960584742511, 0.300597634200797, </span></span>
+<span><span class="co">#&gt;     0.256948010963579, 0.265331603171805, 0.357305841650221, </span></span>
+<span><span class="co">#&gt;     0.196011412634643, 0.288685594214073, 0.42, 0.265736013585964, </span></span>
+<span><span class="co">#&gt;     0.260757164085007, 0.221699256611432, 0.255413129758492, </span></span>
+<span><span class="co">#&gt;     0.276714942463969, 0.362383762904424, 0.209889722958243, </span></span>
+<span><span class="co">#&gt;     0.282620895319358, 0.181435714374373, 0.35409433806532, 0.185959672100002, </span></span>
+<span><span class="co">#&gt;     0.415523464616142, 0.288802511214025)), row.names = c(NA, </span></span>
+<span><span class="co">#&gt; 180L), class = "data.frame"), weights = NULL)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; tau: [1] 0.25</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -1064,7 +1368,319 @@ computationally costly.</p>
 <span><span class="co">#&gt; P_rate_kg_ha      0.02213      0.00616  0.03515</span></span>
 <span><span class="co">#&gt; soil_water_m3_m3  2.04236     -1.67079  3.80753</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Call: quantreg::rq(formula = x$formula, tau = tau, data = x$data)</span></span>
+<span><span class="co">#&gt; Call: (function (formula, tau = 0.5, data, subset, weights, na.action, </span></span>
+<span><span class="co">#&gt;     method = "br", model = TRUE, contrasts = NULL, ...) </span></span>
+<span><span class="co">#&gt; {</span></span>
+<span><span class="co">#&gt;     call &lt;- match.call()</span></span>
+<span><span class="co">#&gt;     mf &lt;- match.call(expand.dots = FALSE)</span></span>
+<span><span class="co">#&gt;     m &lt;- match(c("formula", "data", "subset", "weights", "na.action"), </span></span>
+<span><span class="co">#&gt;         names(mf), 0)</span></span>
+<span><span class="co">#&gt;     mf &lt;- mf[c(1, m)]</span></span>
+<span><span class="co">#&gt;     mf$drop.unused.levels &lt;- TRUE</span></span>
+<span><span class="co">#&gt;     mf[[1]] &lt;- as.name("model.frame")</span></span>
+<span><span class="co">#&gt;     mf &lt;- eval.parent(mf)</span></span>
+<span><span class="co">#&gt;     if (method == "model.frame") </span></span>
+<span><span class="co">#&gt;         return(mf)</span></span>
+<span><span class="co">#&gt;     mt &lt;- attr(mf, "terms")</span></span>
+<span><span class="co">#&gt;     weights &lt;- as.vector(model.weights(mf))</span></span>
+<span><span class="co">#&gt;     tau &lt;- sort(unique(tau))</span></span>
+<span><span class="co">#&gt;     eps &lt;- .Machine$double.eps^(2/3)</span></span>
+<span><span class="co">#&gt;     if (any(tau == 0)) </span></span>
+<span><span class="co">#&gt;         tau[tau == 0] &lt;- eps</span></span>
+<span><span class="co">#&gt;     if (any(tau == 1)) </span></span>
+<span><span class="co">#&gt;         tau[tau == 1] &lt;- 1 - eps</span></span>
+<span><span class="co">#&gt;     Y &lt;- model.response(mf)</span></span>
+<span><span class="co">#&gt;     if (method == "sfn") {</span></span>
+<span><span class="co">#&gt;         if (requireNamespace("MatrixModels", quietly = TRUE) &amp;&amp; </span></span>
+<span><span class="co">#&gt;             requireNamespace("Matrix", quietly = TRUE)) {</span></span>
+<span><span class="co">#&gt;             X &lt;- MatrixModels::model.Matrix(mt, data, sparse = TRUE)</span></span>
+<span><span class="co">#&gt;             vnames &lt;- dimnames(X)[[2]]</span></span>
+<span><span class="co">#&gt;             X &lt;- as(X, "matrix.csr")</span></span>
+<span><span class="co">#&gt;             mf$x &lt;- X</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;     }</span></span>
+<span><span class="co">#&gt;     else {</span></span>
+<span><span class="co">#&gt;         X &lt;- model.matrix(mt, mf, contrasts)</span></span>
+<span><span class="co">#&gt;         vnames &lt;- dimnames(X)[[2]]</span></span>
+<span><span class="co">#&gt;     }</span></span>
+<span><span class="co">#&gt;     Rho &lt;- function(u, tau) u * (tau - (u &lt; 0))</span></span>
+<span><span class="co">#&gt;     if (length(tau) &gt; 1) {</span></span>
+<span><span class="co">#&gt;         if (any(tau &lt; 0) || any(tau &gt; 1)) </span></span>
+<span><span class="co">#&gt;             stop("invalid tau:  taus should be &gt;= 0 and &lt;= 1")</span></span>
+<span><span class="co">#&gt;         coef &lt;- matrix(0, ncol(X), length(tau))</span></span>
+<span><span class="co">#&gt;         rho &lt;- rep(0, length(tau))</span></span>
+<span><span class="co">#&gt;         if (!(method %in% c("ppro", "qfnb", "pfnb"))) {</span></span>
+<span><span class="co">#&gt;             fitted &lt;- resid &lt;- matrix(0, nrow(X), length(tau))</span></span>
+<span><span class="co">#&gt;             for (i in 1:length(tau)) {</span></span>
+<span><span class="co">#&gt;                 z &lt;- {</span></span>
+<span><span class="co">#&gt;                   if (length(weights)) </span></span>
+<span><span class="co">#&gt;                     rq.wfit(X, Y, tau = tau[i], weights, method, </span></span>
+<span><span class="co">#&gt;                       ...)</span></span>
+<span><span class="co">#&gt;                   else rq.fit(X, Y, tau = tau[i], method, ...)</span></span>
+<span><span class="co">#&gt;                 }</span></span>
+<span><span class="co">#&gt;                 coef[, i] &lt;- z$coefficients</span></span>
+<span><span class="co">#&gt;                 resid[, i] &lt;- z$residuals</span></span>
+<span><span class="co">#&gt;                 rho[i] &lt;- sum(Rho(z$residuals, tau[i]))</span></span>
+<span><span class="co">#&gt;                 fitted[, i] &lt;- Y - z$residuals</span></span>
+<span><span class="co">#&gt;             }</span></span>
+<span><span class="co">#&gt;             taulabs &lt;- paste("tau=", format(round(tau, 3)))</span></span>
+<span><span class="co">#&gt;             dimnames(coef) &lt;- list(vnames, taulabs)</span></span>
+<span><span class="co">#&gt;             dimnames(resid)[[2]] &lt;- taulabs</span></span>
+<span><span class="co">#&gt;             fit &lt;- z</span></span>
+<span><span class="co">#&gt;             fit$coefficients &lt;- coef</span></span>
+<span><span class="co">#&gt;             fit$residuals &lt;- resid</span></span>
+<span><span class="co">#&gt;             fit$fitted.values &lt;- fitted</span></span>
+<span><span class="co">#&gt;             if (method == "lasso") </span></span>
+<span><span class="co">#&gt;                 class(fit) &lt;- c("lassorqs", "rqs")</span></span>
+<span><span class="co">#&gt;             else if (method == "scad") </span></span>
+<span><span class="co">#&gt;                 class(fit) &lt;- c("scadrqs", "rqs")</span></span>
+<span><span class="co">#&gt;             else class(fit) &lt;- "rqs"</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;         else if (method == "pfnb") {</span></span>
+<span><span class="co">#&gt;             fit &lt;- rq.fit.pfnb(X, Y, tau)</span></span>
+<span><span class="co">#&gt;             class(fit) = "rqs"</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;         else if (method == "qfnb") {</span></span>
+<span><span class="co">#&gt;             fit &lt;- rq.fit.qfnb(X, Y, tau)</span></span>
+<span><span class="co">#&gt;             class(fit) = ifelse(length(tau) == 1, "rq", "rqs")</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;         else if (method == "ppro") {</span></span>
+<span><span class="co">#&gt;             fit &lt;- rq.fit.ppro(X, Y, tau, ...)</span></span>
+<span><span class="co">#&gt;             class(fit) = ifelse(length(tau) == 1, "rq", "rqs")</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;     }</span></span>
+<span><span class="co">#&gt;     else {</span></span>
+<span><span class="co">#&gt;         process &lt;- (tau &lt; 0 || tau &gt; 1)</span></span>
+<span><span class="co">#&gt;         if (process &amp;&amp; method != "br") </span></span>
+<span><span class="co">#&gt;             stop("when tau not in [0,1] method br must be used")</span></span>
+<span><span class="co">#&gt;         fit &lt;- {</span></span>
+<span><span class="co">#&gt;             if (length(weights)) </span></span>
+<span><span class="co">#&gt;                 rq.wfit(X, Y, tau = tau, weights, method, ...)</span></span>
+<span><span class="co">#&gt;             else rq.fit(X, Y, tau = tau, method, ...)</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;         if (process) </span></span>
+<span><span class="co">#&gt;             rho &lt;- list(tau = fit$sol[1, ], rho = fit$sol[3, </span></span>
+<span><span class="co">#&gt;                 ])</span></span>
+<span><span class="co">#&gt;         else {</span></span>
+<span><span class="co">#&gt;             if (length(dim(fit$residuals))) </span></span>
+<span><span class="co">#&gt;                 dimnames(fit$residuals) &lt;- list(dimnames(X)[[1]], </span></span>
+<span><span class="co">#&gt;                   NULL)</span></span>
+<span><span class="co">#&gt;             rho &lt;- sum(Rho(fit$residuals, tau))</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;         if (method == "lasso") </span></span>
+<span><span class="co">#&gt;             class(fit) &lt;- c("lassorq", "rq")</span></span>
+<span><span class="co">#&gt;         else if (method == "scad") </span></span>
+<span><span class="co">#&gt;             class(fit) &lt;- c("scadrq", "rq")</span></span>
+<span><span class="co">#&gt;         else class(fit) &lt;- ifelse(process, "rq.process", "rq")</span></span>
+<span><span class="co">#&gt;     }</span></span>
+<span><span class="co">#&gt;     fit$na.action &lt;- attr(mf, "na.action")</span></span>
+<span><span class="co">#&gt;     fit$formula &lt;- formula</span></span>
+<span><span class="co">#&gt;     fit$terms &lt;- mt</span></span>
+<span><span class="co">#&gt;     fit$xlevels &lt;- .getXlevels(mt, mf)</span></span>
+<span><span class="co">#&gt;     fit$call &lt;- call</span></span>
+<span><span class="co">#&gt;     fit$tau &lt;- tau</span></span>
+<span><span class="co">#&gt;     fit$weights &lt;- weights</span></span>
+<span><span class="co">#&gt;     fit$residuals &lt;- drop(fit$residuals)</span></span>
+<span><span class="co">#&gt;     fit$rho &lt;- rho</span></span>
+<span><span class="co">#&gt;     fit$method &lt;- method</span></span>
+<span><span class="co">#&gt;     fit$fitted.values &lt;- drop(fit$fitted.values)</span></span>
+<span><span class="co">#&gt;     attr(fit, "na.message") &lt;- attr(m, "na.message")</span></span>
+<span><span class="co">#&gt;     if (model) </span></span>
+<span><span class="co">#&gt;         fit$model &lt;- mf</span></span>
+<span><span class="co">#&gt;     fit</span></span>
+<span><span class="co">#&gt; })(formula = grain_yield_t_ha ~ N_rate_kg_ha + P_rate_kg_ha + </span></span>
+<span><span class="co">#&gt;     soil_water_m3_m3, tau = c(0.25, 0.5, 0.75), data = structure(list(</span></span>
+<span><span class="co">#&gt;     grain_yield_t_ha = c(6.25442009870256, 8.40051491855052, </span></span>
+<span><span class="co">#&gt;     9.29734270021095, 8.02507199066693, 9.99551101978597, 7.11793001852315, </span></span>
+<span><span class="co">#&gt;     5.79599950588033, 7.81775746659683, 12.1610727199561, 10.6347199057988, </span></span>
+<span><span class="co">#&gt;     7.28644319383535, 10.9149653000934, 7.70086765293107, 9.96467330429293, </span></span>
+<span><span class="co">#&gt;     9.22559266646279, 8.5408609149841, 7.31272586404003, 5.90397816655356, </span></span>
+<span><span class="co">#&gt;     6.27720443003079, 8.11730057473569, 4.84393362344739, 6.37828986269841, </span></span>
+<span><span class="co">#&gt;     11.8346437488374, 6.76616365485437, 8.68784769219013, 8.36857792554897, </span></span>
+<span><span class="co">#&gt;     9.39301972365052, 8.13756362432957, 11.9516441279538, 8.37453464052593, </span></span>
+<span><span class="co">#&gt;     6.13383940339052, 9.49245489074479, 8.66287240174997, 10.1857621787813, </span></span>
+<span><span class="co">#&gt;     10.4059083454581, 11.3438085760028, 7.40800833622038, 8.70264246430992, </span></span>
+<span><span class="co">#&gt;     5.46110471210107, 6.62463971426503, 8.69182696211176, 8.40086287974349, </span></span>
+<span><span class="co">#&gt;     8.93159863127019, 10.8051258771639, 14.8676197891148, 10.5549245111373, </span></span>
+<span><span class="co">#&gt;     8.16602197547181, 9.19680941053578, 7.7499100075005, 8.04211469174668, </span></span>
+<span><span class="co">#&gt;     7.08999815417115, 11.6895978136698, 8.87124436895217, 12.0878503324899, </span></span>
+<span><span class="co">#&gt;     10.8932009774174, 8.74748278113906, 10.71869805928, 5.20633516584224, </span></span>
+<span><span class="co">#&gt;     10.5344183613136, 8.18411347002285, 7.0792673019449, 11.6197950434605, </span></span>
+<span><span class="co">#&gt;     8.67608018898004, 6.60986254642169, 5.69877822315649, 9.95558197265867, </span></span>
+<span><span class="co">#&gt;     7.90881232406229, 7.30847264295638, 5.83256699580661, 11.7733309418873, </span></span>
+<span><span class="co">#&gt;     10.4053830659741, 8.15539876250119, 9.22920295545097, 9.00973569539947, </span></span>
+<span><span class="co">#&gt;     7.93582073430819, 6.19086925873558, 7.30843801180187, 5.64656219978424, </span></span>
+<span><span class="co">#&gt;     6.2147217725292, 6.71514853286488, 7.35649324444707, 7.0990740095963, </span></span>
+<span><span class="co">#&gt;     6.67023366528305, 6.28454771423883, 6.76303658777741, 9.96141732919298, </span></span>
+<span><span class="co">#&gt;     9.25510840359053, 13.2941834924086, 4.67444612163592, 7.39041403021979, </span></span>
+<span><span class="co">#&gt;     7.5601714971673, 8.95793790823261, 6.355237530734, 9.90098640049902, </span></span>
+<span><span class="co">#&gt;     6.94842153245586, 9.81783069892384, 10.3742585937275, 7.55662410424879, </span></span>
+<span><span class="co">#&gt;     5.76364026848029, 7.79882179771533, 9.64041340258416, 9.92522049748667, </span></span>
+<span><span class="co">#&gt;     5.70479867006124, 7.07273108258649, 9.55623478143468, 6.70537781548259, </span></span>
+<span><span class="co">#&gt;     8.66898309082663, 5.53228592376299, 8.93154866911276, 9.29396787782804, </span></span>
+<span><span class="co">#&gt;     8.31551406554085, 4.63570783057719, 6.86088736233066, 8.09093973451716, </span></span>
+<span><span class="co">#&gt;     8.18101230997586, 6.63376388873063, 9.24939866076546, 6.26941277058168, </span></span>
+<span><span class="co">#&gt;     9.22551015641347, 6.53476538936341, 11.424838189113, 7.56833893491463, </span></span>
+<span><span class="co">#&gt;     6.22582826831675, 9.85661035789305, 7.05020625122196, 10.8522998442107, </span></span>
+<span><span class="co">#&gt;     10.5736046095131, 9.47431195944833, 11.3592759788725, 7.93836052489909, </span></span>
+<span><span class="co">#&gt;     8.90034473256181, 10.4345107331857, 10.3761889391234, 5.94679851966945, </span></span>
+<span><span class="co">#&gt;     9.03235113979068, 9.3354085169897, 9.00471453320868, 7.52546147854969, </span></span>
+<span><span class="co">#&gt;     6.6947224179894, 7.42725284352367, 6.59115606367171, 7.6922089096378, </span></span>
+<span><span class="co">#&gt;     8.51110749978105, 8.25158895411336, 6.47615741268922, 5.81007360410979, </span></span>
+<span><span class="co">#&gt;     8.10169055011313, 9.4109643097191, 6.68719971875422, 6.64943776369522, </span></span>
+<span><span class="co">#&gt;     4.88766052291911, 7.95474923672281, 10.5546033513644, 7.36497014492388, </span></span>
+<span><span class="co">#&gt;     13.712122114022, 5.62069113269699, 5.75654833337415, 8.62171729786789, </span></span>
+<span><span class="co">#&gt;     10.5343684755091, 9.90804719516745, 8.53237779699433, 9.32894284809549, </span></span>
+<span><span class="co">#&gt;     8.33421981802711, 10.2135362015925, 5.41813152147611, 6.26943340427323, </span></span>
+<span><span class="co">#&gt;     12.4318771801655, 7.99109005331963, 10.3794771243679, 6.43070149500069, </span></span>
+<span><span class="co">#&gt;     8.15453757378689, 8.91841800087397, 8.96322125825489, 7.18654671968997, </span></span>
+<span><span class="co">#&gt;     8.25717263184781, 8.17241077954539, 4.78018540583769, 7.70835441864295, </span></span>
+<span><span class="co">#&gt;     9.350005366477, 6.61023801736744), N_rate_kg_ha = c(118.918695829254, </span></span>
+<span><span class="co">#&gt;     102.344940293626, 104.598213617048, 112.442164015262, 90.145766417811, </span></span>
+<span><span class="co">#&gt;     51.922358829956, 39.4028069040286, 94.740261281924, 158.853574255558, </span></span>
+<span><span class="co">#&gt;     154.533603671293, 93.6541425395919, 110.465053017336, 88.7512737220767, </span></span>
+<span><span class="co">#&gt;     113.67288253333, 111.677383456132, 114.751454254063, 71.163400240253, </span></span>
+<span><span class="co">#&gt;     129.108828016708, 73.9764597643277, 63.4598090088736, 91.6588836145021, </span></span>
+<span><span class="co">#&gt;     83.1854503798653, 154.683787311854, 103.462716427157, 134.472599207097, </span></span>
+<span><span class="co">#&gt;     77.4015978859149, 90.709635072392, 72.2317479916375, 136.769656117996, </span></span>
+<span><span class="co">#&gt;     83.6634218098436, 63.7644657189175, 156.818331671958, 133.788700822612, </span></span>
+<span><span class="co">#&gt;     101.626152998974, 135.917421162172, 100.390419752189, 75.1541130224307, </span></span>
+<span><span class="co">#&gt;     116.520783808799, 88.4861346302161, 84.7875917074658, 115.66158515922, </span></span>
+<span><span class="co">#&gt;     102.509050279164, 90.6768310252048, 119.757170510594, 150.034312752629, </span></span>
+<span><span class="co">#&gt;     120.185402737704, 102.007341765513, 90.5495711842289, 64.3851322971689, </span></span>
+<span><span class="co">#&gt;     80.1303075460188, 74.7928221659019, 90.3532304634242, 90.584625154793, </span></span>
+<span><span class="co">#&gt;     129.591392228169, 148.334506503258, 102.052659365988, 143.146240900419, </span></span>
+<span><span class="co">#&gt;     71.8485126328377, 139.353116383786, 115.074118270669, 67.657058263604, </span></span>
+<span><span class="co">#&gt;     104.129302431585, 153.57248920453, 72.6893511964776, 24.9635934181148, </span></span>
+<span><span class="co">#&gt;     95.7857826817627, 71.4135790680475, 72.3195672479125, 85.2011097601293, </span></span>
+<span><span class="co">#&gt;     111.352902164813, 118.494438448291, 95.7076265137261, 151.999587154512, </span></span>
+<span><span class="co">#&gt;     76.4303418963652, 81.8496159365802, 120.904685493389, 108.597584031111, </span></span>
+<span><span class="co">#&gt;     97.9537151772676, 32.7928174227313, 66.7621047165007, 103.225777547958, </span></span>
+<span><span class="co">#&gt;     80.4789564761053, 96.620813654996, 75.4952986937183, 99.0831510967721, </span></span>
+<span><span class="co">#&gt;     71.7209178075017, 88.1376862426489, 161.463056729357, 90.1814698033733, </span></span>
+<span><span class="co">#&gt;     97.8362827228874, 106.73491808275, 83.1172120270414, 61.2670895278278, </span></span>
+<span><span class="co">#&gt;     97.323527095853, 78.3787220628433, 96.7380842944929, 98.004824772022, </span></span>
+<span><span class="co">#&gt;     76.7702067061275, 82.6356792185518, 108.641954352663, 95.7864616142558, </span></span>
+<span><span class="co">#&gt;     147.458007234616, 54.7864686540986, 57.5864477704245, 95.6631882073692, </span></span>
+<span><span class="co">#&gt;     115.206916864796, 103.278683062092, 97.4392454056965, 108.380150916883, </span></span>
+<span><span class="co">#&gt;     125.871961484306, 127.270711824915, 138.089017632301, 64.9367327400541, </span></span>
+<span><span class="co">#&gt;     105.778385083746, 70.158548319836, 116.751471784749, 158.66867228801, </span></span>
+<span><span class="co">#&gt;     82.318622685846, 83.2538776490317, 29.8914613048879, 78.1175079605584, </span></span>
+<span><span class="co">#&gt;     74.3188030502499, 37.1438314327974, 86.7566891689305, 109.488467906964, </span></span>
+<span><span class="co">#&gt;     140.018952569907, 126.588771815713, 85.2036229159383, 180, </span></span>
+<span><span class="co">#&gt;     131.212792617219, 104.293481812842, 113.478634401151, 106.811238379526, </span></span>
+<span><span class="co">#&gt;     122.420140606396, 136.952263217629, 96.5653139652585, 98.6253376039524, </span></span>
+<span><span class="co">#&gt;     82.6179241407657, 84.3274042176641, 80.927604726893, 86.4510311860271, </span></span>
+<span><span class="co">#&gt;     92.1566589442202, 113.976217761271, 126.427267824805, 142.877752562029, </span></span>
+<span><span class="co">#&gt;     103.264980094341, 131.292778780292, 126.565440106405, 65.6006419561701, </span></span>
+<span><span class="co">#&gt;     126.019608306084, 92.1920255475525, 135.145753972634, 106.827709485195, </span></span>
+<span><span class="co">#&gt;     95.1179130310291, 119.222798424067, 103.241562921986, 103.534070931051, </span></span>
+<span><span class="co">#&gt;     86.5121046294705, 97.6695772271748, 135.242835425054, 67.756698423618, </span></span>
+<span><span class="co">#&gt;     86.4954234421994, 115.279882410818, 87.3133693679354, 89.9404312191241, </span></span>
+<span><span class="co">#&gt;     156.171429766748, 92.869911043207, 110.439443389212, 122.407419903761, </span></span>
+<span><span class="co">#&gt;     71.6732280769397, 124.003936709667, 93.2918482248313, 92.0574980626799, </span></span>
+<span><span class="co">#&gt;     66.303830774787, 120.126791619837, 143.840274951554, 107.275742304319, </span></span>
+<span><span class="co">#&gt;     75.9298959272553, 87.3409187518382, 74.8223884946685), P_rate_kg_ha = c(31.0039155445995, </span></span>
+<span><span class="co">#&gt;     56.9538237682362, 35.8313284254903, 41.2025357673629, 44.4652517201006, </span></span>
+<span><span class="co">#&gt;     38.4136245241756, 43.5935269460236, 56.4251091630459, 56.5708665782602, </span></span>
+<span><span class="co">#&gt;     50.6513984427727, 24.0157927283231, 29.7404258687779, 40.0133543914351, </span></span>
+<span><span class="co">#&gt;     39.6519303809169, 25.6107128275302, 31.633454915951, 29.9805878831614, </span></span>
+<span><span class="co">#&gt;     42.6769304004931, 21.7839210867547, 32.5005883864083, 5, </span></span>
+<span><span class="co">#&gt;     21.0948963582691, 37.9048447873709, 22.3108482030961, 15.126697031899, </span></span>
+<span><span class="co">#&gt;     27.2842864721227, 22.6210045231568, 45.7506988304263, 34.6705629264227, </span></span>
+<span><span class="co">#&gt;     49.3182285471139, 47.9903539204117, 33.6982919332192, 68.4405663549601, </span></span>
+<span><span class="co">#&gt;     43.3816048228777, 40.630427239971, 53.3045429156449, 25.600540778698, </span></span>
+<span><span class="co">#&gt;     30.2612675366562, 11.4765974231116, 40.1076798191328, 8.57735004962794, </span></span>
+<span><span class="co">#&gt;     24.3987410645114, 46.8434348197009, 34.6659251887632, 30.2520357532253, </span></span>
+<span><span class="co">#&gt;     27.9335470732942, 20.265676792846, 21.1907327194004, 28.0468039255537, </span></span>
+<span><span class="co">#&gt;     28.8041928845711, 14.3645979760185, 15.8533085383699, 37.3886820766304, </span></span>
+<span><span class="co">#&gt;     44.4045336237159, 35.1632103724653, 42.8529092564723, 29.0677335962861, </span></span>
+<span><span class="co">#&gt;     40.4326992478009, 41.378488354746, 28.83410686545, 35.2473721478179, </span></span>
+<span><span class="co">#&gt;     41.6806741280981, 27.2317522224723, 32.2876491026149, 33.1037142578854, </span></span>
+<span><span class="co">#&gt;     50.420718245876, 26.6089663745257, 58.5555360006559, 37.6187106764528, </span></span>
+<span><span class="co">#&gt;     44.7412190503455, 65.2173717637663, 19.6781796445504, 29.03916807421, </span></span>
+<span><span class="co">#&gt;     30.4623924056589, 43.4859986908203, 32.997328035675, 37.122264484313, </span></span>
+<span><span class="co">#&gt;     15.9700593873146, 57.584710257999, 42.9750351771626, 30.2573469512615, </span></span>
+<span><span class="co">#&gt;     68.7790525828173, 37.8611723665809, 25.7717246409441, 55.4908252462675, </span></span>
+<span><span class="co">#&gt;     37.2121145841495, 41.452176938942, 27.254847456575, 40.4103507596442, </span></span>
+<span><span class="co">#&gt;     42.9217784267641, 26.8380530901483, 43.5485112059201, 33.900601994983, </span></span>
+<span><span class="co">#&gt;     46.0778461849966, 31.4511739071771, 45.0788431263241, 60.2487829228698, </span></span>
+<span><span class="co">#&gt;     49.0386326634039, 30.3279621685413, 29.398816610237, 35.1661096045788, </span></span>
+<span><span class="co">#&gt;     45.8638229005521, 38.7299609881436, 40.0807341581669, 47.3311046378041, </span></span>
+<span><span class="co">#&gt;     24.2213766098591, 42.3533739561109, 30.1261483957213, 30.9788257937406, </span></span>
+<span><span class="co">#&gt;     41.2621255973455, 40.9139351542316, 36.471711933786, 19.0388388910602, </span></span>
+<span><span class="co">#&gt;     35.8999634717867, 24.3859634367197, 43.3503086377339, 39.9511892399381, </span></span>
+<span><span class="co">#&gt;     26.9314034072114, 35.7340280683202, 48.6959000269393, 47.9857680040624, </span></span>
+<span><span class="co">#&gt;     12.8231204135374, 61.8127521499922, 25.6642305335212, 30.55689549224, </span></span>
+<span><span class="co">#&gt;     45.2977082399209, 33.9440874313907, 37.356799426101, 41.0734427984872, </span></span>
+<span><span class="co">#&gt;     28.0519572811036, 33.0063505054141, 14.7807474037832, 14.8921502444271, </span></span>
+<span><span class="co">#&gt;     27.4035310166955, 43.9295504036891, 23.8029269007291, 49.2568738067497, </span></span>
+<span><span class="co">#&gt;     26.4825135064143, 21.0192680790281, 25.2448021868377, 10.6644821899979, </span></span>
+<span><span class="co">#&gt;     28.6930884118424, 33.6580285058151, 11.2131036280483, 20.2780829016527, </span></span>
+<span><span class="co">#&gt;     51.1914561167549, 22.8590625900548, 26.9745728010644, 25.2470607051848, </span></span>
+<span><span class="co">#&gt;     47.1138561558454, 28.8841895401995, 53.9063828255912, 53.873971538338, </span></span>
+<span><span class="co">#&gt;     17.7920524135684, 60.8803801172144, 41.5737620274412, 39.6758428721581, </span></span>
+<span><span class="co">#&gt;     29.1580209123891, 59.3778605206927, 58.4022558119577, 28.127281602118, </span></span>
+<span><span class="co">#&gt;     44.9310597650591, 26.5083547063192, 50.866004945199, 36.988584331668, </span></span>
+<span><span class="co">#&gt;     49.7787237682689, 30.7917183805377, 45.4489327814163, 31.2163778845847, </span></span>
+<span><span class="co">#&gt;     21.2933189170037, 35.0923134405402, 31.128417288159, 43.9790722309465, </span></span>
+<span><span class="co">#&gt;     52.3741890381914, 42.2891259623232, 26.7308312406353, 18.3420106590497, </span></span>
+<span><span class="co">#&gt;     35.8908169582047, 33.3935111662944, 15.3452006944946), soil_water_m3_m3 = c(0.252820494168799, </span></span>
+<span><span class="co">#&gt;     0.388374688777748, 0.258401863450011, 0.334993575194986, </span></span>
+<span><span class="co">#&gt;     0.256758679825245, 0.286030330343001, 0.339266180711003, </span></span>
+<span><span class="co">#&gt;     0.302148871784531, 0.331204927389689, 0.228877670879551, </span></span>
+<span><span class="co">#&gt;     0.317539978416183, 0.297746768629592, 0.225533807784716, </span></span>
+<span><span class="co">#&gt;     0.271809029861841, 0.337728254869355, 0.265566926896129, </span></span>
+<span><span class="co">#&gt;     0.247889744596198, 0.231082014304358, 0.181161778986597, </span></span>
+<span><span class="co">#&gt;     0.237131757434141, 0.270512716670202, 0.292301354049356, </span></span>
+<span><span class="co">#&gt;     0.418720314004978, 0.352488316352426, 0.21606296504843, 0.219967975404441, </span></span>
+<span><span class="co">#&gt;     0.30248137635057, 0.350334443387582, 0.42, 0.270271461608635, </span></span>
+<span><span class="co">#&gt;     0.191552084076284, 0.281986698883526, 0.327178295913987, </span></span>
+<span><span class="co">#&gt;     0.318893781025114, 0.248180893324949, 0.196017161684324, </span></span>
+<span><span class="co">#&gt;     0.27170500485387, 0.293026698286032, 0.355917877722918, 0.195376783297687, </span></span>
+<span><span class="co">#&gt;     0.235410627999003, 0.177180076942341, 0.372864018212502, </span></span>
+<span><span class="co">#&gt;     0.260375061886859, 0.30206099436849, 0.228555425953326, 0.337675309397481, </span></span>
+<span><span class="co">#&gt;     0.29834360639826, 0.214080605563436, 0.325924388320216, 0.303260343031364, </span></span>
+<span><span class="co">#&gt;     0.296180978992577, 0.398115435171993, 0.351405355420311, </span></span>
+<span><span class="co">#&gt;     0.37064525759272, 0.251260216295263, 0.221427445243487, 0.238713675991046, </span></span>
+<span><span class="co">#&gt;     0.23070484026493, 0.255589029409441, 0.222792300393846, 0.230179337114267, </span></span>
+<span><span class="co">#&gt;     0.212974452898434, 0.298045920855053, 0.342779887042521, </span></span>
+<span><span class="co">#&gt;     0.340192649164866, 0.261304246844163, 0.301305531089098, </span></span>
+<span><span class="co">#&gt;     0.252206055948811, 0.326310100946306, 0.326602531402244, </span></span>
+<span><span class="co">#&gt;     0.304136664462143, 0.295127368941484, 0.195177812968969, </span></span>
+<span><span class="co">#&gt;     0.209933684081088, 0.190495146069666, 0.399926723197989, </span></span>
+<span><span class="co">#&gt;     0.312321843034379, 0.21183090234041, 0.215208150737889, 0.260504375609489, </span></span>
+<span><span class="co">#&gt;     0.298044980744579, 0.260182823680566, 0.162235682788533, </span></span>
+<span><span class="co">#&gt;     0.315430271778281, 0.220025575026965, 0.246452410194529, </span></span>
+<span><span class="co">#&gt;     0.32515539941341, 0.281539811677665, 0.203773679508633, 0.222647232219082, </span></span>
+<span><span class="co">#&gt;     0.258991744694604, 0.198741922813108, 0.280919099080406, </span></span>
+<span><span class="co">#&gt;     0.307163065896427, 0.256792772846091, 0.238492819157822, </span></span>
+<span><span class="co">#&gt;     0.251687338779275, 0.244690664914303, 0.12, 0.293453211199366, </span></span>
+<span><span class="co">#&gt;     0.322659957133302, 0.303440719588881, 0.211117867261545, </span></span>
+<span><span class="co">#&gt;     0.344791672167044, 0.264690063530477, 0.280254449018299, </span></span>
+<span><span class="co">#&gt;     0.311145191639098, 0.249560390412214, 0.355099137021588, </span></span>
+<span><span class="co">#&gt;     0.383012205140729, 0.28594228749899, 0.375613151132852, 0.262846080809368, </span></span>
+<span><span class="co">#&gt;     0.311561073898686, 0.32353032403403, 0.350401568671927, 0.321674870258541, </span></span>
+<span><span class="co">#&gt;     0.224473873863544, 0.326621528889448, 0.381815646892455, </span></span>
+<span><span class="co">#&gt;     0.246180420937155, 0.159189830256327, 0.252468494687659, </span></span>
+<span><span class="co">#&gt;     0.290034319122508, 0.210648342035993, 0.362539006616745, </span></span>
+<span><span class="co">#&gt;     0.218879846176275, 0.333477488622775, 0.232629424772668, </span></span>
+<span><span class="co">#&gt;     0.275276572282432, 0.310736892013643, 0.249731215693248, </span></span>
+<span><span class="co">#&gt;     0.274691979309984, 0.177602071102852, 0.231631063921703, </span></span>
+<span><span class="co">#&gt;     0.354190952759992, 0.234876559584069, 0.214737994980224, </span></span>
+<span><span class="co">#&gt;     0.276464896498823, 0.298936659906873, 0.262984176687591, </span></span>
+<span><span class="co">#&gt;     0.268255067790962, 0.300174182749203, 0.2620291681384, 0.325844558104329, </span></span>
+<span><span class="co">#&gt;     0.31244586771196, 0.213603270947857, 0.243396252740052, 0.297921856195995, </span></span>
+<span><span class="co">#&gt;     0.339635092325811, 0.23288567807819, 0.255152177086674, 0.181452402713997, </span></span>
+<span><span class="co">#&gt;     0.341304322354757, 0.234329678189356, 0.211102620947742, </span></span>
+<span><span class="co">#&gt;     0.218617014506943, 0.29118418114091, 0.262960584742511, 0.300597634200797, </span></span>
+<span><span class="co">#&gt;     0.256948010963579, 0.265331603171805, 0.357305841650221, </span></span>
+<span><span class="co">#&gt;     0.196011412634643, 0.288685594214073, 0.42, 0.265736013585964, </span></span>
+<span><span class="co">#&gt;     0.260757164085007, 0.221699256611432, 0.255413129758492, </span></span>
+<span><span class="co">#&gt;     0.276714942463969, 0.362383762904424, 0.209889722958243, </span></span>
+<span><span class="co">#&gt;     0.282620895319358, 0.181435714374373, 0.35409433806532, 0.185959672100002, </span></span>
+<span><span class="co">#&gt;     0.415523464616142, 0.288802511214025)), row.names = c(NA, </span></span>
+<span><span class="co">#&gt; 180L), class = "data.frame"), weights = NULL)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; tau: [1] 0.5</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -1075,7 +1691,319 @@ computationally costly.</p>
 <span><span class="co">#&gt; P_rate_kg_ha     0.02647      0.01541  0.04483 </span></span>
 <span><span class="co">#&gt; soil_water_m3_m3 6.34531      2.40092  8.01328 </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Call: quantreg::rq(formula = x$formula, tau = tau, data = x$data)</span></span>
+<span><span class="co">#&gt; Call: (function (formula, tau = 0.5, data, subset, weights, na.action, </span></span>
+<span><span class="co">#&gt;     method = "br", model = TRUE, contrasts = NULL, ...) </span></span>
+<span><span class="co">#&gt; {</span></span>
+<span><span class="co">#&gt;     call &lt;- match.call()</span></span>
+<span><span class="co">#&gt;     mf &lt;- match.call(expand.dots = FALSE)</span></span>
+<span><span class="co">#&gt;     m &lt;- match(c("formula", "data", "subset", "weights", "na.action"), </span></span>
+<span><span class="co">#&gt;         names(mf), 0)</span></span>
+<span><span class="co">#&gt;     mf &lt;- mf[c(1, m)]</span></span>
+<span><span class="co">#&gt;     mf$drop.unused.levels &lt;- TRUE</span></span>
+<span><span class="co">#&gt;     mf[[1]] &lt;- as.name("model.frame")</span></span>
+<span><span class="co">#&gt;     mf &lt;- eval.parent(mf)</span></span>
+<span><span class="co">#&gt;     if (method == "model.frame") </span></span>
+<span><span class="co">#&gt;         return(mf)</span></span>
+<span><span class="co">#&gt;     mt &lt;- attr(mf, "terms")</span></span>
+<span><span class="co">#&gt;     weights &lt;- as.vector(model.weights(mf))</span></span>
+<span><span class="co">#&gt;     tau &lt;- sort(unique(tau))</span></span>
+<span><span class="co">#&gt;     eps &lt;- .Machine$double.eps^(2/3)</span></span>
+<span><span class="co">#&gt;     if (any(tau == 0)) </span></span>
+<span><span class="co">#&gt;         tau[tau == 0] &lt;- eps</span></span>
+<span><span class="co">#&gt;     if (any(tau == 1)) </span></span>
+<span><span class="co">#&gt;         tau[tau == 1] &lt;- 1 - eps</span></span>
+<span><span class="co">#&gt;     Y &lt;- model.response(mf)</span></span>
+<span><span class="co">#&gt;     if (method == "sfn") {</span></span>
+<span><span class="co">#&gt;         if (requireNamespace("MatrixModels", quietly = TRUE) &amp;&amp; </span></span>
+<span><span class="co">#&gt;             requireNamespace("Matrix", quietly = TRUE)) {</span></span>
+<span><span class="co">#&gt;             X &lt;- MatrixModels::model.Matrix(mt, data, sparse = TRUE)</span></span>
+<span><span class="co">#&gt;             vnames &lt;- dimnames(X)[[2]]</span></span>
+<span><span class="co">#&gt;             X &lt;- as(X, "matrix.csr")</span></span>
+<span><span class="co">#&gt;             mf$x &lt;- X</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;     }</span></span>
+<span><span class="co">#&gt;     else {</span></span>
+<span><span class="co">#&gt;         X &lt;- model.matrix(mt, mf, contrasts)</span></span>
+<span><span class="co">#&gt;         vnames &lt;- dimnames(X)[[2]]</span></span>
+<span><span class="co">#&gt;     }</span></span>
+<span><span class="co">#&gt;     Rho &lt;- function(u, tau) u * (tau - (u &lt; 0))</span></span>
+<span><span class="co">#&gt;     if (length(tau) &gt; 1) {</span></span>
+<span><span class="co">#&gt;         if (any(tau &lt; 0) || any(tau &gt; 1)) </span></span>
+<span><span class="co">#&gt;             stop("invalid tau:  taus should be &gt;= 0 and &lt;= 1")</span></span>
+<span><span class="co">#&gt;         coef &lt;- matrix(0, ncol(X), length(tau))</span></span>
+<span><span class="co">#&gt;         rho &lt;- rep(0, length(tau))</span></span>
+<span><span class="co">#&gt;         if (!(method %in% c("ppro", "qfnb", "pfnb"))) {</span></span>
+<span><span class="co">#&gt;             fitted &lt;- resid &lt;- matrix(0, nrow(X), length(tau))</span></span>
+<span><span class="co">#&gt;             for (i in 1:length(tau)) {</span></span>
+<span><span class="co">#&gt;                 z &lt;- {</span></span>
+<span><span class="co">#&gt;                   if (length(weights)) </span></span>
+<span><span class="co">#&gt;                     rq.wfit(X, Y, tau = tau[i], weights, method, </span></span>
+<span><span class="co">#&gt;                       ...)</span></span>
+<span><span class="co">#&gt;                   else rq.fit(X, Y, tau = tau[i], method, ...)</span></span>
+<span><span class="co">#&gt;                 }</span></span>
+<span><span class="co">#&gt;                 coef[, i] &lt;- z$coefficients</span></span>
+<span><span class="co">#&gt;                 resid[, i] &lt;- z$residuals</span></span>
+<span><span class="co">#&gt;                 rho[i] &lt;- sum(Rho(z$residuals, tau[i]))</span></span>
+<span><span class="co">#&gt;                 fitted[, i] &lt;- Y - z$residuals</span></span>
+<span><span class="co">#&gt;             }</span></span>
+<span><span class="co">#&gt;             taulabs &lt;- paste("tau=", format(round(tau, 3)))</span></span>
+<span><span class="co">#&gt;             dimnames(coef) &lt;- list(vnames, taulabs)</span></span>
+<span><span class="co">#&gt;             dimnames(resid)[[2]] &lt;- taulabs</span></span>
+<span><span class="co">#&gt;             fit &lt;- z</span></span>
+<span><span class="co">#&gt;             fit$coefficients &lt;- coef</span></span>
+<span><span class="co">#&gt;             fit$residuals &lt;- resid</span></span>
+<span><span class="co">#&gt;             fit$fitted.values &lt;- fitted</span></span>
+<span><span class="co">#&gt;             if (method == "lasso") </span></span>
+<span><span class="co">#&gt;                 class(fit) &lt;- c("lassorqs", "rqs")</span></span>
+<span><span class="co">#&gt;             else if (method == "scad") </span></span>
+<span><span class="co">#&gt;                 class(fit) &lt;- c("scadrqs", "rqs")</span></span>
+<span><span class="co">#&gt;             else class(fit) &lt;- "rqs"</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;         else if (method == "pfnb") {</span></span>
+<span><span class="co">#&gt;             fit &lt;- rq.fit.pfnb(X, Y, tau)</span></span>
+<span><span class="co">#&gt;             class(fit) = "rqs"</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;         else if (method == "qfnb") {</span></span>
+<span><span class="co">#&gt;             fit &lt;- rq.fit.qfnb(X, Y, tau)</span></span>
+<span><span class="co">#&gt;             class(fit) = ifelse(length(tau) == 1, "rq", "rqs")</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;         else if (method == "ppro") {</span></span>
+<span><span class="co">#&gt;             fit &lt;- rq.fit.ppro(X, Y, tau, ...)</span></span>
+<span><span class="co">#&gt;             class(fit) = ifelse(length(tau) == 1, "rq", "rqs")</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;     }</span></span>
+<span><span class="co">#&gt;     else {</span></span>
+<span><span class="co">#&gt;         process &lt;- (tau &lt; 0 || tau &gt; 1)</span></span>
+<span><span class="co">#&gt;         if (process &amp;&amp; method != "br") </span></span>
+<span><span class="co">#&gt;             stop("when tau not in [0,1] method br must be used")</span></span>
+<span><span class="co">#&gt;         fit &lt;- {</span></span>
+<span><span class="co">#&gt;             if (length(weights)) </span></span>
+<span><span class="co">#&gt;                 rq.wfit(X, Y, tau = tau, weights, method, ...)</span></span>
+<span><span class="co">#&gt;             else rq.fit(X, Y, tau = tau, method, ...)</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;         if (process) </span></span>
+<span><span class="co">#&gt;             rho &lt;- list(tau = fit$sol[1, ], rho = fit$sol[3, </span></span>
+<span><span class="co">#&gt;                 ])</span></span>
+<span><span class="co">#&gt;         else {</span></span>
+<span><span class="co">#&gt;             if (length(dim(fit$residuals))) </span></span>
+<span><span class="co">#&gt;                 dimnames(fit$residuals) &lt;- list(dimnames(X)[[1]], </span></span>
+<span><span class="co">#&gt;                   NULL)</span></span>
+<span><span class="co">#&gt;             rho &lt;- sum(Rho(fit$residuals, tau))</span></span>
+<span><span class="co">#&gt;         }</span></span>
+<span><span class="co">#&gt;         if (method == "lasso") </span></span>
+<span><span class="co">#&gt;             class(fit) &lt;- c("lassorq", "rq")</span></span>
+<span><span class="co">#&gt;         else if (method == "scad") </span></span>
+<span><span class="co">#&gt;             class(fit) &lt;- c("scadrq", "rq")</span></span>
+<span><span class="co">#&gt;         else class(fit) &lt;- ifelse(process, "rq.process", "rq")</span></span>
+<span><span class="co">#&gt;     }</span></span>
+<span><span class="co">#&gt;     fit$na.action &lt;- attr(mf, "na.action")</span></span>
+<span><span class="co">#&gt;     fit$formula &lt;- formula</span></span>
+<span><span class="co">#&gt;     fit$terms &lt;- mt</span></span>
+<span><span class="co">#&gt;     fit$xlevels &lt;- .getXlevels(mt, mf)</span></span>
+<span><span class="co">#&gt;     fit$call &lt;- call</span></span>
+<span><span class="co">#&gt;     fit$tau &lt;- tau</span></span>
+<span><span class="co">#&gt;     fit$weights &lt;- weights</span></span>
+<span><span class="co">#&gt;     fit$residuals &lt;- drop(fit$residuals)</span></span>
+<span><span class="co">#&gt;     fit$rho &lt;- rho</span></span>
+<span><span class="co">#&gt;     fit$method &lt;- method</span></span>
+<span><span class="co">#&gt;     fit$fitted.values &lt;- drop(fit$fitted.values)</span></span>
+<span><span class="co">#&gt;     attr(fit, "na.message") &lt;- attr(m, "na.message")</span></span>
+<span><span class="co">#&gt;     if (model) </span></span>
+<span><span class="co">#&gt;         fit$model &lt;- mf</span></span>
+<span><span class="co">#&gt;     fit</span></span>
+<span><span class="co">#&gt; })(formula = grain_yield_t_ha ~ N_rate_kg_ha + P_rate_kg_ha + </span></span>
+<span><span class="co">#&gt;     soil_water_m3_m3, tau = c(0.25, 0.5, 0.75), data = structure(list(</span></span>
+<span><span class="co">#&gt;     grain_yield_t_ha = c(6.25442009870256, 8.40051491855052, </span></span>
+<span><span class="co">#&gt;     9.29734270021095, 8.02507199066693, 9.99551101978597, 7.11793001852315, </span></span>
+<span><span class="co">#&gt;     5.79599950588033, 7.81775746659683, 12.1610727199561, 10.6347199057988, </span></span>
+<span><span class="co">#&gt;     7.28644319383535, 10.9149653000934, 7.70086765293107, 9.96467330429293, </span></span>
+<span><span class="co">#&gt;     9.22559266646279, 8.5408609149841, 7.31272586404003, 5.90397816655356, </span></span>
+<span><span class="co">#&gt;     6.27720443003079, 8.11730057473569, 4.84393362344739, 6.37828986269841, </span></span>
+<span><span class="co">#&gt;     11.8346437488374, 6.76616365485437, 8.68784769219013, 8.36857792554897, </span></span>
+<span><span class="co">#&gt;     9.39301972365052, 8.13756362432957, 11.9516441279538, 8.37453464052593, </span></span>
+<span><span class="co">#&gt;     6.13383940339052, 9.49245489074479, 8.66287240174997, 10.1857621787813, </span></span>
+<span><span class="co">#&gt;     10.4059083454581, 11.3438085760028, 7.40800833622038, 8.70264246430992, </span></span>
+<span><span class="co">#&gt;     5.46110471210107, 6.62463971426503, 8.69182696211176, 8.40086287974349, </span></span>
+<span><span class="co">#&gt;     8.93159863127019, 10.8051258771639, 14.8676197891148, 10.5549245111373, </span></span>
+<span><span class="co">#&gt;     8.16602197547181, 9.19680941053578, 7.7499100075005, 8.04211469174668, </span></span>
+<span><span class="co">#&gt;     7.08999815417115, 11.6895978136698, 8.87124436895217, 12.0878503324899, </span></span>
+<span><span class="co">#&gt;     10.8932009774174, 8.74748278113906, 10.71869805928, 5.20633516584224, </span></span>
+<span><span class="co">#&gt;     10.5344183613136, 8.18411347002285, 7.0792673019449, 11.6197950434605, </span></span>
+<span><span class="co">#&gt;     8.67608018898004, 6.60986254642169, 5.69877822315649, 9.95558197265867, </span></span>
+<span><span class="co">#&gt;     7.90881232406229, 7.30847264295638, 5.83256699580661, 11.7733309418873, </span></span>
+<span><span class="co">#&gt;     10.4053830659741, 8.15539876250119, 9.22920295545097, 9.00973569539947, </span></span>
+<span><span class="co">#&gt;     7.93582073430819, 6.19086925873558, 7.30843801180187, 5.64656219978424, </span></span>
+<span><span class="co">#&gt;     6.2147217725292, 6.71514853286488, 7.35649324444707, 7.0990740095963, </span></span>
+<span><span class="co">#&gt;     6.67023366528305, 6.28454771423883, 6.76303658777741, 9.96141732919298, </span></span>
+<span><span class="co">#&gt;     9.25510840359053, 13.2941834924086, 4.67444612163592, 7.39041403021979, </span></span>
+<span><span class="co">#&gt;     7.5601714971673, 8.95793790823261, 6.355237530734, 9.90098640049902, </span></span>
+<span><span class="co">#&gt;     6.94842153245586, 9.81783069892384, 10.3742585937275, 7.55662410424879, </span></span>
+<span><span class="co">#&gt;     5.76364026848029, 7.79882179771533, 9.64041340258416, 9.92522049748667, </span></span>
+<span><span class="co">#&gt;     5.70479867006124, 7.07273108258649, 9.55623478143468, 6.70537781548259, </span></span>
+<span><span class="co">#&gt;     8.66898309082663, 5.53228592376299, 8.93154866911276, 9.29396787782804, </span></span>
+<span><span class="co">#&gt;     8.31551406554085, 4.63570783057719, 6.86088736233066, 8.09093973451716, </span></span>
+<span><span class="co">#&gt;     8.18101230997586, 6.63376388873063, 9.24939866076546, 6.26941277058168, </span></span>
+<span><span class="co">#&gt;     9.22551015641347, 6.53476538936341, 11.424838189113, 7.56833893491463, </span></span>
+<span><span class="co">#&gt;     6.22582826831675, 9.85661035789305, 7.05020625122196, 10.8522998442107, </span></span>
+<span><span class="co">#&gt;     10.5736046095131, 9.47431195944833, 11.3592759788725, 7.93836052489909, </span></span>
+<span><span class="co">#&gt;     8.90034473256181, 10.4345107331857, 10.3761889391234, 5.94679851966945, </span></span>
+<span><span class="co">#&gt;     9.03235113979068, 9.3354085169897, 9.00471453320868, 7.52546147854969, </span></span>
+<span><span class="co">#&gt;     6.6947224179894, 7.42725284352367, 6.59115606367171, 7.6922089096378, </span></span>
+<span><span class="co">#&gt;     8.51110749978105, 8.25158895411336, 6.47615741268922, 5.81007360410979, </span></span>
+<span><span class="co">#&gt;     8.10169055011313, 9.4109643097191, 6.68719971875422, 6.64943776369522, </span></span>
+<span><span class="co">#&gt;     4.88766052291911, 7.95474923672281, 10.5546033513644, 7.36497014492388, </span></span>
+<span><span class="co">#&gt;     13.712122114022, 5.62069113269699, 5.75654833337415, 8.62171729786789, </span></span>
+<span><span class="co">#&gt;     10.5343684755091, 9.90804719516745, 8.53237779699433, 9.32894284809549, </span></span>
+<span><span class="co">#&gt;     8.33421981802711, 10.2135362015925, 5.41813152147611, 6.26943340427323, </span></span>
+<span><span class="co">#&gt;     12.4318771801655, 7.99109005331963, 10.3794771243679, 6.43070149500069, </span></span>
+<span><span class="co">#&gt;     8.15453757378689, 8.91841800087397, 8.96322125825489, 7.18654671968997, </span></span>
+<span><span class="co">#&gt;     8.25717263184781, 8.17241077954539, 4.78018540583769, 7.70835441864295, </span></span>
+<span><span class="co">#&gt;     9.350005366477, 6.61023801736744), N_rate_kg_ha = c(118.918695829254, </span></span>
+<span><span class="co">#&gt;     102.344940293626, 104.598213617048, 112.442164015262, 90.145766417811, </span></span>
+<span><span class="co">#&gt;     51.922358829956, 39.4028069040286, 94.740261281924, 158.853574255558, </span></span>
+<span><span class="co">#&gt;     154.533603671293, 93.6541425395919, 110.465053017336, 88.7512737220767, </span></span>
+<span><span class="co">#&gt;     113.67288253333, 111.677383456132, 114.751454254063, 71.163400240253, </span></span>
+<span><span class="co">#&gt;     129.108828016708, 73.9764597643277, 63.4598090088736, 91.6588836145021, </span></span>
+<span><span class="co">#&gt;     83.1854503798653, 154.683787311854, 103.462716427157, 134.472599207097, </span></span>
+<span><span class="co">#&gt;     77.4015978859149, 90.709635072392, 72.2317479916375, 136.769656117996, </span></span>
+<span><span class="co">#&gt;     83.6634218098436, 63.7644657189175, 156.818331671958, 133.788700822612, </span></span>
+<span><span class="co">#&gt;     101.626152998974, 135.917421162172, 100.390419752189, 75.1541130224307, </span></span>
+<span><span class="co">#&gt;     116.520783808799, 88.4861346302161, 84.7875917074658, 115.66158515922, </span></span>
+<span><span class="co">#&gt;     102.509050279164, 90.6768310252048, 119.757170510594, 150.034312752629, </span></span>
+<span><span class="co">#&gt;     120.185402737704, 102.007341765513, 90.5495711842289, 64.3851322971689, </span></span>
+<span><span class="co">#&gt;     80.1303075460188, 74.7928221659019, 90.3532304634242, 90.584625154793, </span></span>
+<span><span class="co">#&gt;     129.591392228169, 148.334506503258, 102.052659365988, 143.146240900419, </span></span>
+<span><span class="co">#&gt;     71.8485126328377, 139.353116383786, 115.074118270669, 67.657058263604, </span></span>
+<span><span class="co">#&gt;     104.129302431585, 153.57248920453, 72.6893511964776, 24.9635934181148, </span></span>
+<span><span class="co">#&gt;     95.7857826817627, 71.4135790680475, 72.3195672479125, 85.2011097601293, </span></span>
+<span><span class="co">#&gt;     111.352902164813, 118.494438448291, 95.7076265137261, 151.999587154512, </span></span>
+<span><span class="co">#&gt;     76.4303418963652, 81.8496159365802, 120.904685493389, 108.597584031111, </span></span>
+<span><span class="co">#&gt;     97.9537151772676, 32.7928174227313, 66.7621047165007, 103.225777547958, </span></span>
+<span><span class="co">#&gt;     80.4789564761053, 96.620813654996, 75.4952986937183, 99.0831510967721, </span></span>
+<span><span class="co">#&gt;     71.7209178075017, 88.1376862426489, 161.463056729357, 90.1814698033733, </span></span>
+<span><span class="co">#&gt;     97.8362827228874, 106.73491808275, 83.1172120270414, 61.2670895278278, </span></span>
+<span><span class="co">#&gt;     97.323527095853, 78.3787220628433, 96.7380842944929, 98.004824772022, </span></span>
+<span><span class="co">#&gt;     76.7702067061275, 82.6356792185518, 108.641954352663, 95.7864616142558, </span></span>
+<span><span class="co">#&gt;     147.458007234616, 54.7864686540986, 57.5864477704245, 95.6631882073692, </span></span>
+<span><span class="co">#&gt;     115.206916864796, 103.278683062092, 97.4392454056965, 108.380150916883, </span></span>
+<span><span class="co">#&gt;     125.871961484306, 127.270711824915, 138.089017632301, 64.9367327400541, </span></span>
+<span><span class="co">#&gt;     105.778385083746, 70.158548319836, 116.751471784749, 158.66867228801, </span></span>
+<span><span class="co">#&gt;     82.318622685846, 83.2538776490317, 29.8914613048879, 78.1175079605584, </span></span>
+<span><span class="co">#&gt;     74.3188030502499, 37.1438314327974, 86.7566891689305, 109.488467906964, </span></span>
+<span><span class="co">#&gt;     140.018952569907, 126.588771815713, 85.2036229159383, 180, </span></span>
+<span><span class="co">#&gt;     131.212792617219, 104.293481812842, 113.478634401151, 106.811238379526, </span></span>
+<span><span class="co">#&gt;     122.420140606396, 136.952263217629, 96.5653139652585, 98.6253376039524, </span></span>
+<span><span class="co">#&gt;     82.6179241407657, 84.3274042176641, 80.927604726893, 86.4510311860271, </span></span>
+<span><span class="co">#&gt;     92.1566589442202, 113.976217761271, 126.427267824805, 142.877752562029, </span></span>
+<span><span class="co">#&gt;     103.264980094341, 131.292778780292, 126.565440106405, 65.6006419561701, </span></span>
+<span><span class="co">#&gt;     126.019608306084, 92.1920255475525, 135.145753972634, 106.827709485195, </span></span>
+<span><span class="co">#&gt;     95.1179130310291, 119.222798424067, 103.241562921986, 103.534070931051, </span></span>
+<span><span class="co">#&gt;     86.5121046294705, 97.6695772271748, 135.242835425054, 67.756698423618, </span></span>
+<span><span class="co">#&gt;     86.4954234421994, 115.279882410818, 87.3133693679354, 89.9404312191241, </span></span>
+<span><span class="co">#&gt;     156.171429766748, 92.869911043207, 110.439443389212, 122.407419903761, </span></span>
+<span><span class="co">#&gt;     71.6732280769397, 124.003936709667, 93.2918482248313, 92.0574980626799, </span></span>
+<span><span class="co">#&gt;     66.303830774787, 120.126791619837, 143.840274951554, 107.275742304319, </span></span>
+<span><span class="co">#&gt;     75.9298959272553, 87.3409187518382, 74.8223884946685), P_rate_kg_ha = c(31.0039155445995, </span></span>
+<span><span class="co">#&gt;     56.9538237682362, 35.8313284254903, 41.2025357673629, 44.4652517201006, </span></span>
+<span><span class="co">#&gt;     38.4136245241756, 43.5935269460236, 56.4251091630459, 56.5708665782602, </span></span>
+<span><span class="co">#&gt;     50.6513984427727, 24.0157927283231, 29.7404258687779, 40.0133543914351, </span></span>
+<span><span class="co">#&gt;     39.6519303809169, 25.6107128275302, 31.633454915951, 29.9805878831614, </span></span>
+<span><span class="co">#&gt;     42.6769304004931, 21.7839210867547, 32.5005883864083, 5, </span></span>
+<span><span class="co">#&gt;     21.0948963582691, 37.9048447873709, 22.3108482030961, 15.126697031899, </span></span>
+<span><span class="co">#&gt;     27.2842864721227, 22.6210045231568, 45.7506988304263, 34.6705629264227, </span></span>
+<span><span class="co">#&gt;     49.3182285471139, 47.9903539204117, 33.6982919332192, 68.4405663549601, </span></span>
+<span><span class="co">#&gt;     43.3816048228777, 40.630427239971, 53.3045429156449, 25.600540778698, </span></span>
+<span><span class="co">#&gt;     30.2612675366562, 11.4765974231116, 40.1076798191328, 8.57735004962794, </span></span>
+<span><span class="co">#&gt;     24.3987410645114, 46.8434348197009, 34.6659251887632, 30.2520357532253, </span></span>
+<span><span class="co">#&gt;     27.9335470732942, 20.265676792846, 21.1907327194004, 28.0468039255537, </span></span>
+<span><span class="co">#&gt;     28.8041928845711, 14.3645979760185, 15.8533085383699, 37.3886820766304, </span></span>
+<span><span class="co">#&gt;     44.4045336237159, 35.1632103724653, 42.8529092564723, 29.0677335962861, </span></span>
+<span><span class="co">#&gt;     40.4326992478009, 41.378488354746, 28.83410686545, 35.2473721478179, </span></span>
+<span><span class="co">#&gt;     41.6806741280981, 27.2317522224723, 32.2876491026149, 33.1037142578854, </span></span>
+<span><span class="co">#&gt;     50.420718245876, 26.6089663745257, 58.5555360006559, 37.6187106764528, </span></span>
+<span><span class="co">#&gt;     44.7412190503455, 65.2173717637663, 19.6781796445504, 29.03916807421, </span></span>
+<span><span class="co">#&gt;     30.4623924056589, 43.4859986908203, 32.997328035675, 37.122264484313, </span></span>
+<span><span class="co">#&gt;     15.9700593873146, 57.584710257999, 42.9750351771626, 30.2573469512615, </span></span>
+<span><span class="co">#&gt;     68.7790525828173, 37.8611723665809, 25.7717246409441, 55.4908252462675, </span></span>
+<span><span class="co">#&gt;     37.2121145841495, 41.452176938942, 27.254847456575, 40.4103507596442, </span></span>
+<span><span class="co">#&gt;     42.9217784267641, 26.8380530901483, 43.5485112059201, 33.900601994983, </span></span>
+<span><span class="co">#&gt;     46.0778461849966, 31.4511739071771, 45.0788431263241, 60.2487829228698, </span></span>
+<span><span class="co">#&gt;     49.0386326634039, 30.3279621685413, 29.398816610237, 35.1661096045788, </span></span>
+<span><span class="co">#&gt;     45.8638229005521, 38.7299609881436, 40.0807341581669, 47.3311046378041, </span></span>
+<span><span class="co">#&gt;     24.2213766098591, 42.3533739561109, 30.1261483957213, 30.9788257937406, </span></span>
+<span><span class="co">#&gt;     41.2621255973455, 40.9139351542316, 36.471711933786, 19.0388388910602, </span></span>
+<span><span class="co">#&gt;     35.8999634717867, 24.3859634367197, 43.3503086377339, 39.9511892399381, </span></span>
+<span><span class="co">#&gt;     26.9314034072114, 35.7340280683202, 48.6959000269393, 47.9857680040624, </span></span>
+<span><span class="co">#&gt;     12.8231204135374, 61.8127521499922, 25.6642305335212, 30.55689549224, </span></span>
+<span><span class="co">#&gt;     45.2977082399209, 33.9440874313907, 37.356799426101, 41.0734427984872, </span></span>
+<span><span class="co">#&gt;     28.0519572811036, 33.0063505054141, 14.7807474037832, 14.8921502444271, </span></span>
+<span><span class="co">#&gt;     27.4035310166955, 43.9295504036891, 23.8029269007291, 49.2568738067497, </span></span>
+<span><span class="co">#&gt;     26.4825135064143, 21.0192680790281, 25.2448021868377, 10.6644821899979, </span></span>
+<span><span class="co">#&gt;     28.6930884118424, 33.6580285058151, 11.2131036280483, 20.2780829016527, </span></span>
+<span><span class="co">#&gt;     51.1914561167549, 22.8590625900548, 26.9745728010644, 25.2470607051848, </span></span>
+<span><span class="co">#&gt;     47.1138561558454, 28.8841895401995, 53.9063828255912, 53.873971538338, </span></span>
+<span><span class="co">#&gt;     17.7920524135684, 60.8803801172144, 41.5737620274412, 39.6758428721581, </span></span>
+<span><span class="co">#&gt;     29.1580209123891, 59.3778605206927, 58.4022558119577, 28.127281602118, </span></span>
+<span><span class="co">#&gt;     44.9310597650591, 26.5083547063192, 50.866004945199, 36.988584331668, </span></span>
+<span><span class="co">#&gt;     49.7787237682689, 30.7917183805377, 45.4489327814163, 31.2163778845847, </span></span>
+<span><span class="co">#&gt;     21.2933189170037, 35.0923134405402, 31.128417288159, 43.9790722309465, </span></span>
+<span><span class="co">#&gt;     52.3741890381914, 42.2891259623232, 26.7308312406353, 18.3420106590497, </span></span>
+<span><span class="co">#&gt;     35.8908169582047, 33.3935111662944, 15.3452006944946), soil_water_m3_m3 = c(0.252820494168799, </span></span>
+<span><span class="co">#&gt;     0.388374688777748, 0.258401863450011, 0.334993575194986, </span></span>
+<span><span class="co">#&gt;     0.256758679825245, 0.286030330343001, 0.339266180711003, </span></span>
+<span><span class="co">#&gt;     0.302148871784531, 0.331204927389689, 0.228877670879551, </span></span>
+<span><span class="co">#&gt;     0.317539978416183, 0.297746768629592, 0.225533807784716, </span></span>
+<span><span class="co">#&gt;     0.271809029861841, 0.337728254869355, 0.265566926896129, </span></span>
+<span><span class="co">#&gt;     0.247889744596198, 0.231082014304358, 0.181161778986597, </span></span>
+<span><span class="co">#&gt;     0.237131757434141, 0.270512716670202, 0.292301354049356, </span></span>
+<span><span class="co">#&gt;     0.418720314004978, 0.352488316352426, 0.21606296504843, 0.219967975404441, </span></span>
+<span><span class="co">#&gt;     0.30248137635057, 0.350334443387582, 0.42, 0.270271461608635, </span></span>
+<span><span class="co">#&gt;     0.191552084076284, 0.281986698883526, 0.327178295913987, </span></span>
+<span><span class="co">#&gt;     0.318893781025114, 0.248180893324949, 0.196017161684324, </span></span>
+<span><span class="co">#&gt;     0.27170500485387, 0.293026698286032, 0.355917877722918, 0.195376783297687, </span></span>
+<span><span class="co">#&gt;     0.235410627999003, 0.177180076942341, 0.372864018212502, </span></span>
+<span><span class="co">#&gt;     0.260375061886859, 0.30206099436849, 0.228555425953326, 0.337675309397481, </span></span>
+<span><span class="co">#&gt;     0.29834360639826, 0.214080605563436, 0.325924388320216, 0.303260343031364, </span></span>
+<span><span class="co">#&gt;     0.296180978992577, 0.398115435171993, 0.351405355420311, </span></span>
+<span><span class="co">#&gt;     0.37064525759272, 0.251260216295263, 0.221427445243487, 0.238713675991046, </span></span>
+<span><span class="co">#&gt;     0.23070484026493, 0.255589029409441, 0.222792300393846, 0.230179337114267, </span></span>
+<span><span class="co">#&gt;     0.212974452898434, 0.298045920855053, 0.342779887042521, </span></span>
+<span><span class="co">#&gt;     0.340192649164866, 0.261304246844163, 0.301305531089098, </span></span>
+<span><span class="co">#&gt;     0.252206055948811, 0.326310100946306, 0.326602531402244, </span></span>
+<span><span class="co">#&gt;     0.304136664462143, 0.295127368941484, 0.195177812968969, </span></span>
+<span><span class="co">#&gt;     0.209933684081088, 0.190495146069666, 0.399926723197989, </span></span>
+<span><span class="co">#&gt;     0.312321843034379, 0.21183090234041, 0.215208150737889, 0.260504375609489, </span></span>
+<span><span class="co">#&gt;     0.298044980744579, 0.260182823680566, 0.162235682788533, </span></span>
+<span><span class="co">#&gt;     0.315430271778281, 0.220025575026965, 0.246452410194529, </span></span>
+<span><span class="co">#&gt;     0.32515539941341, 0.281539811677665, 0.203773679508633, 0.222647232219082, </span></span>
+<span><span class="co">#&gt;     0.258991744694604, 0.198741922813108, 0.280919099080406, </span></span>
+<span><span class="co">#&gt;     0.307163065896427, 0.256792772846091, 0.238492819157822, </span></span>
+<span><span class="co">#&gt;     0.251687338779275, 0.244690664914303, 0.12, 0.293453211199366, </span></span>
+<span><span class="co">#&gt;     0.322659957133302, 0.303440719588881, 0.211117867261545, </span></span>
+<span><span class="co">#&gt;     0.344791672167044, 0.264690063530477, 0.280254449018299, </span></span>
+<span><span class="co">#&gt;     0.311145191639098, 0.249560390412214, 0.355099137021588, </span></span>
+<span><span class="co">#&gt;     0.383012205140729, 0.28594228749899, 0.375613151132852, 0.262846080809368, </span></span>
+<span><span class="co">#&gt;     0.311561073898686, 0.32353032403403, 0.350401568671927, 0.321674870258541, </span></span>
+<span><span class="co">#&gt;     0.224473873863544, 0.326621528889448, 0.381815646892455, </span></span>
+<span><span class="co">#&gt;     0.246180420937155, 0.159189830256327, 0.252468494687659, </span></span>
+<span><span class="co">#&gt;     0.290034319122508, 0.210648342035993, 0.362539006616745, </span></span>
+<span><span class="co">#&gt;     0.218879846176275, 0.333477488622775, 0.232629424772668, </span></span>
+<span><span class="co">#&gt;     0.275276572282432, 0.310736892013643, 0.249731215693248, </span></span>
+<span><span class="co">#&gt;     0.274691979309984, 0.177602071102852, 0.231631063921703, </span></span>
+<span><span class="co">#&gt;     0.354190952759992, 0.234876559584069, 0.214737994980224, </span></span>
+<span><span class="co">#&gt;     0.276464896498823, 0.298936659906873, 0.262984176687591, </span></span>
+<span><span class="co">#&gt;     0.268255067790962, 0.300174182749203, 0.2620291681384, 0.325844558104329, </span></span>
+<span><span class="co">#&gt;     0.31244586771196, 0.213603270947857, 0.243396252740052, 0.297921856195995, </span></span>
+<span><span class="co">#&gt;     0.339635092325811, 0.23288567807819, 0.255152177086674, 0.181452402713997, </span></span>
+<span><span class="co">#&gt;     0.341304322354757, 0.234329678189356, 0.211102620947742, </span></span>
+<span><span class="co">#&gt;     0.218617014506943, 0.29118418114091, 0.262960584742511, 0.300597634200797, </span></span>
+<span><span class="co">#&gt;     0.256948010963579, 0.265331603171805, 0.357305841650221, </span></span>
+<span><span class="co">#&gt;     0.196011412634643, 0.288685594214073, 0.42, 0.265736013585964, </span></span>
+<span><span class="co">#&gt;     0.260757164085007, 0.221699256611432, 0.255413129758492, </span></span>
+<span><span class="co">#&gt;     0.276714942463969, 0.362383762904424, 0.209889722958243, </span></span>
+<span><span class="co">#&gt;     0.282620895319358, 0.181435714374373, 0.35409433806532, 0.185959672100002, </span></span>
+<span><span class="co">#&gt;     0.415523464616142, 0.288802511214025)), row.names = c(NA, </span></span>
+<span><span class="co">#&gt; 180L), class = "data.frame"), weights = NULL)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; tau: [1] 0.75</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -1124,12 +2052,12 @@ shifted.</p>
 <span><span class="va">cmp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_compare</a></span><span class="op">(</span>full <span class="op">=</span> <span class="va">fit_pred</span>, reduced <span class="op">=</span> <span class="va">small</span>,</span>
 <span>                  v <span class="op">=</span> <span class="fl">5</span>, repeats <span class="op">=</span> <span class="fl">3</span>, seed <span class="op">=</span> <span class="fl">42</span><span class="op">)</span></span>
 <span><span class="va">cmp</span><span class="op">$</span><span class="va">inference</span></span>
-<span><span class="co">#&gt;     model engine      AIC      BIC R2_or_gam_R2</span></span>
-<span><span class="co">#&gt; 1    full    ols 321.4069 346.9506    0.4172291</span></span>
-<span><span class="co">#&gt; 2 reduced    ols 349.7230 365.6878    0.2948299</span></span>
-<span><span class="co">#&gt;   adjusted_R2_or_deviance_explained</span></span>
-<span><span class="co">#&gt; 1                         0.3970174</span></span>
-<span><span class="co">#&gt; 2                         0.2828099</span></span>
+<span><span class="co">#&gt;     model engine   n   response      AIC      BIC R2_or_gam_R2</span></span>
+<span><span class="co">#&gt; 1    full    ols 180 yield_t_ha 321.4069 346.9506    0.4172291</span></span>
+<span><span class="co">#&gt; 2 reduced    ols 180 yield_t_ha 349.7230 365.6878    0.2948299</span></span>
+<span><span class="co">#&gt;   adjusted_R2_or_deviance_explained aic_comparable</span></span>
+<span><span class="co">#&gt; 1                         0.3970174           TRUE</span></span>
+<span><span class="co">#&gt; 2                         0.2828099           TRUE</span></span>
 <span><span class="va">cmp</span><span class="op">$</span><span class="va">prediction</span></span>
 <span><span class="co">#&gt;      model engine                metric      mean          sd note</span></span>
 <span><span class="co">#&gt; 1     full    ols                  RMSE 0.5918483 0.008380831 &lt;NA&gt;</span></span>
@@ -1218,26 +2146,24 @@ choose a scientifically correct model on behalf of the analyst.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ## Diagnostic screens</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - Breusch-Pagan p-value: 0.9548</span></span>
-<span><span class="co">#&gt; - Fitted-value-power specification p-value: 0.2696</span></span>
-<span><span class="co">#&gt; - Shapiro-Wilk p-value: 0.2325</span></span>
+<span><span class="co">#&gt; - Breusch-Pagan p-value: 0.955</span></span>
+<span><span class="co">#&gt; - Fitted-value-power specification p-value: 0.270</span></span>
+<span><span class="co">#&gt; - Shapiro-Wilk p-value: 0.232</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ## Coefficient inference (classical)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; | term | estimate | std_error | p_value | conf_low | conf_high |</span></span>
 <span><span class="co">#&gt; | --- | --- | --- | --- | --- | --- |</span></span>
-<span><span class="co">#&gt; | (Intercept) | 1.5955 | 0.5940 | 0.0079 | 0.4230 | 2.7679 |</span></span>
-<span><span class="co">#&gt; | soil_pH | -0.0394 | 0.0735 | 0.5928 | -0.1845 | 0.1057 |</span></span>
-<span><span class="co">#&gt; | organic_matter_pct | 0.1614 | 0.0566 | 0.0049 | 0.0497 | 0.2731 |</span></span>
-<span><span class="co">#&gt; | clay_pct | -0.0026 | 0.0050 | 0.5998 | -0.0124 | 0.0072 |</span></span>
-<span><span class="co">#&gt; | available_P_mg_dm3 | 0.0273 | 0.0046 | 0.0000 | 0.0181 | 0.0364 |</span></span>
-<span><span class="co">#&gt; | exchangeable_K_mg_dm3 | 0.0071 | 0.0013 | 0.0000 | 0.0046 | 0.0097 |</span></span>
-<span><span class="co">#&gt; | soil_moisture_pct | 0.0248 | 0.0103 | 0.0167 | 0.0045 | 0.0451 |</span></span>
-<span><span class="co">#&gt; | season_rain_mm | 0.0033 | 0.0005 | 0.0000 | 0.0023 | 0.0042 |</span></span>
+<span><span class="co">#&gt; | (Intercept) | 1.595 | 0.594 | 0.008 | 0.423 | 2.768 |</span></span>
+<span><span class="co">#&gt; | soil_pH | -0.03938 | 0.0735 | 0.593 | -0.1845 | 0.1057 |</span></span>
+<span><span class="co">#&gt; | organic_matter_pct | 0.1614 | 0.0566 | 0.005 | 0.04969 | 0.2731 |</span></span>
+<span><span class="co">#&gt; | clay_pct | -0.002612 | 0.004969 | 0.600 | -0.01242 | 0.007196 |</span></span>
+<span><span class="co">#&gt; | available_P_mg_dm3 | 0.02725 | 0.004622 | &lt;0.001 | 0.01813 | 0.03638 |</span></span>
+<span><span class="co">#&gt; | exchangeable_K_mg_dm3 | 0.007142 | 0.001276 | &lt;0.001 | 0.004622 | 0.009662 |</span></span>
+<span><span class="co">#&gt; | soil_moisture_pct | 0.02481 | 0.01026 | 0.017 | 0.004546 | 0.04506 |</span></span>
+<span><span class="co">#&gt; | season_rain_mm | 0.003263 | 0.0004952 | &lt;0.001 | 0.002285 | 0.00424 |</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; ## Collinearity</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; | term | VIF |</span></span></code></pre></div>
+<span><span class="co">#&gt; ## Collin</span></span></code></pre></div>
 <p>For a predictive analysis, validation can be included
 automatically.</p>
 <div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
@@ -1261,11 +2187,11 @@ automatically.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ## Diagnostic screens</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - Breusch-Pagan p-value: 0.9164</span></span>
-<span><span class="co">#&gt; - Fitted-value-power specification p-value: 0.3429</span></span>
-<span><span class="co">#&gt; - Shapiro-Wilk p-value: 0.3023</span></span>
+<span><span class="co">#&gt; - Breusch-Pagan p-value: 0.916</span></span>
+<span><span class="co">#&gt; - Fitted-value-power specification p-value: 0.343</span></span>
+<span><span class="co">#&gt; - Shapiro-Wilk p-value: 0.302</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; ## Co</span></span></code></pre></div>
+<span><span class="co">#&gt; ## Coeff</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="practical-decision-sequence">18. Practical decision sequence<a class="anchor" aria-label="anchor" href="#practical-decision-sequence"></a>

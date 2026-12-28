@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">multiRegFlow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,7 +51,7 @@
       </dl></div><div class="section level2">
       <h2 id="core-workflow">Core Workflow<a class="anchor" aria-label="anchor" href="#core-workflow"></a></h2>
 
-      <div class="section-desc"><p>Main functions for fitting and diagnosing models</p></div>
+      <div class="section-desc"><p>Fitting, diagnostics, influence, collinearity and inference</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -65,9 +65,9 @@
         </dt>
         <dd>Guided Multiple Regression for Agricultural Sciences</dd>
       </dl></div><div class="section level2">
-      <h2 id="variable-selection">Variable Selection<a class="anchor" aria-label="anchor" href="#variable-selection"></a></h2>
+      <h2 id="tables">Tables<a class="anchor" aria-label="anchor" href="#tables"></a></h2>
 
-      <div class="section-desc"><p>Functions for selecting and regularizing variables</p></div>
+      <div class="section-desc"><p>Tidy/glance verbs and tinytable rendering</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -76,14 +76,30 @@
 
       <dl><dt>
 
-          <code><a href="multiRegFlow.html">mr_fit()</a></code> <code><a href="multiRegFlow.html">mr_diagnose()</a></code> <code><a href="multiRegFlow.html">mr_influence()</a></code> <code><a href="multiRegFlow.html">mr_collinearity()</a></code> <code><a href="multiRegFlow.html">mr_select()</a></code> <code><a href="multiRegFlow.html">mr_regularize()</a></code> <code><a href="multiRegFlow.html">mr_bootstrap()</a></code> <code><a href="multiRegFlow.html">mr_validate()</a></code> <code><a href="multiRegFlow.html">mr_importance()</a></code> <code><a href="multiRegFlow.html">mr_inference()</a></code> <code><a href="multiRegFlow.html">mr_effects()</a></code> <code><a href="multiRegFlow.html">mr_quantile()</a></code> <code><a href="multiRegFlow.html">mr_kernel()</a></code> <code><a href="multiRegFlow.html">mr_compare()</a></code> <code><a href="multiRegFlow.html">mr_recommend()</a></code> <code><a href="multiRegFlow.html">mr_capabilities()</a></code> <code><a href="multiRegFlow.html">mr_example_data()</a></code> <code><a href="multiRegFlow.html">mr_report()</a></code>
+          <code><a href="mr_table.html">tidy()</a></code> <code><a href="mr_table.html">glance()</a></code> <code><a href="mr_table.html">as_tibble()</a></code> <code><a href="mr_table.html">mr_format_p()</a></code> <code><a href="mr_table.html">mr_table()</a></code> <code><a href="mr_table.html">mr_table_coefs()</a></code> <code><a href="mr_table.html">mr_table_models()</a></code> <code><a href="mr_table.html">mr_table_diagnostics()</a></code>
 
         </dt>
-        <dd>Guided Multiple Regression for Agricultural Sciences</dd>
+        <dd>Tidy/glance results and tinytable tables</dd>
       </dl></div><div class="section level2">
-      <h2 id="resampling">Resampling<a class="anchor" aria-label="anchor" href="#resampling"></a></h2>
+      <h2 id="graphics">Graphics<a class="anchor" aria-label="anchor" href="#graphics"></a></h2>
 
-      <div class="section-desc"><p>Bootstrap and cross-validation functions</p></div>
+      <div class="section-desc"><p>Themes, palettes, scales and autoplot methods</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="mr_plot.html">autoplot()</a></code> <code><a href="mr_plot.html">theme_mr()</a></code> <code><a href="mr_plot.html">theme_mr_pub()</a></code> <code><a href="mr_plot.html">mr_palette()</a></code> <code><a href="mr_plot.html">scale_colour_mr()</a></code> <code><a href="mr_plot.html">scale_fill_mr()</a></code> <code><a href="mr_plot.html">mr_bootstrap_diagnostics()</a></code> <code><a href="mr_plot.html">mr_bootstrap_coverage()</a></code> <code><a href="mr_plot.html">mr_validate_nested()</a></code> <code><a href="mr_plot.html">mr_split_select()</a></code> <code><a href="mr_plot.html">mr_importance_boot()</a></code>
+
+        </dt>
+        <dd>Graphics and resampling diagnostics (Fase 3)</dd>
+      </dl></div><div class="section level2">
+      <h2 id="variable-selection-and-regularization">Variable Selection and Regularization<a class="anchor" aria-label="anchor" href="#variable-selection-and-regularization"></a></h2>
+
+      <div class="section-desc"><p>Selection, regularization and honest post-selection inference</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -96,10 +112,40 @@
 
         </dt>
         <dd>Guided Multiple Regression for Agricultural Sciences</dd>
+
+        <dt>
+
+          <code><a href="mr_plot.html">autoplot()</a></code> <code><a href="mr_plot.html">theme_mr()</a></code> <code><a href="mr_plot.html">theme_mr_pub()</a></code> <code><a href="mr_plot.html">mr_palette()</a></code> <code><a href="mr_plot.html">scale_colour_mr()</a></code> <code><a href="mr_plot.html">scale_fill_mr()</a></code> <code><a href="mr_plot.html">mr_bootstrap_diagnostics()</a></code> <code><a href="mr_plot.html">mr_bootstrap_coverage()</a></code> <code><a href="mr_plot.html">mr_validate_nested()</a></code> <code><a href="mr_plot.html">mr_split_select()</a></code> <code><a href="mr_plot.html">mr_importance_boot()</a></code>
+
+        </dt>
+        <dd>Graphics and resampling diagnostics (Fase 3)</dd>
+      </dl></div><div class="section level2">
+      <h2 id="resampling-and-validation">Resampling and Validation<a class="anchor" aria-label="anchor" href="#resampling-and-validation"></a></h2>
+
+      <div class="section-desc"><p>Bootstrap and cross-validation, grouped and nested</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="multiRegFlow.html">mr_fit()</a></code> <code><a href="multiRegFlow.html">mr_diagnose()</a></code> <code><a href="multiRegFlow.html">mr_influence()</a></code> <code><a href="multiRegFlow.html">mr_collinearity()</a></code> <code><a href="multiRegFlow.html">mr_select()</a></code> <code><a href="multiRegFlow.html">mr_regularize()</a></code> <code><a href="multiRegFlow.html">mr_bootstrap()</a></code> <code><a href="multiRegFlow.html">mr_validate()</a></code> <code><a href="multiRegFlow.html">mr_importance()</a></code> <code><a href="multiRegFlow.html">mr_inference()</a></code> <code><a href="multiRegFlow.html">mr_effects()</a></code> <code><a href="multiRegFlow.html">mr_quantile()</a></code> <code><a href="multiRegFlow.html">mr_kernel()</a></code> <code><a href="multiRegFlow.html">mr_compare()</a></code> <code><a href="multiRegFlow.html">mr_recommend()</a></code> <code><a href="multiRegFlow.html">mr_capabilities()</a></code> <code><a href="multiRegFlow.html">mr_example_data()</a></code> <code><a href="multiRegFlow.html">mr_report()</a></code>
+
+        </dt>
+        <dd>Guided Multiple Regression for Agricultural Sciences</dd>
+
+        <dt>
+
+          <code><a href="mr_plot.html">autoplot()</a></code> <code><a href="mr_plot.html">theme_mr()</a></code> <code><a href="mr_plot.html">theme_mr_pub()</a></code> <code><a href="mr_plot.html">mr_palette()</a></code> <code><a href="mr_plot.html">scale_colour_mr()</a></code> <code><a href="mr_plot.html">scale_fill_mr()</a></code> <code><a href="mr_plot.html">mr_bootstrap_diagnostics()</a></code> <code><a href="mr_plot.html">mr_bootstrap_coverage()</a></code> <code><a href="mr_plot.html">mr_validate_nested()</a></code> <code><a href="mr_plot.html">mr_split_select()</a></code> <code><a href="mr_plot.html">mr_importance_boot()</a></code>
+
+        </dt>
+        <dd>Graphics and resampling diagnostics (Fase 3)</dd>
       </dl></div><div class="section level2">
       <h2 id="importance-and-effects">Importance and Effects<a class="anchor" aria-label="anchor" href="#importance-and-effects"></a></h2>
 
-      <div class="section-desc"><p>Functions for measuring variable importance</p></div>
+      <div class="section-desc"><p>Relative importance and marginal effects</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -112,6 +158,13 @@
 
         </dt>
         <dd>Guided Multiple Regression for Agricultural Sciences</dd>
+
+        <dt>
+
+          <code><a href="mr_plot.html">autoplot()</a></code> <code><a href="mr_plot.html">theme_mr()</a></code> <code><a href="mr_plot.html">theme_mr_pub()</a></code> <code><a href="mr_plot.html">mr_palette()</a></code> <code><a href="mr_plot.html">scale_colour_mr()</a></code> <code><a href="mr_plot.html">scale_fill_mr()</a></code> <code><a href="mr_plot.html">mr_bootstrap_diagnostics()</a></code> <code><a href="mr_plot.html">mr_bootstrap_coverage()</a></code> <code><a href="mr_plot.html">mr_validate_nested()</a></code> <code><a href="mr_plot.html">mr_split_select()</a></code> <code><a href="mr_plot.html">mr_importance_boot()</a></code>
+
+        </dt>
+        <dd>Graphics and resampling diagnostics (Fase 3)</dd>
       </dl></div><div class="section level2">
       <h2 id="flexible-alternatives">Flexible Alternatives<a class="anchor" aria-label="anchor" href="#flexible-alternatives"></a></h2>
 
@@ -129,9 +182,41 @@
         </dt>
         <dd>Guided Multiple Regression for Agricultural Sciences</dd>
       </dl></div><div class="section level2">
+      <h2 id="bayesian">Bayesian<a class="anchor" aria-label="anchor" href="#bayesian"></a></h2>
+
+      <div class="section-desc"><p>Declared-prior Bayesian regression, checks and comparison</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="mr_bayes.html">mr_bayes()</a></code> <code><a href="mr_bayes.html">mr_bayes_prior_predictive()</a></code> <code><a href="mr_bayes.html">mr_bayes_ppc()</a></code> <code><a href="mr_bayes.html">mr_bayes_sensitivity()</a></code> <code><a href="mr_bayes.html">mr_bayes_sbc()</a></code> <code><a href="mr_bayes.html">mr_bayes_loo()</a></code> <code><a href="mr_bayes.html">mr_bayes_compare()</a></code> <code><a href="mr_bayes.html">mr_bayes_brms()</a></code>
+
+        </dt>
+        <dd>Bayesian linear regression with a declared prior</dd>
+      </dl></div><div class="section level2">
+      <h2 id="conformal-equivalence-and-sensitivity">Conformal, Equivalence and Sensitivity<a class="anchor" aria-label="anchor" href="#conformal-equivalence-and-sensitivity"></a></h2>
+
+      <div class="section-desc"><p>Distribution-free prediction intervals, TOST and confounding sensitivity</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="mr_conformal.html">mr_conformal()</a></code> <code><a href="mr_conformal.html">mr_conformal_coverage()</a></code> <code><a href="mr_conformal.html">mr_tost()</a></code> <code><a href="mr_conformal.html">mr_sensitivity_confounding()</a></code> <code><a href="mr_conformal.html">mr_stacking()</a></code>
+
+        </dt>
+        <dd>Conformal intervals, equivalence, sensitivity and stacking</dd>
+      </dl></div><div class="section level2">
       <h2 id="comparison-and-reporting">Comparison and Reporting<a class="anchor" aria-label="anchor" href="#comparison-and-reporting"></a></h2>
 
-      <div class="section-desc"><p>Functions for comparing models and generating reports</p></div>
+      <div class="section-desc"><p>Model comparison and auditable reports</p></div>
 
       <dl></dl></div><div class="section level2">
 

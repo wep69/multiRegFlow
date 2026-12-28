@@ -1,5 +1,6 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://wep69.github.io/multiRegFlow/404.html</loc></url>
+<url><loc>https://wep69.github.io/multiRegFlow/LICENSE-text.html</loc></url>
 <url><loc>https://wep69.github.io/multiRegFlow/articles/index.html</loc></url>
 <url><loc>https://wep69.github.io/multiRegFlow/articles/v00-overview.html</loc></url>
 <url><loc>https://wep69.github.io/multiRegFlow/articles/v01-foundations-to-advanced-tutorial.html</loc></url>
@@ -16,12 +17,13 @@
 <url><loc>https://wep69.github.io/multiRegFlow/articles/v12-reporting-audit.html</loc></url>
 <url><loc>https://wep69.github.io/multiRegFlow/authors.html</loc></url>
 <url><loc>https://wep69.github.io/multiRegFlow/index.html</loc></url>
-<url><loc>https://wep69.github.io/multiRegFlow/LICENSE-text.html</loc></url>
 <url><loc>https://wep69.github.io/multiRegFlow/news/index.html</loc></url>
 <url><loc>https://wep69.github.io/multiRegFlow/reference/index.html</loc></url>
+<url><loc>https://wep69.github.io/multiRegFlow/reference/mr_bayes.html</loc></url>
+<url><loc>https://wep69.github.io/multiRegFlow/reference/mr_conformal.html</loc></url>
+<url><loc>https://wep69.github.io/multiRegFlow/reference/mr_plot.html</loc></url>
+<url><loc>https://wep69.github.io/multiRegFlow/reference/mr_table.html</loc></url>
 <url><loc>https://wep69.github.io/multiRegFlow/reference/multiRegFlow-package.html</loc></url>
 <url><loc>https://wep69.github.io/multiRegFlow/reference/multiRegFlow.html</loc></url>
-<url><loc>https://wep69.github.io/multiRegFlow/SCIENTIFIC_SCOPE.html</loc></url>
-<url><loc>https://wep69.github.io/multiRegFlow/VIGNETTE_ORGANIZATION.html</loc></url>
 </urlset>
 

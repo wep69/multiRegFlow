@@ -1,4 +1,4 @@
 # License
 
-    YEAR: 2026
-    COPYRIGHT HOLDER: Walter Esfrain Pereira
+YEAR: 2026\
+COPYRIGHT HOLDER: Walter Esfrain Pereira\

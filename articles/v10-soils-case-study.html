@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">multiRegFlow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,6 +60,7 @@
 
     
     
+<p><em>Package version: multiRegFlow 0.3.0.</em></p>
 <div class="section level2">
 <h2 id="scientific-setting">Scientific setting<a class="anchor" aria-label="anchor" href="#scientific-setting"></a>
 </h2>
@@ -588,8 +589,8 @@ workflow, not a claim about a real site or crop.</p>
 <span><span class="co">#&gt;     769.945548391529, 621.171444387449, 703.394972837583, 492.963074415292, </span></span>
 <span><span class="co">#&gt;     739.348961059902, 583.214829364031, 608.497075971746, 562.682498597428, </span></span>
 <span><span class="co">#&gt;     688.58605412454, 582.702123153595, 591.158620966261, 671.006094658809, </span></span>
-<span><span class="co">#&gt;     685.231189505079, 554.242189109716, 675.371941037993)), class = "data.frame", row.names = c(NA, </span></span>
-<span><span class="co">#&gt; -180L)))</span></span>
+<span><span class="co">#&gt;     685.231189505079, 554.242189109716, 675.371941037993)), row.names = c(NA, </span></span>
+<span><span class="co">#&gt; 180L), class = "data.frame"))</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Residuals:</span></span>
 <span><span class="co">#&gt;      Min       1Q   Median       3Q      Max </span></span>
@@ -636,24 +637,33 @@ a process that is scientifically required.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">inf</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_influence</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">inf</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">inf</span><span class="op">$</span><span class="va">cooks_distance</span><span class="op">)</span>, <span class="op">]</span>, <span class="fl">8</span><span class="op">)</span></span>
-<span><span class="co">#&gt;     row   fitted   residual rstandard  rstudent   leverage cooks_distance</span></span>
-<span><span class="co">#&gt; 73   73 5.827875 -1.0730952 -1.938497 -1.954414 0.07969559     0.03615683</span></span>
-<span><span class="co">#&gt; 12   12 6.583844  0.9998035  1.810629  1.822885 0.08429494     0.03353221</span></span>
-<span><span class="co">#&gt; 106 106 5.219159 -1.0810683 -1.941324 -1.957328 0.06868737     0.03088409</span></span>
-<span><span class="co">#&gt; 154 154 5.215374  0.9904841  1.786456  1.798083 0.07680102     0.02949945</span></span>
-<span><span class="co">#&gt; 128 128 5.649333 -0.9439219 -1.702085 -1.711662 0.07637686     0.02661870</span></span>
-<span><span class="co">#&gt; 30   30 5.486971  1.4068198  2.483247  2.521864 0.03612152     0.02567681</span></span>
-<span><span class="co">#&gt; 152 152 5.545416 -0.8659178 -1.568104 -1.574877 0.08422531     0.02512819</span></span>
-<span><span class="co">#&gt; 64   64 6.177143  1.0244460  1.833111  1.845970 0.06203660     0.02469432</span></span>
-<span><span class="co">#&gt;         dffits max_abs_dfbeta flag_leverage flag_cook flag_dffits flag_dfbeta</span></span>
-<span><span class="co">#&gt; 73  -0.5751325      0.3549691         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 12   0.5530728      0.3960559         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 106 -0.5315625      0.3254143         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 154  0.5186157      0.4242657         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 128 -0.4922113      0.3190223         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 30   0.4881952      0.3730654         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 152 -0.4776101      0.2772561         FALSE      TRUE        TRUE        TRUE</span></span>
-<span><span class="co">#&gt; 64   0.4747399      0.2859636         FALSE      TRUE        TRUE        TRUE</span></span></code></pre></div>
+<span><span class="co">#&gt;     row original_row   fitted   residual rstandard  rstudent   leverage</span></span>
+<span><span class="co">#&gt; 73   73           73 5.827875 -1.0730952 -1.938497 -1.954414 0.07969559</span></span>
+<span><span class="co">#&gt; 12   12           12 6.583844  0.9998035  1.810629  1.822885 0.08429494</span></span>
+<span><span class="co">#&gt; 106 106          106 5.219159 -1.0810683 -1.941324 -1.957328 0.06868737</span></span>
+<span><span class="co">#&gt; 154 154          154 5.215374  0.9904841  1.786456  1.798083 0.07680102</span></span>
+<span><span class="co">#&gt; 128 128          128 5.649333 -0.9439219 -1.702085 -1.711662 0.07637686</span></span>
+<span><span class="co">#&gt; 30   30           30 5.486971  1.4068198  2.483247  2.521864 0.03612152</span></span>
+<span><span class="co">#&gt; 152 152          152 5.545416 -0.8659178 -1.568104 -1.574877 0.08422531</span></span>
+<span><span class="co">#&gt; 64   64           64 6.177143  1.0244460  1.833111  1.845970 0.06203660</span></span>
+<span><span class="co">#&gt;     cooks_distance     dffits max_abs_dfbeta flag_leverage flag_cook</span></span>
+<span><span class="co">#&gt; 73      0.03615683 -0.5751325      0.3549691         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 12      0.03353221  0.5530728      0.3960559         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 106     0.03088409 -0.5315625      0.3254143         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 154     0.02949945  0.5186157      0.4242657         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 128     0.02661870 -0.4922113      0.3190223         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 30      0.02567681  0.4881952      0.3730654         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 152     0.02512819 -0.4776101      0.2772561         FALSE      TRUE</span></span>
+<span><span class="co">#&gt; 64      0.02469432  0.4747399      0.2859636         FALSE      TRUE</span></span>
+<span><span class="co">#&gt;     flag_dffits flag_dfbeta</span></span>
+<span><span class="co">#&gt; 73         TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 12         TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 106        TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 154        TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 128        TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 30         TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 152        TRUE        TRUE</span></span>
+<span><span class="co">#&gt; 64         TRUE        TRUE</span></span></code></pre></div>
 <p>The influential-observation table should trigger data verification
 and sensitivity analysis, not automatic deletion.</p>
 </div>
@@ -663,15 +673,24 @@ and sensitivity analysis, not automatic deletion.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">co</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_collinearity</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
 <span><span class="va">co</span><span class="op">$</span><span class="va">VIF</span></span>
-<span><span class="co">#&gt;                    term      VIF tolerance flag_vif5 flag_vif10</span></span>
-<span><span class="co">#&gt; 1               soil_pH 1.087689 0.9193803     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 2    organic_matter_pct 1.615573 0.6189754     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 3              clay_pct 3.791238 0.2637661     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 4         CEC_cmolc_dm3 4.359698 0.2293737     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 5    available_P_mg_dm3 1.020751 0.9796704     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 6 exchangeable_K_mg_dm3 1.047478 0.9546739     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 7     soil_moisture_pct 1.024480 0.9761053     FALSE      FALSE</span></span>
-<span><span class="co">#&gt; 8        season_rain_mm 1.046045 0.9559815     FALSE      FALSE</span></span>
+<span><span class="co">#&gt;                    term df      VIF     GVIF GVIF_adj tolerance flag_vif5</span></span>
+<span><span class="co">#&gt; 1               soil_pH  1 1.087689 1.087689 1.042923 0.9193803     FALSE</span></span>
+<span><span class="co">#&gt; 2    organic_matter_pct  1 1.615573 1.615573 1.271052 0.6189754     FALSE</span></span>
+<span><span class="co">#&gt; 3              clay_pct  1 3.791238 3.791238 1.947110 0.2637661     FALSE</span></span>
+<span><span class="co">#&gt; 4         CEC_cmolc_dm3  1 4.359698 4.359698 2.087989 0.2293737     FALSE</span></span>
+<span><span class="co">#&gt; 5    available_P_mg_dm3  1 1.020751 1.020751 1.010322 0.9796704     FALSE</span></span>
+<span><span class="co">#&gt; 6 exchangeable_K_mg_dm3  1 1.047478 1.047478 1.023464 0.9546739     FALSE</span></span>
+<span><span class="co">#&gt; 7     soil_moisture_pct  1 1.024480 1.024480 1.012166 0.9761053     FALSE</span></span>
+<span><span class="co">#&gt; 8        season_rain_mm  1 1.046045 1.046045 1.022764 0.9559815     FALSE</span></span>
+<span><span class="co">#&gt;   flag_vif10</span></span>
+<span><span class="co">#&gt; 1      FALSE</span></span>
+<span><span class="co">#&gt; 2      FALSE</span></span>
+<span><span class="co">#&gt; 3      FALSE</span></span>
+<span><span class="co">#&gt; 4      FALSE</span></span>
+<span><span class="co">#&gt; 5      FALSE</span></span>
+<span><span class="co">#&gt; 6      FALSE</span></span>
+<span><span class="co">#&gt; 7      FALSE</span></span>
+<span><span class="co">#&gt; 8      FALSE</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">co</span><span class="op">$</span><span class="va">correlations</span>, <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                 term1                 term2 correlation abs_correlation</span></span>
 <span><span class="co">#&gt; 6            clay_pct         CEC_cmolc_dm3  0.78397595      0.78397595</span></span>
@@ -768,14 +787,14 @@ uncertainty.</p>
 </h2>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/multiRegFlow.html">mr_importance</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"standardized"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;                    term standardized_beta</span></span>
-<span><span class="co">#&gt; 1               soil_pH       -0.02226372</span></span>
-<span><span class="co">#&gt; 2    organic_matter_pct        0.11374865</span></span>
-<span><span class="co">#&gt; 3              clay_pct       -0.14528447</span></span>
-<span><span class="co">#&gt; 4         CEC_cmolc_dm3        0.14389660</span></span>
-<span><span class="co">#&gt; 5    available_P_mg_dm3        0.33884638</span></span>
-<span><span class="co">#&gt; 6 exchangeable_K_mg_dm3        0.32660217</span></span>
-<span><span class="co">#&gt; 7     soil_moisture_pct        0.13772798</span></span>
+<span><span class="co">#&gt;                    term standardized_beta note</span></span>
+<span><span class="co">#&gt; 1               soil_pH       -0.02226372     </span></span>
+<span><span class="co">#&gt; 2    organic_matter_pct        0.11374865     </span></span>
+<span><span class="co">#&gt; 3              clay_pct       -0.14528447     </span></span>
+<span><span class="co">#&gt; 4         CEC_cmolc_dm3        0.14389660     </span></span>
+<span><span class="co">#&gt; 5    available_P_mg_dm3        0.33884638     </span></span>
+<span><span class="co">#&gt; 6 exchangeable_K_mg_dm3        0.32660217     </span></span>
+<span><span class="co">#&gt; 7     soil_moisture_pct        0.13772798     </span></span>
 <span><span class="co">#&gt; 8        season_rain_mm        0.39782646</span></span>
 <span><span class="fu"><a href="../reference/multiRegFlow.html">mr_importance</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"partial_r2"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                    term   partial_R2</span></span>
@@ -809,14 +828,7 @@ should name the measure rather than stating that a variable is simply
 <span>  <span class="fu"><a href="../reference/multiRegFlow.html">mr_effects</a></span><span class="op">(</span><span class="va">fit</span>, variables <span class="op">=</span> <span class="st">"available_P_mg_dm3"</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="../reference/multiRegFlow.html">mr_effects</a></span><span class="op">(</span><span class="va">fit</span>, variables <span class="op">=</span> <span class="st">"organic_matter_pct"</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="../reference/multiRegFlow.html">mr_effects</a></span><span class="op">(</span><span class="va">fit</span>, variables <span class="op">=</span> <span class="st">"season_rain_mm"</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  Estimate Std. Error   z Pr(&gt;|z|)    S   2.5 %  97.5 %</span></span>
-<span><span class="co">#&gt;   0.00334   0.000499 6.7   &lt;0.001 35.4 0.00236 0.00432</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Term: season_rain_mm</span></span>
-<span><span class="co">#&gt; Type: response</span></span>
-<span><span class="co">#&gt; Comparison: dY/dX</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 <p>For this additive linear specification, these average slopes
 reproduce the corresponding conditional slopes. The same interface
 becomes more informative with interactions and nonlinear terms.</p>
@@ -837,9 +849,7 @@ becomes more informative with interactions and nonlinear terms.</p>
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"leaps"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">best</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiRegFlow.html">mr_select</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"best_subset"</span><span class="op">)</span></span>
 <span>  <span class="va">best</span><span class="op">$</span><span class="va">variables_by_bic</span></span>
-<span><span class="op">}</span></span>
-<span><span class="co">#&gt; [1] "organic_matter_pct"    "available_P_mg_dm3"    "exchangeable_K_mg_dm3"</span></span>
-<span><span class="co">#&gt; [4] "soil_moisture_pct"     "season_rain_mm"</span></span></code></pre></div>
+<span><span class="op">}</span></span></code></pre></div>
 <p>The selected set should be compared with the scientifically
 prespecified model. A variable that disappears under BIC is not thereby
 biologically irrelevant.</p>
@@ -946,23 +956,22 @@ performance if prediction is claimed.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ## Diagnostic screens</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; - Breusch-Pagan p-value: 0.2196</span></span>
-<span><span class="co">#&gt; - Fitted-value-power specification p-value: 0.2768</span></span>
-<span><span class="co">#&gt; - Shapiro-Wilk p-value: 0.2013</span></span>
+<span><span class="co">#&gt; - Breusch-Pagan p-value: 0.220</span></span>
+<span><span class="co">#&gt; - Fitted-value-power specification p-value: 0.277</span></span>
+<span><span class="co">#&gt; - Shapiro-Wilk p-value: 0.201</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ## Coefficient inference (classical)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; | term | estimate | std_error | p_value | conf_low | conf_high |</span></span>
 <span><span class="co">#&gt; | --- | --- | --- | --- | --- | --- |</span></span>
-<span><span class="co">#&gt; | (Intercept) | 1.4228 | 0.6109 | 0.0210 | 0.2169 | 2.6286 |</span></span>
-<span><span class="co">#&gt; | soil_pH | -0.0272 | 0.0741 | 0.7137 | -0.1735 | 0.1191 |</span></span>
-<span><span class="co">#&gt; | organic_matter_pct | 0.1099 | 0.0713 | 0.1253 | -0.0309 | 0.2506 |</span></span>
-<span><span class="co">#&gt; | clay_pct | -0.0120 | 0.0093 | 0.2007 | -0.0304 | 0.0064 |</span></span>
-<span><span class="co">#&gt; | CEC_cmolc_dm3 | 0.0176 | 0.0148 | 0.2371 | -0.0117 | 0.0469 |</span></span>
-<span><span class="co">#&gt; | available_P_mg_dm3 | 0.0268 | 0.0046 | 0.0000 | 0.0176 | 0.0359 |</span></span>
-<span><span class="co">#&gt; | exchangeable_K_mg_dm3 | 0.0070 | 0.0013 | 0.0000 | 0.0045 | 0.0095 |</span></span>
-<span><span class="co">#&gt; | soil_moisture_pct | 0.0241 | 0.0103 | 0.0203 | 0.0038 | 0.0443 |</span></span>
-<span><span class="co">#&gt; | season_rai</span></span></code></pre></div>
+<span><span class="co">#&gt; | (Intercept) | 1.423 | 0.6109 | 0.021 | 0.2169 | 2.629 |</span></span>
+<span><span class="co">#&gt; | soil_pH | -0.02724 | 0.07412 | 0.714 | -0.1735 | 0.1191 |</span></span>
+<span><span class="co">#&gt; | organic_matter_pct | 0.1099 | 0.07131 | 0.125 | -0.03091 | 0.2506 |</span></span>
+<span><span class="co">#&gt; | clay_pct | -0.01198 | 0.009324 | 0.201 | -0.03038 | 0.006429 |</span></span>
+<span><span class="co">#&gt; | CEC_cmolc_dm3 | 0.01761 | 0.01484 | 0.237 | -0.01169 | 0.0469 |</span></span>
+<span><span class="co">#&gt; | available_P_mg_dm3 | 0.02676 | 0.004635 | &lt;0.001 | 0.01761 | 0.03591 |</span></span>
+<span><span class="co">#&gt; | exchangeable_K_mg_dm3 | 0.007025 | 0.001279 | &lt;0.001 | 0.0045 | 0.009549 |</span></span>
+<span><span class="co">#&gt; | soil_moisture_pct | 0.02406 | 0.01027 | 0.020 | 0.003784 | 0.04</span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
