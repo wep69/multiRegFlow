@@ -21,7 +21,7 @@ reference:
       - multiRegFlow-package
 
   - title: "Core Workflow"
-    desc: "Main functions for fitting and diagnosing models"
+    desc: "Fitting, diagnostics, influence, collinearity and inference"
     contents:
       - mr_fit
       - mr_diagnose
@@ -29,23 +29,53 @@ reference:
       - mr_collinearity
       - mr_inference
       - mr_recommend
+      - mr_capabilities
+      - mr_example_data
 
-  - title: "Variable Selection"
-    desc: "Functions for selecting and regularizing variables"
+  - title: "Tables"
+    desc: "Tidy/glance verbs and tinytable rendering"
+    contents:
+      - mr_table
+      - mr_table_coefs
+      - mr_table_models
+      - mr_table_diagnostics
+      - mr_format_p
+      - tidy
+      - glance
+      - as_tibble
+
+  - title: "Graphics"
+    desc: "Themes, palettes, scales and autoplot methods"
+    contents:
+      - mr_plot
+      - autoplot
+      - theme_mr
+      - theme_mr_pub
+      - mr_palette
+      - scale_colour_mr
+      - scale_fill_mr
+
+  - title: "Variable Selection and Regularization"
+    desc: "Selection, regularization and honest post-selection inference"
     contents:
       - mr_select
       - mr_regularize
+      - mr_split_select
 
-  - title: "Resampling"
-    desc: "Bootstrap and cross-validation functions"
+  - title: "Resampling and Validation"
+    desc: "Bootstrap and cross-validation, grouped and nested"
     contents:
       - mr_bootstrap
+      - mr_bootstrap_diagnostics
+      - mr_bootstrap_coverage
       - mr_validate
+      - mr_validate_nested
 
   - title: "Importance and Effects"
-    desc: "Functions for measuring variable importance"
+    desc: "Relative importance and marginal effects"
     contents:
       - mr_importance
+      - mr_importance_boot
       - mr_effects
 
   - title: "Flexible Alternatives"
@@ -54,13 +84,32 @@ reference:
       - mr_quantile
       - mr_kernel
 
+  - title: "Bayesian"
+    desc: "Declared-prior Bayesian regression, checks and comparison"
+    contents:
+      - mr_bayes
+      - mr_bayes_prior_predictive
+      - mr_bayes_ppc
+      - mr_bayes_sensitivity
+      - mr_bayes_sbc
+      - mr_bayes_loo
+      - mr_bayes_compare
+      - mr_bayes_brms
+
+  - title: "Conformal, Equivalence and Sensitivity"
+    desc: "Distribution-free prediction intervals, TOST and confounding sensitivity"
+    contents:
+      - mr_conformal
+      - mr_conformal_coverage
+      - mr_tost
+      - mr_sensitivity_confounding
+      - mr_stacking
+
   - title: "Comparison and Reporting"
-    desc: "Functions for comparing models and generating reports"
+    desc: "Model comparison and auditable reports"
     contents:
       - mr_compare
       - mr_report
-      - mr_capabilities
-      - mr_example_data
 
 articles:
   - title: "Getting Started"
