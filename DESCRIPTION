@@ -1,7 +1,7 @@
 Package: multiRegFlow
 Type: Package
 Title: Guided Multiple Regression for Agricultural Sciences
-Version: 0.2.0
+Version: 0.3.0
 Authors@R: c(
     person("Walter Esfrain", "Pereira", role = c("aut", "cre", "cph"),
            email = "maintainer@multiregflow.invalid",
@@ -22,12 +22,12 @@ License: MIT + file LICENSE
 URL: https://wep69.github.io/multiRegFlow/, https://github.com/wep69/multiRegFlow
 BugReports: https://github.com/wep69/multiRegFlow/issues
 Encoding: UTF-8
-Depends: R (>= 4.2.0)
-Imports: stats, utils, graphics
-Suggests: broom, car, ggplot2, glmnet, kernelshap, knitr, leaps,
+Depends: R (>= 4.3.0)
+Imports: stats, utils, ggplot2 (>= 4.0.5), tinytable, tibble
+Suggests: brms, broom, car, glmnet, kernelshap, knitr, leaps,
         marginaleffects, MASS, mgcv, mctest, mcvis, np, npreg, olsrr,
         performance, quantreg, relaimpo, rmarkdown, robustbase,
-        sandwich, shapviz, stabs, testthat (>= 3.0.0)
+        clubSandwich, sandwich (>= 3.0-0), shapviz, stabs, testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 RoxygenNote: 7.3.2

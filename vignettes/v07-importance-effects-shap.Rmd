@@ -12,6 +12,8 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height
 library(multiRegFlow)
 ```
 
+*Package version: multiRegFlow 0.3.0.*
+
 ## There is no single universal definition of importance
 
 Researchers often ask which predictor is "most important". That question is

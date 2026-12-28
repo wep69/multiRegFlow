@@ -19,44 +19,54 @@ mr_importance <- function(x,
   if (method == "standardized") {
     mf <- stats::model.frame(m)
     y <- stats::model.response(mf)
-    X <- mf[-1]
+    X <- mf[-1]; X <- X[, !names(X) %in% c("(weights)", "(offset)"), drop = FALSE]
     ok <- vapply(X, is.numeric, logical(1))
     if (!any(ok)) stop("No numeric predictors available for standardized coefficients.", call. = FALSE)
-    sdy <- stats::sd(y)
-    cf <- stats::coef(m)
-    ans <- lapply(names(X)[ok], function(nm) {
-      if (!nm %in% names(cf)) return(NULL)
-      data.frame(term = nm,
-                 standardized_beta = unname(cf[nm]) * stats::sd(X[[nm]]) / sdy)
+    w <- stats::weights(m); if (is.null(w)) w <- rep(1, length(y))
+    wsd <- function(z) sqrt(sum(w * (z - stats::weighted.mean(z, w))^2) / sum(w))
+    sdy <- wsd(y); cf <- stats::coef(m)
+    ans <- lapply(names(X), function(nm) {
+      if (!is.numeric(X[[nm]]) || !nm %in% names(cf))
+        return(data.frame(term = nm, standardized_beta = NA_real_,
+          note = "not a single numeric coefficient (factor/interaction/transform); use partial/semi-partial R2 per term"))
+      data.frame(term = nm, standardized_beta = unname(cf[nm]) * wsd(X[[nm]]) / sdy,
+                 note = "")
     })
-    return(do.call(rbind, ans))
+    return(structure(do.call(rbind, ans),
+                     class = c("mr_importance", "data.frame"),
+                     method = method))
   }
   if (method == "partial_r2") {
     tab <- summary(m)$coefficients
     tab <- tab[rownames(tab) != "(Intercept)", , drop = FALSE]
     tval <- tab[, "t value"]
     df <- stats::df.residual(m)
-    return(data.frame(term = rownames(tab),
+    return(structure(data.frame(term = rownames(tab),
                       partial_R2 = tval^2 / (tval^2 + df),
-                      row.names = NULL))
+                      row.names = NULL),
+                     class = c("mr_importance", "data.frame"),
+                     method = method))
   }
   if (method == "semi_partial_r2") {
     dr <- stats::drop1(m, test = "none")
     dr <- dr[rownames(dr) != "<none>", , drop = FALSE]
-    rss_full <- sum(stats::residuals(m)^2)
+    w <- stats::weights(m); if (is.null(w)) w <- rep(1, length(stats::residuals(m)))
+    rss_full <- sum(w * stats::residuals(m)^2)
     y <- stats::model.response(stats::model.frame(m))
-    sst <- sum((y - mean(y))^2)
+    sst <- sum(w * (y - stats::weighted.mean(y, w))^2)
     rss_col <- if ("RSS" %in% names(dr)) "RSS" else stop("Could not obtain reduced-model RSS.", call. = FALSE)
     sr2 <- (dr[[rss_col]] - rss_full) / sst
-    return(data.frame(term = rownames(dr), semi_partial_R2 = pmax(sr2, 0),
-                      row.names = NULL))
+    return(structure(data.frame(term = rownames(dr), semi_partial_R2 = pmax(sr2, 0),
+                      row.names = NULL),
+                     class = c("mr_importance", "data.frame"),
+                     method = method))
   }
   if (method == "lmg") {
     .mr_require("relaimpo", "for LMG relative importance")
     return(relaimpo::calc.relimp(m, type = "lmg", rela = TRUE, ...))
   }
   .mr_require("kernelshap", "for SHAP values")
-  X <- stats::model.frame(m)[-1]
+  X <- stats::model.frame(m)[-1]; X <- X[, !names(X) %in% c("(weights)", "(offset)"), drop = FALSE]
   kernelshap::additive_shap(m, X = X, ...)
 }
 

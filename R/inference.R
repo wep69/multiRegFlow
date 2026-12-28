@@ -16,7 +16,7 @@
 #' @export
 mr_inference <- function(x,
                          vcov = c("classical", "HC3", "HC0", "HC1", "HC2",
-                                  "HC4", "HC4m", "HC5", "cluster"),
+                                  "HC4", "HC4m", "HC5", "cluster", "CR2"),
                          cluster = NULL, conf = 0.95) {
   .mr_assert_fit(x)
   if (x$engine != "ols") stop("mr_inference() currently targets OLS fits.", call. = FALSE)
@@ -31,26 +31,33 @@ mr_inference <- function(x,
     clusters <- NA_integer_
   } else {
     .mr_require("sandwich", "for robust covariance estimation")
-    if (vcov == "cluster") {
-      if (is.null(cluster)) stop("Supply `cluster` when vcov = 'cluster'.", call. = FALSE)
+    if (vcov %in% c("cluster", "CR2")) {
+      if (is.null(cluster)) stop("Supply `cluster` when vcov = 'cluster'/'CR2'.", call. = FALSE)
       cl <- cluster
       if (is.character(cluster) && length(cluster) == 1L) {
         if (!cluster %in% names(x$data)) stop("The cluster column was not found in `x$data`.", call. = FALSE)
         cl <- x$data[[cluster]]
       } else if (inherits(cluster, "formula")) {
-        cl <- stats::model.frame(cluster, data = x$data)[[1L]]
+        cl <- stats::model.frame(cluster, data = x$data, na.action = stats::na.pass)[[1L]]
       }
-      mf <- .mr_model_frame(x)
-      if (length(cl) != nrow(x$data)) {
-        stop("`cluster` must have one value per row in the original data.", call. = FALSE)
-      }
-      used <- suppressWarnings(as.integer(rownames(mf)))
-      if (length(used) != nrow(mf) || anyNA(used)) used <- seq_len(nrow(mf))
-      cl_used <- cl[used]
+      # Align by stored used-row positions, never by rownames.
+      if (length(cl) == nrow(x$data)) cl_used <- cl[x$used_rows]
+      else if (length(cl) == length(x$used_rows)) cl_used <- cl
+      else stop("`cluster` must have one value per original row or per used row.", call. = FALSE)
+      if (anyNA(cl_used)) stop("`cluster` has NA among used rows.", call. = FALSE)
       clusters <- length(unique(cl_used))
       if (clusters < 2L) stop("At least two clusters are required.", call. = FALSE)
-      V <- sandwich::vcovCL(m, cluster = cl_used, type = "HC1")
-      df <- max(clusters - 1L, 1L)
+      if (vcov == "CR2") {
+        .mr_require("clubSandwich", "for CR2 cluster-robust inference")
+        V <- clubSandwich::vcovCR(m, cluster = cl_used, type = "CR2")
+        df <- clubSandwich::coef_test(m, vcov = V, test = "Satterthwaite")$df_Satt
+      } else {
+        if (clusters < 10L) warning("Only ", clusters, " clusters: cluster-robust ",
+          "SEs are unreliable; consider vcov = 'CR2' (clubSandwich) or wild ",
+          "cluster bootstrap.", call. = FALSE)
+        V <- sandwich::vcovCL(m, cluster = cl_used, type = "HC1")
+        df <- max(clusters - 1L, 1L)
+      }
     } else {
       V <- sandwich::vcovHC(m, type = vcov)
       df <- stats::df.residual(m)
@@ -64,10 +71,10 @@ mr_inference <- function(x,
   alpha <- 1 - conf
   crit <- stats::qt(1 - alpha / 2, df = df)
 
-  data.frame(
+  structure(data.frame(
     term = names(beta), estimate = unname(beta), std_error = unname(se),
     statistic = unname(stat), df = df, p_value = unname(p),
     conf_low = unname(beta - crit * se), conf_high = unname(beta + crit * se),
     covariance = vcov, clusters = clusters, row.names = NULL
-  )
+  ), class = c("mr_inference", "data.frame"))
 }

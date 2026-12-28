@@ -55,9 +55,34 @@
     calibration_intercept = ci, calibration_slope = cs)
 }
 
-.mr_fold_id <- function(n, v, seed) {
+.mr_with_seed <- function(seed, expr) {
+  if (exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)) {
+    old <- get(".Random.seed", envir = .GlobalEnv, inherits = FALSE)
+    on.exit(assign(".Random.seed", old, envir = .GlobalEnv), add = TRUE)
+  } else {
+    on.exit(if (exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE))
+      rm(".Random.seed", envir = .GlobalEnv), add = TRUE)
+  }
   set.seed(seed)
-  sample(rep(seq_len(v), length.out = n))
+  force(expr)
+}
+
+.mr_fold_id <- function(n, v, seed) {
+  .mr_with_seed(seed, sample(rep(seq_len(v), length.out = n)))
+}
+
+# Resolve weights/offset/subset supplied as vector, column name or formula
+.mr_resolve_vector <- function(v, data, arg) {
+  if (is.null(v)) return(NULL)
+  if (is.character(v) && length(v) == 1L) {
+    if (!v %in% names(data)) stop("`", arg, "` column was not found in `data`.", call. = FALSE)
+    return(data[[v]])
+  }
+  if (inherits(v, "formula")) {
+    mf <- stats::model.frame(v, data = data, na.action = stats::na.pass)
+    return(mf[[1L]])
+  }
+  v
 }
 
 .mr_bp_test <- function(model) {
@@ -118,18 +143,13 @@
 }
 
 .mr_condition <- function(X) {
+  # Belsley-Kuh-Welsch: columns (intercept included by caller) scaled to
+  # unit length, NOT centred; thresholds 15/30 refer to this scaling.
   X <- as.matrix(X)
-  if (ncol(X) < 2L) {
-    return(list(condition_index = stats::setNames(1, colnames(X)),
-                variance_decomposition = matrix(
-                  1, nrow = ncol(X), ncol = 1,
-                  dimnames = list(colnames(X), "Dim1")
-                ),
-                singular_values = 1))
-  }
-  Xs <- scale(X)
-  keep <- apply(Xs, 2, function(z) stats::sd(z, na.rm = TRUE) > 0)
-  Xs <- Xs[, keep, drop = FALSE]
+  storage.mode(X) <- "double"
+  norms <- sqrt(colSums(X^2))
+  keep <- is.finite(norms) & norms > 0
+  Xs <- sweep(X[, keep, drop = FALSE], 2, norms[keep], "/")
   sv <- svd(Xs)
   d <- pmax(sv$d, .Machine$double.eps)
   ci <- max(d) / d
@@ -137,11 +157,43 @@
   prop <- phi / rowSums(phi)
   rownames(prop) <- colnames(Xs)
   colnames(prop) <- paste0("Dim", seq_len(ncol(prop)))
-  list(
-    condition_index = stats::setNames(ci, paste0("Dim", seq_along(ci))),
-    variance_decomposition = prop,
-    singular_values = d
-  )
+  list(condition_index = stats::setNames(ci, paste0("Dim", seq_along(ci))),
+       variance_decomposition = prop, singular_values = d,
+       scaling = "Belsley unit-length, uncentred, intercept included")
+}
+
+# Fox-Monette GVIF per term from coefficient covariance (intercept excluded)
+.mr_gvif <- function(model) {
+  tt <- stats::terms(model)
+  labs <- attr(tt, "term.labels")
+  assignv <- attr(stats::model.matrix(model), "assign")
+  V <- tryCatch(stats::vcov(model), error = function(e) NULL)
+  if (is.null(V) || length(labs) == 0L) {
+    return(data.frame(term = labs, df = NA_integer_, GVIF = NA_real_,
+                      GVIF_adj = NA_real_, stringsAsFactors = FALSE))
+  }
+  keep <- assignv > 0 & is.finite(diag(V))
+  # map kept columns to term index
+  idx <- which(keep)
+  if (!length(idx)) return(data.frame(term = labs, df = 0L, GVIF = NA_real_,
+                                      GVIF_adj = NA_real_))
+  R <- stats::cov2cor(V[idx, idx, drop = FALSE])
+  term_of <- assignv[idx]
+  detR <- det(R)
+  rows <- lapply(seq_along(labs), function(t) {
+    sel <- which(term_of == t)
+    df <- length(sel)
+    if (df == 0L || !is.finite(detR) || detR <= 0) {
+      return(data.frame(term = labs[t], df = df, GVIF = NA_real_,
+                        GVIF_adj = NA_real_, stringsAsFactors = FALSE))
+    }
+    gv <- det(R[sel, sel, drop = FALSE]) *
+      det(R[-sel, -sel, drop = FALSE]) / detR
+    if (length(sel) == nrow(R)) gv <- 1
+    data.frame(term = labs[t], df = df, GVIF = gv,
+               GVIF_adj = gv^(1 / (2 * df)), stringsAsFactors = FALSE)
+  })
+  do.call(rbind, rows)
 }
 
 .mr_cor_pairs <- function(X) {
@@ -164,10 +216,23 @@
   out[order(-out$abs_correlation), , drop = FALSE]
 }
 
-.mr_engine_predict <- function(object, newdata, ...) {
+.mr_engine_predict <- function(object, newdata, offset_new = NULL, ...) {
   eng <- object$engine
   if (eng %in% c("ols", "robust", "gam")) {
-    return(as.numeric(stats::predict(object$model, newdata = newdata, ...)))
+    m <- object$model
+    has_off <- !is.null(object$offset_used)
+    if (has_off && !is.null(m$call)) m$call$offset <- NULL
+    pr <- as.numeric(stats::predict(m, newdata = newdata, ...))
+    if (has_off) {
+      if (is.null(offset_new)) {
+        warning("Offset present but `offset_new` not supplied for newdata; ",
+                "predictions exclude the offset (never guessed from ",
+                "length coincidence).", call. = FALSE)
+        offset_new <- 0
+      }
+      pr <- pr + offset_new
+    }
+    return(pr)
   }
   if (eng == "quantile") {
     pr <- stats::predict(object$model, newdata = newdata, ...)
@@ -180,21 +245,32 @@
   stop("Prediction is not implemented for this engine.", call. = FALSE)
 }
 
-.mr_refit <- function(x, data) {
-  args <- c(
-    list(formula = x$formula, data = data, goal = x$goal,
-         engine = x$engine, tau = x$tau),
-    x$backend_args
-  )
+# Refit on a subset of the USED rows (positions in x$used_rows), carrying
+# weights/offset with the rows. `rows` indexes used observations.
+.mr_refit <- function(x, rows = NULL, data = NULL) {
+  if (!is.null(data)) {  # legacy: data already the training frame
+    args <- c(list(formula = x$formula, data = data, goal = x$goal,
+                   engine = x$engine, tau = x$tau), x$backend_args)
+    return(do.call(mr_fit, args))
+  }
+  if (is.null(rows)) rows <- seq_along(x$used_rows)
+  d <- x$data[x$used_rows[rows], , drop = FALSE]
+  w <- if (!is.null(x$weights_used)) x$weights_used[rows] else NULL
+  o <- if (!is.null(x$offset_used)) x$offset_used[rows] else NULL
+  args <- c(list(formula = x$formula, data = d, goal = x$goal,
+                 engine = x$engine, tau = x$tau, weights = w, offset = o),
+            x$backend_args)
   do.call(mr_fit, args)
 }
+
+.mr_used_data <- function(x) x$data[x$used_rows, , drop = FALSE]
 
 .mr_md_table <- function(x, digits = 4) {
   if (!is.data.frame(x)) x <- as.data.frame(x)
   if (nrow(x) == 0L) return(character())
   y <- x
   y[] <- lapply(y, function(z) {
-    if (is.numeric(z)) format(round(z, digits), trim = TRUE, scientific = FALSE) else as.character(z)
+    if (is.numeric(z)) formatC(z, format = "g", digits = digits) else as.character(z)
   })
   header <- paste0("| ", paste(names(y), collapse = " | "), " |")
   sep <- paste0("| ", paste(rep("---", ncol(y)), collapse = " | "), " |")

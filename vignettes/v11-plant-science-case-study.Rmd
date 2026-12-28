@@ -12,6 +12,8 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height
 library(multiRegFlow)
 ```
 
+*Package version: multiRegFlow 0.3.0.*
+
 ## Scientific setting
 
 The synthetic `plant_growth` dataset links biomass to morphological and
@@ -106,14 +108,21 @@ if (requireNamespace("marginaleffects", quietly = TRUE)) {
 ## Robust-regression sensitivity
 
 ```{r}
-rob <- mr_fit(
-  biomass_g ~ leaf_area_cm2 + chlorophyll_spad + leaf_N_pct +
-    stomatal_conductance + plant_height_cm + root_mass_g +
-    specific_leaf_area_cm2_g,
-  d,
-  engine = "robust"
-)
-cbind(OLS = coef(fit), Robust = coef(rob))
+# Robust regression delegates to the Suggests backend robustbase; guarded
+# like the other optional backends in these vignettes.
+if (requireNamespace("robustbase", quietly = TRUE)) {
+  rob <- mr_fit(
+    biomass_g ~ leaf_area_cm2 + chlorophyll_spad + leaf_N_pct +
+      stomatal_conductance + plant_height_cm + root_mass_g +
+      specific_leaf_area_cm2_g,
+    d,
+    engine = "robust"
+  )
+  cbind(OLS = coef(fit), Robust = coef(rob))
+} else {
+  message("Skipped: robust regression requires Suggests package ",
+          "'robustbase', not installed.")
+}
 ```
 
 Large changes suggest that a small number of observations may be influential.

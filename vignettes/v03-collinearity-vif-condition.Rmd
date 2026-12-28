@@ -12,6 +12,8 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height
 library(multiRegFlow)
 ```
 
+*Package version: multiRegFlow 0.3.0.*
+
 ## Collinearity is not merely a threshold problem
 
 In agronomy, correlated predictors are often expected. Soil organic matter,
@@ -110,12 +112,18 @@ automatic replacement for the prespecified OLS estimand.
 
 ## Compare selection stability
 
-```{r, eval=FALSE}
+```{r}
+# Stability selection delegates to the Suggests backends stabs + glmnet;
+# the chunk runs whenever both are installed and is skipped, with this
+# declared guard, otherwise.
 if (requireNamespace("stabs", quietly = TRUE) &&
     requireNamespace("glmnet", quietly = TRUE)) {
   stab <- mr_select(fit, "stability", cutoff = 0.75, PFER = 1)
   stab$selected
   sort(stab$selection_probabilities, decreasing = TRUE)
+} else {
+  message("Skipped: stability selection requires Suggests packages ",
+          "'stabs' and 'glmnet', not installed.")
 }
 ```
 

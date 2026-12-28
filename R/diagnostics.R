@@ -23,7 +23,7 @@ mr_diagnose <- function(x) {
   rank_def <- m$rank < length(stats::coef(m))
   p_eff <- m$rank - 1L
   n <- stats::nobs(m)
-  list(
+  structure(list(
     goal = x$goal,
     fit = c(n = n, p = length(stats::coef(m)) - 1L,
             effective_rank = m$rank, residual_df = stats::df.residual(m),
@@ -38,6 +38,11 @@ mr_diagnose <- function(x) {
     specification = reset,
     influence = c(max_hat = max(h), max_cooks_distance = max(cd),
                   n_cook_gt_4_over_n = sum(cd > 4 / length(cd))),
+    plot_data = data.frame(original_row = x$used_rows,
+                           fitted = stats::fitted(m), residual = r,
+                           rstandard = stats::rstandard(m),
+                           leverage = h, cooks_distance = cd,
+                           row.names = NULL),
     note = if (x$goal == "explanation") {
       paste("Interpret diagnostics jointly. Normality is mainly relevant to exact",
             "small-sample inference; heteroscedasticity can often be addressed",
@@ -46,7 +51,7 @@ mr_diagnose <- function(x) {
       paste("Diagnostics describe model adequacy, but predictive performance must",
             "be evaluated with observations not used to fit the model.")
     }
-  )
+  ), class = "mr_diagnostics")
 }
 
 #' Influence diagnostics
@@ -74,8 +79,9 @@ mr_influence <- function(x) {
   cook_thr <- 4 / n
   dff_thr <- 2 * sqrt(p / n)
   db_thr <- 2 / sqrt(n)
-  data.frame(
+  structure(data.frame(
     row = seq_len(n),
+    original_row = x$used_rows,
     fitted = stats::fitted(m),
     residual = stats::residuals(m),
     rstandard = stats::rstandard(m),
@@ -89,7 +95,7 @@ mr_influence <- function(x) {
     flag_dffits = abs(dff) > dff_thr,
     flag_dfbeta = maxdb > db_thr,
     row.names = NULL
-  )
+  ), class = c("mr_influence", "data.frame"))
 }
 
 #' Multicollinearity diagnostics
@@ -105,31 +111,28 @@ mr_influence <- function(x) {
 mr_collinearity <- function(x) {
   .mr_assert_fit(x)
   if (x$engine != "ols") stop("mr_collinearity() currently targets OLS fits.", call. = FALSE)
-  xy <- .mr_xy(x)
-  X <- xy$X
-  vif <- .mr_vif_numeric(as.data.frame(X))
+  X <- stats::model.matrix(x$model)  # intercept included for Belsley scaling
+  gv <- .mr_gvif(x$model)
+  vif <- data.frame(term = gv$term, df = gv$df, VIF = gv$GVIF,
+                    GVIF = gv$GVIF, GVIF_adj = gv$GVIF_adj,
+                    tolerance = 1 / gv$GVIF,
+                    flag_vif5 = gv$GVIF_adj^2 >= 5, flag_vif10 = gv$GVIF_adj^2 >= 10,
+                    stringsAsFactors = FALSE)
   cond <- .mr_condition(X)
   perf <- NULL
   if (requireNamespace("performance", quietly = TRUE)) {
     perf <- tryCatch(performance::check_collinearity(x$model), error = function(e) NULL)
   }
-  ci_tbl <- data.frame(
-    dimension = names(cond$condition_index),
+  ci_tbl <- data.frame(dimension = names(cond$condition_index),
     condition_index = unname(cond$condition_index),
     flag_ci15 = unname(cond$condition_index) >= 15,
-    flag_ci30 = unname(cond$condition_index) >= 30,
-    row.names = NULL
-  )
-  list(
-    VIF = vif,
-    condition_index = ci_tbl,
-    variance_decomposition = cond$variance_decomposition,
-    correlations = .mr_cor_pairs(as.data.frame(X)),
-    performance = perf,
-    interpretation = paste(
-      "VIF, condition indices, variance-decomposition proportions and the",
-      "scientific role of correlated predictors should be interpreted together.",
-      "A variable is never removed automatically because a threshold is exceeded."
-    )
-  )
+    flag_ci30 = unname(cond$condition_index) >= 30, row.names = NULL)
+  structure(list(VIF = vif, condition_index = ci_tbl,
+       variance_decomposition = cond$variance_decomposition,
+       correlations = .mr_cor_pairs(as.data.frame(X[, colnames(X) != "(Intercept)", drop = FALSE])),
+       performance = perf, condition_scaling = cond$scaling,
+       interpretation = paste("GVIF is per term (Fox-Monette); GVIF_adj =",
+         "GVIF^(1/(2df)) is comparable to sqrt(VIF). Condition indices use",
+         "Belsley unit-length uncentred scaling with intercept. A variable",
+         "is never removed automatically because a threshold is exceeded.")), class = "mr_collinearity")
 }

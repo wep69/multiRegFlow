@@ -29,7 +29,8 @@ predictive validation, relative importance and flexible alternatives.
 \usage{
 mr_fit(formula, data, goal = c("explanation", "prediction"),
        engine = c("ols", "robust", "quantile", "kernel", "gam"),
-       tau = 0.5, ...)
+       tau = 0.5, weights = NULL, subset = NULL,
+       offset = NULL, ...)
 mr_diagnose(x)
 mr_influence(x)
 mr_collinearity(x)
@@ -39,14 +40,19 @@ mr_select(x, method = c("aic", "bic", "best_subset", "lasso",
 mr_regularize(x, method = c("ridge", "lasso", "elastic_net"),
               alpha = 0.5, lambda = c("1se", "min"),
               nfolds = 10, seed = 123, ...)
-mr_bootstrap(x, R = 999, type = c("pairs", "residual", "wild"),
+mr_bootstrap(x, R = 999,
+             type = c("pairs", "residual", "wild", "cluster",
+                      "wild_cluster"),
              seed = 123, conf = 0.95,
-             interval = c("percentile", "basic", "normal"))
-mr_validate(x, v = 10, repeats = 5, seed = 123)
+             interval = c("percentile", "basic", "normal", "bca",
+                          "studentized"),
+             cluster = NULL)
+mr_validate(x, v = 10, repeats = 5, seed = 123, groups = NULL,
+            strata = NULL)
 mr_importance(x, method = c("standardized", "partial_r2",
               "semi_partial_r2", "lmg", "shap"), ...)
 mr_inference(x, vcov = c("classical", "HC3", "HC0", "HC1", "HC2",
-             "HC4", "HC4m", "HC5", "cluster"), cluster = NULL,
+             "HC4", "HC4m", "HC5", "cluster", "CR2"), cluster = NULL,
              conf = 0.95)
 mr_effects(x, variables = NULL, ...)
 mr_quantile(x, tau = c(0.1, 0.25, 0.5, 0.75, 0.9), ...)
@@ -58,7 +64,7 @@ mr_example_data(name = c("soil_fertility", "plant_growth",
                          "agronomy_collinear", "irrigation_nonlinear",
                          "agronomy_heteroskedastic"))
 mr_report(x, file = NULL, vcov = c("auto", "classical", "HC3"),
-          validation = NULL, v = 5, repeats = 3, seed = 123)
+          validation = NULL, v = 5, repeats = 3, seed = 123, bayes = NULL)
 }
 \arguments{
 \item{formula}{A model formula with a numeric response.}
@@ -70,6 +76,7 @@ mr_report(x, file = NULL, vcov = c("auto", "classical", "HC3"),
 \item{method}{Method-specific option.}
 \item{alpha}{Elastic-net mixing parameter.}
 \item{keep}{Terms that must remain in stepwise search.}
+\item{bayes}{Optional \code{mr_bayes} object for the same fit; adds a Bayesian section.}
 \item{seed}{Random seed used by resampling or cross-validation methods.}
 \item{lambda}{Cross-validation rule used to select lambda.}
 \item{nfolds}{Number of folds for penalized regression.}
@@ -85,6 +92,11 @@ mr_report(x, file = NULL, vcov = c("auto", "classical", "HC3"),
 \item{name}{Name of a frozen synthetic teaching dataset.}
 \item{validation}{Whether to compute out-of-fold validation.}
 \item{file}{Optional Markdown output path.}
+\item{weights}{Case weights carried in every refit.}
+\item{subset}{Row subset carried in every refit.}
+\item{offset}{Offset carried in every refit.}
+\item{groups}{Group vector/column/formula held out whole in CV.}
+\item{strata}{Stratification vector/column/formula for CV folds.}
 \item{...}{Additional arguments passed to a backend.}
 }
 \value{
@@ -99,6 +111,13 @@ inferential procedure justify stronger claims. Collinearity is evaluated jointly
 using VIF/tolerance, condition indices, variance-decomposition proportions and
 scientific context; variables are not automatically deleted based on a single
 threshold. Predictive claims are evaluated with out-of-fold predictions.
+}
+\seealso{
+\code{\link{mr_table}} for tidy/glance results and tables,
+\code{\link{mr_plot}} for graphics and resampling diagnostics,
+\code{\link{mr_bayes}} for the Bayesian workflow and
+\code{\link{mr_conformal}} for conformal intervals, equivalence,
+sensitivity and stacking.
 }
 \examples{
 ## ------------------------------------------------------------------
@@ -208,8 +227,8 @@ if (requireNamespace("quantreg", quietly = TRUE)) {
   mr_quantile(fit_het, tau = 0.75)
 }
 
-## mr_kernel(): three documented examples
-\dontrun{
+## mr_kernel(): three examples (optional np backend, in Suggests;
+## the calls run whenever np is installed)
 if (requireNamespace("np", quietly = TRUE)) {
   base1 <- mr_fit(yield_t_ha ~ irrigation_mm + N_rate_kg_ha, nl)
   base2 <- mr_fit(yield_t_ha ~ irrigation_mm + mean_temp_C, nl)
@@ -217,7 +236,6 @@ if (requireNamespace("np", quietly = TRUE)) {
   mr_kernel(base1)
   mr_kernel(base2)
   mr_kernel(base3, bwmethod = "cv.aic")
-}
 }
 
 ## mr_compare(): three examples

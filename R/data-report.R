@@ -39,7 +39,8 @@ mr_example_data <- function(name = c("soil_fertility", "plant_growth",
 #' @return Invisibly, the Markdown text.
 #' @export
 mr_report <- function(x, file = NULL, vcov = c("auto", "classical", "HC3"),
-                      validation = NULL, v = 5, repeats = 3, seed = 123) {
+                      validation = NULL, v = 5, repeats = 3, seed = 123,
+                      bayes = NULL) {
   .mr_assert_fit(x)
   if (x$engine != "ols") stop("mr_report() currently starts from an OLS reference fit.", call. = FALSE)
   vcov <- match.arg(vcov)
@@ -71,12 +72,12 @@ mr_report <- function(x, file = NULL, vcov = c("auto", "classical", "HC3"),
     paste0("- AIC: ", round(dg$fit["AIC"], 2)),
     paste0("- BIC: ", round(dg$fit["BIC"], 2)), "",
     "## Diagnostic screens", "",
-    paste0("- Breusch-Pagan p-value: ", signif(dg$heteroscedasticity["p.value"], 4)),
-    paste0("- Fitted-value-power specification p-value: ", signif(dg$specification["p.value"], 4)),
-    paste0("- Shapiro-Wilk p-value: ", signif(dg$residuals["shapiro_p"], 4)),
+    paste0("- Breusch-Pagan p-value: ", mr_format_p(unname(dg$heteroscedasticity["p.value"]))),
+    paste0("- Fitted-value-power specification p-value: ", mr_format_p(unname(dg$specification["p.value"]))),
+    paste0("- Shapiro-Wilk p-value: ", mr_format_p(unname(dg$residuals["shapiro_p"]))),
     "",
     paste0("## Coefficient inference (", vcov_use, ")"), "",
-    .mr_md_table(inf[, c("term", "estimate", "std_error", "p_value", "conf_low", "conf_high")]), "",
+    .mr_md_table(data.frame(term = inf$term, estimate = inf$estimate, std_error = inf$std_error, p_value = mr_format_p(inf$p_value), conf_low = inf$conf_low, conf_high = inf$conf_high)), "",
     "## Collinearity", "",
     .mr_md_table(vif_show), "",
     "## Most influential observations for inspection", "",
@@ -91,6 +92,26 @@ mr_report <- function(x, file = NULL, vcov = c("auto", "classical", "HC3"),
   if (do_val) {
     val <- mr_validate(x, v = v, repeats = repeats, seed = seed)
     lines <- c(lines, "## Out-of-fold validation", "", .mr_md_table(val$summary), "")
+  }
+  if (!is.null(bayes)) {
+    if (!inherits(bayes, "mr_bayes"))
+      stop("`bayes` must be an mr_bayes object.", call. = FALSE)
+    y_fit <- as.numeric(stats::model.response(.mr_model_frame(x)))
+    if (!isTRUE(all.equal(bayes$y, y_fit)))
+      stop("`bayes` does not correspond to this mr_fit (different ",
+           "response observations).", call. = FALSE)
+    bs <- bayes$summary[, c("term", "median", "sd", "hdi95_low",
+                            "hdi95_high", "et95_low", "et95_high", "pd",
+                            "ess_bulk", "rhat")]
+    lines <- c(lines, "## Bayesian analysis (declared prior)", "",
+               .mr_md_table(bs), "",
+               paste0("Sigma median: ",
+                      round(attr(bayes$summary, "sigma_median"), 4),
+                      ". Converged: ", bayes$converged, "."),
+               bayes$note, "")
+    if (length(bayes$flags))
+      lines <- c(lines, paste0("FLAGS: ",
+                               paste(bayes$flags, collapse = "; ")), "")
   }
   lines <- c(lines,
              "## Interpretation note", "",

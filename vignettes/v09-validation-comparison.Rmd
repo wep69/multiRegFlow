@@ -12,6 +12,8 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height
 library(multiRegFlow)
 ```
 
+*Package version: multiRegFlow 0.3.0.*
+
 ## Training fit is not predictive validation
 
 A model evaluated on the same observations used to estimate its coefficients
@@ -129,15 +131,22 @@ ols <- mr_fit(
   coll,
   goal = "prediction"
 )
-rob <- mr_fit(
-  yield_t_ha ~ N_rate_kg_ha + season_rain_mm + soil_mineral_N_mg_kg,
-  coll,
-  engine = "robust",
-  goal = "prediction"
-)
-cmp3 <- mr_compare(OLS = ols, robust = rob,
-                   v = 5, repeats = 3, seed = 62)
-cmp3$prediction
+# Robust regression delegates to the Suggests backend robustbase; guarded
+# like the other optional backends in these vignettes.
+if (requireNamespace("robustbase", quietly = TRUE)) {
+  rob <- mr_fit(
+    yield_t_ha ~ N_rate_kg_ha + season_rain_mm + soil_mineral_N_mg_kg,
+    coll,
+    engine = "robust",
+    goal = "prediction"
+  )
+  cmp3 <- mr_compare(OLS = ols, robust = rob,
+                     v = 5, repeats = 3, seed = 62)
+  cmp3$prediction
+} else {
+  message("Skipped: robust comparison requires Suggests package ",
+          "'robustbase', not installed.")
+}
 ```
 
 Robust regression can improve prediction when extreme observations distort OLS,

@@ -12,6 +12,8 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height
 library(multiRegFlow)
 ```
 
+*Package version: multiRegFlow 0.3.0.*
+
 ## 1. Begin with the scientific question
 
 Multiple regression is most useful when the model is connected to a scientific
@@ -192,10 +194,19 @@ Stability selection uses repeated subsampling with a selection procedure and is
 especially valuable when the question is whether a predictor is repeatedly
 selected rather than merely selected once.
 
-```{r, eval=FALSE}
-st <- mr_select(fit_coll, method = "stability", cutoff = 0.75, PFER = 1)
-st$selected
-st$selection_probabilities
+```{r}
+# Stability selection delegates to the Suggests backends stabs + glmnet;
+# the chunk runs whenever both are installed and is skipped, with this
+# declared guard, otherwise.
+if (requireNamespace("stabs", quietly = TRUE) &&
+    requireNamespace("glmnet", quietly = TRUE)) {
+  st <- mr_select(fit_coll, method = "stability", cutoff = 0.75, PFER = 1)
+  st$selected
+  st$selection_probabilities
+} else {
+  message("Skipped: stability selection requires Suggests packages ",
+          "'stabs' and 'glmnet', not installed.")
+}
 ```
 
 ## 8. Regularization for correlated predictors
@@ -331,9 +342,17 @@ summary(gam_nl)
 Kernel regression is more flexible but can become difficult to interpret in
 higher dimensions. Its bandwidth selection can also be computationally costly.
 
-```{r, eval=FALSE}
-ker_nl <- mr_kernel(lin_nl)
-ker_nl$bandwidth
+```{r}
+# Kernel regression delegates to the Suggests backend np; the chunk runs
+# whenever np is installed and is skipped, with this declared guard,
+# otherwise (bandwidth selection can also be computationally costly).
+if (requireNamespace("np", quietly = TRUE)) {
+  ker_nl <- mr_kernel(lin_nl)
+  ker_nl$bandwidth
+} else {
+  message("Skipped: kernel regression requires Suggests package 'np', ",
+          "not installed.")
+}
 ```
 
 ## 13. Quantile regression for low- and high-response conditions

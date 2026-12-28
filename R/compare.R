@@ -32,7 +32,8 @@ mr_compare <- function(..., validation = TRUE, v = 10, repeats = 3, seed = 123) 
       R2 <- if (!is.null(sm$r.sq)) sm$r.sq else NA_real_
       adj <- if (!is.null(sm$dev.expl)) sm$dev.expl else NA_real_
     }
-    data.frame(model = nms[i], engine = z$engine,
+    data.frame(model = nms[i], engine = z$engine, n = z$n,
+               response = z$response_expr,
                AIC = AICv, BIC = BICv, R2_or_gam_R2 = R2,
                adjusted_R2_or_deviance_explained = adj)
   })
@@ -57,13 +58,26 @@ mr_compare <- function(..., validation = TRUE, v = 10, repeats = 3, seed = 123) 
     pred <- do.call(rbind, pred_list)
     rownames(pred) <- NULL
   }
-  list(
-    inference = do.call(rbind, infer),
+  infer <- do.call(rbind, infer)
+  same_resp <- length(unique(infer$response)) == 1L
+  same_n <- length(unique(infer$n)) == 1L
+  same_w <- length(unique(vapply(xs, function(z)
+    if (is.null(z$weights_used)) "none" else paste(signif(z$weights_used, 8), collapse = ","), ""))) == 1L
+  aic_comparable <- same_resp && same_n && same_w &&
+    all(vapply(xs, function(z) z$engine, "") %in% c("ols", "gam", "robust"))
+  if (!aic_comparable) warning("AIC/BIC are NOT comparable across these models (",
+    paste(c(if (!same_resp) "different response scale",
+            if (!same_n) "different n",
+            if (!same_w) "different weights"), collapse = "; "),
+    "); aic_comparable = FALSE.", call. = FALSE)
+  infer$aic_comparable <- aic_comparable
+  structure(list(
+    inference = infer, aic_comparable = aic_comparable,
     prediction = pred,
     note = paste("AIC/BIC and in-sample fit describe fitted models; predictive",
                  "metrics are computed from out-of-fold predictions and are",
                  "reported separately.")
-  )
+  ), class = "mr_comparison")
 }
 
 #' Methodological recommendations
@@ -79,7 +93,7 @@ mr_recommend <- function(x) {
   if (x$engine != "ols") stop("mr_recommend() currently starts from an OLS reference fit.", call. = FALSE)
   dg <- mr_diagnose(x)
   co <- mr_collinearity(x)
-  maxvif <- suppressWarnings(max(co$VIF$VIF, na.rm = TRUE))
+  maxvif <- suppressWarnings(max(co$VIF$GVIF_adj^2, na.rm = TRUE))
   if (!is.finite(maxvif)) maxvif <- NA_real_
   bp_p <- unname(dg$heteroscedasticity["p.value"])
   spec_p <- unname(dg$specification["p.value"])
@@ -125,7 +139,7 @@ mr_recommend <- function(x) {
     add("selection", "The declared goal is explanation/inference.",
         "Treat automated selection as exploratory; prioritize prespecified scientific terms, effect sizes and uncertainty.", "high")
   }
-  do.call(rbind, rows)
+  structure(do.call(rbind, rows), class = c("mr_recommendations", "data.frame"))
 }
 
 #' Package capabilities

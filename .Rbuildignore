@@ -6,3 +6,8 @@
 ^cheatsheets$
 ^_pkgdown\.yml$
 ^docs$
+^tutorial$
+^build$
+^LOCAL_VALIDATION\.md$
+^VALIDATION_STATUS\.md$
+^figs$

@@ -12,6 +12,8 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height
 library(multiRegFlow)
 ```
 
+*Package version: multiRegFlow 0.3.0.*
+
 ## Alternatives should answer a diagnosed problem
 
 A flexible model is not automatically better than OLS. Different alternatives
@@ -34,13 +36,20 @@ ols_soil <- mr_fit(
     season_rain_mm,
   soil
 )
-rob_soil <- mr_fit(
-  yield_t_ha ~ soil_pH + organic_matter_pct + available_P_mg_dm3 +
-    season_rain_mm,
-  soil,
-  engine = "robust"
-)
-cbind(OLS = coef(ols_soil), Robust = coef(rob_soil))
+# Robust regression delegates to the Suggests backend robustbase; guarded
+# like the other optional backends in this vignette.
+if (requireNamespace("robustbase", quietly = TRUE)) {
+  rob_soil <- mr_fit(
+    yield_t_ha ~ soil_pH + organic_matter_pct + available_P_mg_dm3 +
+      season_rain_mm,
+    soil,
+    engine = "robust"
+  )
+  cbind(OLS = coef(ols_soil), Robust = coef(rob_soil))
+} else {
+  message("Skipped: robust regression requires Suggests package ",
+          "'robustbase', not installed.")
+}
 ```
 
 Robust regression is best interpreted as a sensitivity analysis when unusual
@@ -51,13 +60,18 @@ valid observations simply because they disagree with the dominant trend.
 
 ```{r}
 plant <- mr_example_data("plant_growth")
-rob_plant <- mr_fit(
-  biomass_g ~ leaf_area_cm2 + chlorophyll_spad + leaf_N_pct +
-    stomatal_conductance + plant_height_cm,
-  plant,
-  engine = "robust"
-)
-summary(rob_plant)
+if (requireNamespace("robustbase", quietly = TRUE)) {
+  rob_plant <- mr_fit(
+    biomass_g ~ leaf_area_cm2 + chlorophyll_spad + leaf_N_pct +
+      stomatal_conductance + plant_height_cm,
+    plant,
+    engine = "robust"
+  )
+  summary(rob_plant)
+} else {
+  message("Skipped: robust regression requires Suggests package ",
+          "'robustbase', not installed.")
+}
 ```
 
 ## Quantile regression: low, median and high yield
@@ -137,38 +151,62 @@ summary(gam2)
 
 Kernel regression is useful when the functional form is difficult to specify.
 Bandwidth selection is part of the model and can be computationally expensive.
-The following three examples are kept unevaluated during vignette building to
-avoid long package-installation times; the package validation script executes
-them separately.
+Kernel regression delegates to the Suggests backend `np`. The following
+three examples run whenever `np` is installed and are skipped, with a
+declared guard in each chunk, otherwise; bandwidth selection can also be
+computationally costly, which is a further reason not to force `np` as a
+hard dependency for vignette building.
 
-```{r, eval=FALSE}
-ker1 <- mr_kernel(lin)
-ker1$bandwidth
+```{r}
+if (requireNamespace("np", quietly = TRUE)) {
+  ker1 <- mr_kernel(lin)
+  ker1$bandwidth
+} else {
+  message("Skipped: kernel regression requires Suggests package 'np', ",
+          "not installed.")
+}
 ```
 
-```{r, eval=FALSE}
-lin_two <- mr_fit(yield_t_ha ~ irrigation_mm + N_rate_kg_ha, nl)
-ker2 <- mr_kernel(lin_two)
-ker2$model
+```{r}
+if (requireNamespace("np", quietly = TRUE)) {
+  lin_two <- mr_fit(yield_t_ha ~ irrigation_mm + N_rate_kg_ha, nl)
+  ker2 <- mr_kernel(lin_two)
+  ker2$model
+} else {
+  message("Skipped: kernel regression requires Suggests package 'np', ",
+          "not installed.")
+}
 ```
 
-```{r, eval=FALSE}
-lin_temp <- mr_fit(yield_t_ha ~ irrigation_mm + mean_temp_C, nl)
-ker3 <- mr_kernel(lin_temp, bwmethod = "cv.aic")
-ker3$bandwidth
+```{r}
+if (requireNamespace("np", quietly = TRUE)) {
+  lin_temp <- mr_fit(yield_t_ha ~ irrigation_mm + mean_temp_C, nl)
+  ker3 <- mr_kernel(lin_temp, bwmethod = "cv.aic")
+  ker3$bandwidth
+} else {
+  message("Skipped: kernel regression requires Suggests package 'np', ",
+          "not installed.")
+}
 ```
 
 ## Compare OLS, GAM and kernel out of sample
 
-```{r, eval=FALSE}
-ker_fit <- mr_fit(
-  yield_t_ha ~ irrigation_mm + N_rate_kg_ha + mean_temp_C,
-  nl,
-  engine = "kernel",
-  goal = "prediction"
-)
-mr_compare(linear = lin, gam = gam1, kernel = ker_fit,
-           v = 5, repeats = 3, seed = 91)$prediction
+```{r}
+# Same declared Suggests guard as above: the kernel arm of the comparison
+# needs the np backend.
+if (requireNamespace("np", quietly = TRUE)) {
+  ker_fit <- mr_fit(
+    yield_t_ha ~ irrigation_mm + N_rate_kg_ha + mean_temp_C,
+    nl,
+    engine = "kernel",
+    goal = "prediction"
+  )
+  mr_compare(linear = lin, gam = gam1, kernel = ker_fit,
+             v = 5, repeats = 3, seed = 91)$prediction
+} else {
+  message("Skipped: kernel comparison requires Suggests package 'np', ",
+          "not installed.")
+}
 ```
 
 The comparison must use out-of-fold predictions. A flexible model can always

@@ -15,5 +15,11 @@ established R packages whenever possible. The central design principle is to
 separate explanation from prediction and to preserve an auditable record of
 statistical decisions.
 }
+\seealso{
+\code{\link{multiRegFlow}} for the core workflow,
+\code{\link{mr_table}}, \code{\link{mr_plot}},
+\code{\link{mr_bayes}} and \code{\link{mr_conformal}} for tables,
+graphics, the Bayesian workflow and conformal/equivalence tools.
+}
 \author{Walter Esfrain Pereira and Magali Haidee Pereira Martinez}
 \keyword{package}

@@ -23,21 +23,18 @@ mr_select <- function(x, method = c("aic", "bic", "best_subset", "lasso",
   method <- match.arg(method)
   lambda <- match.arg(lambda)
   if (method %in% c("aic", "bic")) {
-    d_step <- x$data
-    f_step <- x$formula
-    environment(f_step) <- environment()
-    m <- stats::lm(f_step, data = d_step)
+    m <- x$model  # already carries weights/subset/offset/transformed response
     lower <- if (is.null(keep) || length(keep) == 0L) {
-      stats::as.formula(paste(x$response, "~ 1"))
+      stats::as.formula(paste(x$response_expr, "~ 1"), env = environment(x$formula))
     } else {
       missing_keep <- setdiff(keep, attr(stats::terms(m), "term.labels"))
       if (length(missing_keep)) {
         stop("Terms in `keep` were not found in the fitted model: ",
              paste(missing_keep, collapse = ", "), call. = FALSE)
       }
-      stats::reformulate(keep, response = x$response)
+      stats::reformulate(keep, response = x$response_expr, env = environment(x$formula))
     }
-    upper <- f_step
+    upper <- x$formula
     k <- if (method == "aic") 2 else log(stats::nobs(m))
     fit <- stats::step(m, scope = list(lower = lower, upper = upper),
                        direction = "both", k = k, trace = 0)
@@ -45,13 +42,18 @@ mr_select <- function(x, method = c("aic", "bic", "best_subset", "lasso",
       list(method = method, model = fit,
            selected = attr(stats::terms(fit), "term.labels"),
            criterion = if (method == "aic") stats::AIC(fit) else stats::BIC(fit),
-           trace = fit$anova, keep = keep),
+           trace = fit$anova, keep = keep,
+           post_selection_note = paste("Exploratory selection: naive p-values/CIs",
+             "from the selected model are invalid post-selection; use data",
+             "splitting or selective inference for confirmatory claims.")),
       class = "mr_selection"
     ))
   }
   if (method == "best_subset") {
     .mr_require("leaps", "for best-subset selection")
-    rs <- leaps::regsubsets(x$formula, data = x$data,
+    if (!is.null(x$offset_used)) stop("best_subset does not support offset; declared, not ignored.", call. = FALSE)
+    rs <- leaps::regsubsets(x$formula, data = .mr_used_data(x),
+                            weights = x$weights_used,
                             nvmax = length(x$predictors), ...)
     ss <- summary(rs)
     best_bic <- which.min(ss$bic)
@@ -67,9 +69,10 @@ mr_select <- function(x, method = c("aic", "bic", "best_subset", "lasso",
   xy <- .mr_xy(x)
   if (method %in% c("lasso", "elastic_net")) {
     .mr_require("glmnet", "for penalized selection")
-    set.seed(seed)
     a <- if (method == "lasso") 1 else alpha
-    cv <- glmnet::cv.glmnet(xy$X, xy$y, family = "gaussian", alpha = a, ...)
+    y_adj <- xy$y - if (!is.null(x$offset_used)) x$offset_used else 0
+    cv <- .mr_with_seed(seed, glmnet::cv.glmnet(xy$X, y_adj, family = "gaussian",
+                          alpha = a, weights = x$weights_used, ...))
     s <- if (lambda == "min") "lambda.min" else "lambda.1se"
     cf <- as.matrix(stats::coef(cv, s = s))
     selected <- rownames(cf)[cf[, 1] != 0]
@@ -83,11 +86,11 @@ mr_select <- function(x, method = c("aic", "bic", "best_subset", "lasso",
   }
   .mr_require("stabs", "for stability selection")
   .mr_require("glmnet", "for stability-selection lasso")
-  set.seed(seed)
-  args <- list(x = xy$X, y = xy$y, fitfun = stabs::glmnet.lasso,
+  y_adj <- xy$y - if (!is.null(x$offset_used)) x$offset_used else 0
+  args <- list(x = xy$X, y = y_adj, fitfun = stabs::glmnet.lasso,
                cutoff = 0.75, PFER = 1)
   args <- c(args, list(...))
-  fit <- do.call(stabs::stabsel, args)
+  fit <- .mr_with_seed(seed, do.call(stabs::stabsel, args))
   structure(
     list(method = method, model = fit,
          selected = names(which(fit$max > fit$cutoff)),
@@ -118,9 +121,10 @@ mr_regularize <- function(x, method = c("ridge", "lasso", "elastic_net"),
   lambda <- match.arg(lambda)
   xy <- .mr_xy(x)
   a <- switch(method, ridge = 0, lasso = 1, elastic_net = alpha)
-  set.seed(seed)
-  cv <- glmnet::cv.glmnet(xy$X, xy$y, family = "gaussian",
-                          alpha = a, nfolds = nfolds, ...)
+  y_adj <- xy$y - if (!is.null(x$offset_used)) x$offset_used else 0
+  cv <- .mr_with_seed(seed, glmnet::cv.glmnet(xy$X, y_adj, family = "gaussian",
+                          alpha = a, nfolds = nfolds,
+                          weights = x$weights_used, ...))
   s <- if (lambda == "min") "lambda.min" else "lambda.1se"
   cf <- as.matrix(stats::coef(cv, s = s))
   selected <- setdiff(rownames(cf)[cf[, 1] != 0], "(Intercept)")
@@ -139,6 +143,7 @@ mr_regularize <- function(x, method = c("ridge", "lasso", "elastic_net"),
 print.mr_selection <- function(x, ...) {
   cat("multiRegFlow selection\n Method:", x$method, "\n")
   if (!is.null(x$selected)) cat(" Selected:", paste(x$selected, collapse = ", "), "\n")
+  if (!is.null(x$post_selection_note)) cat(" Note:", x$post_selection_note, "\n")
   invisible(x)
 }
 

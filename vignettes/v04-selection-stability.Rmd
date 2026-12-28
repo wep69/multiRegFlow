@@ -12,6 +12,8 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height
 library(multiRegFlow)
 ```
 
+*Package version: multiRegFlow 0.3.0.*
+
 ## Selection is a model-search operation
 
 Variable selection can reduce a candidate model, but it does not erase the
@@ -101,15 +103,24 @@ two solutions are useful evidence about selection stability.
 
 ## Stability selection
 
-```{r, eval=FALSE}
-stab <- mr_select(
-  fit_coll,
-  method = "stability",
-  cutoff = 0.75,
-  PFER = 1
-)
-stab$selected
-sort(stab$selection_probabilities, decreasing = TRUE)
+```{r}
+# Stability selection delegates to the Suggests backends stabs + glmnet;
+# the chunk runs whenever both are installed and is skipped, with this
+# declared guard, otherwise.
+if (requireNamespace("stabs", quietly = TRUE) &&
+    requireNamespace("glmnet", quietly = TRUE)) {
+  stab <- mr_select(
+    fit_coll,
+    method = "stability",
+    cutoff = 0.75,
+    PFER = 1
+  )
+  stab$selected
+  sort(stab$selection_probabilities, decreasing = TRUE)
+} else {
+  message("Skipped: stability selection requires Suggests packages ",
+          "'stabs' and 'glmnet', not installed.")
+}
 ```
 
 Stability selection asks a different question: which variables continue to be
